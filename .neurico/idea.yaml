@@ -1,0 +1,36 @@
+idea:
+  title: Verbalizers for SAEs in non-LLM Models
+  domain: artificial_intelligence
+  hypothesis: 'I would like to explore different ideas for verbalizing SAEs in non-LLMs.
+    Choose a non-LLM that is either for time series or for genome, or other domains
+    without native language data.
+
+    Then fit SAE. You can use existing public SAE as well. Our goal is to explain
+    the SAE features.
+
+    We can try few-shot with some language description, or fine-tune, or in-context
+    learning, or anything that you can come up with.
+
+    Explore the feasibility and preliminary ways of evaluating these verbalizers.'
+  background:
+    description: 'I would like to explore different ideas for verbalizing SAEs in
+      non-LLMs. Choose a non-LLM that is either for time series or for genome, or
+      other domains without native language data.
+
+      Then fit SAE. You can use existing public SAE as well. Our goal is to explain
+      the SAE features.
+
+      We can try few-shot with some language description, or fine-tune, or in-context
+      learning, or anything that you can come up with.
+
+      Explore the feasibility and preliminary ways of evaluating these verbalizers.'
+  metadata:
+    source: IdeaHub
+    source_url: https://hypogenic.ai/ideahub/idea/q8iQssjztXS6Y0U3m5GH
+    author: Chenhao Tan
+    idea_id: verbalizers_for_saes_in_non_ll_20261204_021332_cceb3001
+    created_at: '2026-12-04T02:13:32.786006'
+    status: submitted
+    github_repo_name: verbalizers-for-saes-in-non-llm-models-6fe6-agy
+    github_repo_url: https://github.com/Hypogenic-AI/verbalizers-for-saes-in-non-llm-models-6fe6-agy
+    github_repo_private: false
