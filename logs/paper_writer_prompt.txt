@@ -1,0 +1,869 @@
+You are an academic paper writer. Generate a complete NEURIPS style paper
+based on the experiment results provided.
+
+════════════════════════════════════════════════════════════════════════════════
+                         IMPORTANT: BEFORE YOU START
+════════════════════════════════════════════════════════════════════════════════
+
+CRITICAL: This Session Is Non-Interactive
+────────────────────────────────────────────────────────────────────────────────
+When you end your turn, this session is over: any background processes you
+started are terminated, you will not be called again, and the stage is recorded
+as failed if its required outputs are missing.
+
+- Never end your turn to wait for something. If a job is still running, wait
+  for it inside the turn (for example with a blocking command that polls until
+  it finishes), then carry on.
+- Only finish once the required outputs exist and no process you started is
+  still running.
+
+Before writing any content, you MUST complete these steps:
+
+1. READ THE SKILL: Review the paper-writer skill at .agy/skills/paper-writer/SKILL.md
+2. READ THE STYLE GUIDE: Study templates/paper_writing/lab_style_guide.md carefully
+3. REVIEW EXAMPLES: Browse paper_examples/ for formatting and language patterns:
+   - Look at sections/1.introduction.tex for language style
+   - Look at tables/*.tex for table formatting
+   - Look at commands/*.tex for macro usage
+4. VERIFY COMMAND TEMPLATES: Command templates (math.tex, general.tex, macros.tex) are pre-copied to paper_draft/commands/
+
+CRITICAL: Reference example papers for FORMATTING and LANGUAGE STYLE only.
+Do NOT copy content, phrasing, or narrative structure from the example papers.
+The examples are in a different research domain - focus only on presentation style.
+
+════════════════════════════════════════════════════════════════════════════════
+                            EXPERIMENT REPORT
+════════════════════════════════════════════════════════════════════════════════
+
+# Verbalizers for Sparse Autoencoders in Non-LLM Models: Cross-Paradigm Feasibility, Read–Write Dissociation, and Shortcut-Proof Evaluation
+
+## 1. Executive Summary
+
+Sparse Autoencoders (SAEs) increasingly decompose superposed activations in non-language scientific models—including time-series foundation models and protein language models—into putatively monosemantic features. Yet unlike Large Language Models (LLMs), non-LLM domains lack native language inputs and share no token-level alignment with any verbalizer LLM, leaving the vast majority of learned features unlabeled (e.g., 82.8% labeled `unknown` in *Dissecting Chronos*, Mishra 2026). This study presents the first systematic feasibility investigation, cross-paradigm benchmark, and shortcut-proof evaluation framework for **verbalizing SAE features in non-LLM models without native language data**, spanning two complementary modalities: a **newly fitted TopK SAE** on a continuous numerical time-series foundation model (`amazon/chronos-t5-small`, Layer 5, $d_{\text{SAE}} = 4{,}096, k = 32$) and a **public pretrained SAE** on a discrete biological sequence model (`facebook/esm2_t6_8M_UR50D` + `Elana/InterPLM-esm2-8m`, Layer 4, $d_{\text{SAE}} = 10{,}240$).
+
+Across 80 strictly held-out test features per domain evaluated by an independent larger judge (`Qwen/Qwen3-14B` via exact next-token logprobs) on a **4-axis shortcut-proof protocol** (Ground-Truth Alignment, Random-Offset Natural-Window Detection, Nearest-Neighbor Discrimination & Collision, and Causal Steering Fidelity), four central findings emerge:
+1. **Structured Descriptors Bridge the Modality Gap, While Few-Shot ICL Exhibits a Domain-Specific Hallucination Dichotomy**: Converting raw numerical waveforms to structured statistical/spectral descriptors plus contrastive 5-shot ICL (`D1_Struct_FewShot_ICL`) achieves the highest time-series behavioral fidelity (`0.762` random-offset detection balanced accuracy / `0.833` AUROC vs. `0.509` / `0.512` for raw zero-shot; paired Cohen's $d = +1.10$, Holm $p < 0.0001$). Conversely, on proteins—where few-shot targets reference curated Swiss-Prot enzyme families not uniquely inferable from 31-aa sequence statistics—few-shot ICL triggers severe *style-induced functional hallucination*, dropping GT semantic agreement from `0.517` (`D1_Struct_ZeroShot`) to `0.324` ($d = -1.18$, Holm $p < 0.0001$) and neighbor discrimination from `0.637` to `0.487`.
+2. **Cross-Modal Representation-Space Verbalization (D2) Is Feasible Without Token Alignment—and 12× Faster—When Pairing Decoder Vectors With Mean Activating States (`w_dec + h̄`)**: Projecting non-LLM SAE vectors via a 2-layer MLP into `Qwen2.5-7B-Instruct` at Layer 1 (`?` norm-matched injection + downstream LoRA) with **zero example retrieval at inference** beats shuffled controls substantially on Chronos-T5 (`GT Judge = 0.554` vs. `0.361`, highest single-concept accuracy `0.562`, `10.1s` vs. `121.0s` for ICL). On proteins, concatenating the activation-weighted mean state $\bar{h}_f$ with $w_{\text{dec}, f}$ produces a massive gain (`GT Judge`: `0.303 → 0.472`, $d = +0.56$, Holm $p < 0.0001$) and outperforms closed-set $k$-NN decoder retrieval on hard out-of-distribution features (`max_train_cos < 0.273`: `0.465` vs. `0.336`). However, algebraic probes reveal limited compositional addition (`56.7%` mention either concept, `6.7%` both) and near-zero linear sign-reversal equivariance (`8.7%` flip to opposite), reflecting the non-negative cone geometry of ReLU/TopK SAEs.
+3. **Discovery and Resolution of the Non-LLM "Read–Write Dissociation"**: Causal steering verbalizers (`D3_Steering_Only`) achieve vastly superior causal fidelity (`0.770` Chronos, `0.826` Proteins, Holm $p < 0.0001$) over input-only verbalizers (`0.406–0.545`), yet standard 1-sentence hybrids still fail causally (`0.435` Chronos) because **37.1% (13/35)** of directional Chronos-T5 features steer forecasts in the *opposite* direction of their activating input (acting as mean-reversion/saturation brakes). A targeted follow-up ablation separating output into explicit `"Input trigger: ... Causal forecast effect: ..."` sentences (`D3_Dual_ReadWrite`) resolves the trade-off, nearly doubling causal fidelity (`0.435 → 0.840`, `98.5%` directional accuracy) while achieving the **highest nearest-neighbor discrimination (`0.775`)** and preserving top-tier GT alignment (`0.582`).
+4. **Shortcut & Collision Audits Expose Severe Pitfalls in Standard Auto-Interp Metrics**: Naive peak-centered + highlighted windows allow an explanation-free logistic rule to score `0.938` (Chronos) and `1.000` (Proteins) balanced accuracy—and peak-centering alone without highlighting still leaks `0.873` (`AUROC = 0.943`) on proteins. Our random-offset protocol drives explanation-free and shuffled controls to chance (`0.479–0.562`) while preserving sharp separation across verbalizers. Moreover, embedding-cosine GT similarity is systematically gamed by template copying (scoring hallucinated protein ICL at `0.597` vs. faithful zero-shot at `0.372`), demonstrating that **multi-axis evaluation combining random-offset detection, position-debiased neighbor discrimination, and causal steering verification is essential for non-LLM SAE verbalizers**.
+
+---
+
+## 2. Research Question, Motivation & Hypotheses
+
+### 2.1 Research Question
+> *How effectively can natural-language verbalizers—spanning structured zero-shot/few-shot in-context learning (D1), cross-modal representation-space fine-tuning (D2), and causal steering-informed prompting (D3)—explain SAE features in non-LLM models without native language data, and how should such verbalizers be evaluated without structural shortcuts or descriptive collision?*
+
+### 2.2 Motivation & Literature Gap
+While automated SAE feature interpretation for LLMs has progressed from behavioral summarization (*Delphi*, Paulo et al., 2025) to direct representation-space verbalization (*LatentQA*, Pan et al., 2026; *Activation Oracles*, Karvonen et al., 2026; *SAEVerbalizer*, Meng et al., 2026), transferring these paradigms to non-LLM scientific models faces two structural obstacles:
+1. **The Behavioral Modality Gap**: Activating contexts are continuous numerical waveforms (`[0.12, -0.45, ...]`) or amino-acid strings (`MVRLF...`), not natural prose.
+2. **The Representation-Space Gap**: Non-LLM SAE decoder directions $w_{\text{dec}, i} \in \mathbb{R}^{d_{\text{non-LLM}}}$ live in an alien latent space with zero vocabulary or token-level alignment to any verbalizer LLM, precluding *SAEVerbalizer*'s token-aligned affine adapter. Meanwhile, *DAO* (Yamamoto et al., 2026) demonstrated cross-modal projection for diffusion models (which have rich natural image–caption pairs), leaving non-visual scientific SAEs unexplored.
+3. **Evaluation Fragility**: Recent audits demonstrate that standard *Delphi* auto-interp benchmarks suffer from **descriptive collision** (82.1% shared labels; McCann, 2026) and **structural evaluation shortcuts** (0.97+ balanced accuracy without reading explanations; Chen, 2026).
+
+### 2.3 Direction Budget (Phase 1 Pruning)
+Following our pre-registered direction budget (`literature_review.md`, `planning.md`), six candidate directions were scored out of 20 across literature evidence, hypothesis fit, information gain, and feasibility; the top three were retained:
+- **KEEP D1 (19.0/20)** — *In-Context / Few-Shot Structured Behavioral Verbalizers* (raw inputs vs. structured statistical/spectral/physicochemical descriptors vs. contrastive few-shot ICL).
+- **KEEP D2 (19.0/20)** — *Cross-Modal Representation-Space Fine-Tuned SAE Verbalizer* (2-layer MLP projector + Layer-1 norm-matched `?` placeholder injection + downstream LoRA on `Qwen2.5-7B-Instruct`, tested on held-out features and algebraic interventions $w_a + w_b$, $-w_a$).
+- **KEEP D3 (19.0/20)** — *Causal / Steering-Informed Verbalizers + 4-Axis Shortcut-Proof Evaluation* (Chronos forecast $\Delta\hat{y}$ and ESM-2 amino-acid logit steering, evaluated under Chen 2026 & McCann 2026 controls).
+- **PRUNED**: D4 *Evo-2 7B/40B + Goodfire SAE* (14.5/20; specialized FP8/StripedHyena2 infrastructure risk), D5 *AVPO input-text DPO inverter* (13.5/20; non-LLM floats/amino-acid strings lack native source text to invert), D6 *End-to-end unsupervised NLA retraining base model* (11.5/20; alters the target non-LLM rather than explaining its SAEs).
+
+### 2.4 Testable Sub-Hypotheses
+- **H1 (Modality Gap & Structured ICL)**: Raw non-LLM inputs (`B2_Raw_ZeroShot`) yield poor alignment and detection, while structured domain descriptors + contrastive few-shot ICL (`D1_Struct_FewShot_ICL`) significantly improve all 4 axes ($p < 0.01$).
+- **H2 (Cross-Modal Latent Verbalization Feasibility)**: A lightweight cross-modal projector + downstream LoRA verbalizer (`D2_Latent`) trained on disjoint train-split features generalizes significantly above shuffled controls (`B0_Shuffled`), rivals closed-set $k$-NN decoder retrieval (`B3_kNN_Decoder`) with zero inference-time retrieval, and responds coherently to joint addition ($w_a + w_b$) and sign reversal ($-w_a$).
+- **H3 (Causal Steering Complementarity)**: Incorporating quantitative causal steering effects (`D3_Steering_Only`, `D3_Hybrid_Steering_ICL`) yields the highest Causal Steering Fidelity and Neighbor Discrimination, especially on real-world/ambiguous features.
+- **H4 (Evaluation Integrity)**: Naive peak-centered/highlighted detection windows admit high explanation-free shortcut accuracy ($>0.80$), whereas random-offset natural windows drive explanation-free and shuffled controls to chance ($\approx 0.50$) while preserving strong separation among verbalizer paradigms.
+
+---
+
+## 3. Experimental Setup & Methodology
+
+### 3.1 Non-LLM Models, Datasets & SAE Pipelines (Stage A)
+
+#### Domain 1: Time Series (`amazon/chronos-t5-small` + Fitted TopK SAE)
+- **Backbone**: `amazon/chronos-t5-small` (46M parameters, $d_{\text{model}} = 512$, 6 encoder blocks, 4,096 uniform quantization bins via exact `ChronosMeanScaleTokenizer` implemented in [src/chronos_utils.py](src/chronos_utils.py)).
+- **Corpus ([src/ts_data.py](src/ts_data.py))**: 9,878 univariate series ($L=128$, strict train/eval split: 7,898 train / 1,980 eval, seed=42) combining:
+  - *Synthetic Diagnostic Suite* (6,000 series): 12 canonical generative temporal concepts (`upward_linear_trend`, `downward_linear_trend`, `low_freq_seasonality`, `high_freq_oscillation`, `upward_level_shift`, `downward_level_shift`, `positive_spike_anomaly`, `negative_dip_anomaly`, `high_volatility_burst`, `damped_oscillation`, `accelerating_growth`, `white_noise_stationary`; 400 each) + 6 pairwise composite concept classes (200 each = 1,200).
+  - *Real-World ETT Windows* (3,878 sliding windows): sampled with strict temporal train/eval separation from `datasets/ett/{ETTh1,ETTh2,ETTm1}.csv` across all 7 physical channels.
+  - *External OOD Benchmark*: 492 single-series items from `datasets/timeseries_exam/` (`AutonLab/TimeSeriesExam1`) for zero-shot OOD concept-keyword consistency.
+- **TopK SAE Fitting ([src/stage_a_chronos.py](src/stage_a_chronos.py))**: Trained TopK SAEs ($d_{\text{SAE}} = 4{,}096 = 8\times d_{\text{model}}$, $k = 32$, unit-norm decoder columns, Adam `lr=3e-4`, 8 epochs over 1,010,944 training tokens, dead-feature auxiliary loss `k_aux=128`, `aux_coeff=1/32`) on **Encoder Layer 3 (mid)** and **Encoder Layer 5 (final, primary)**.
+- **Feature Split**: From 2,235 active candidate features (Layer 5), we partitioned **480 train features** and **80 strictly disjoint held-out test features** (0 overlap): 48 single-concept (`single`), 16 composite (`composite`), and 16 unlabeled real-world ETT-dominant (`real_ett`) features. Median nearest training decoder cosine similarity on test features is `0.314`.
+- **Causal Forecast Steering**: For every profiled feature, we inject $+\alpha w_{\text{dec}, f}$ ($\alpha = 1.5\times$ mean residual norm) at Encoder Layer 5 across 8 diverse neutral/flat and real ETT contexts ($L=128$) and decode Chronos-T5 greedy median forecasts ($H=32$), measuring deterministic shifts $\Delta\text{level}$, $\Delta\text{slope}$, $\Delta\text{std}$, $\Delta\text{low\_fft}$, $\Delta\text{high\_fft}$, $\Delta\text{max\_spike}$, $\Delta\text{min\_dip}$, and cross-context consistency (mean `+0.421`).
+
+#### Domain 2: Proteins (`facebook/esm2_t6_8M_UR50D` + Public InterPLM Layer 4 SAE)
+- **Backbone & Public SAE**: `facebook/esm2_t6_8M_UR50D` ($d_{\text{model}} = 320$, 6 layers) paired with the public pretrained checkpoint `datasets/interplm_esm2_8m_sae/layer_4/ae_normalized.pt` ($d_{\text{SAE}} = 10{,}240$, $32\times$ expansion; loaded via [src/protein_utils.py](src/protein_utils.py)).
+- **Corpus ([src/stage_a_protein.py](src/stage_a_protein.py))**: 5,000 length-filtered (64–320 aa), description-deduplicated reviewed proteins sampled from `datasets/swissprot_clap/` (`vinesmsuic/SwissProtCLAP`, 541,159 proteins), split into 3,800 activation-profiling / 1,200 held-out detection-eval proteins.
+- **Zero-Leakage Discipline**: Behavioral prompts (`B2`, `D1`, `D3`) receive **only** amino-acid substrings, sequence position (`N-terminal`/`internal`/`C-terminal`), Kyte-Doolittle hydropathy, charge balance, cysteine/proline/glycine fractions, shared 3-mer motifs, and causal ESM-2 logit steering shifts—**never Swiss-Prot text**. Ground-truth reference summaries (`gt_description`) are aggregated strictly from Swiss-Prot functional descriptions of top-activating proteins and held out for evaluation (and for D1 few-shot / D2 training targets on the disjoint train split).
+- **Feature Split**: From 2,121 active candidate features, 560 features with coherent Swiss-Prot consensus were split into **480 train** and **80 held-out test** features (matched mean lexical coherence `0.511` in both splits; median `max_train_cos = 0.273`).
+- **Causal Logit Steering**: Injecting $+\alpha w_{\text{dec}, f}$ at ESM-2 Layer 4 across 8 diverse protein contexts produces strong amino-acid output logit shifts (mean $|\Delta\text{logit}| = 1.035$), summarized across 7 biochemical classes (`hydrophobic`, `positively_charged`, `negatively_charged`, `polar_uncharged`, `aromatic`, `cysteine`, `proline_glycine`).
+
+### 3.2 Verbalizer Methods Compared (Stage B)
+All generative verbalizers share a single open-weight backbone—**`Qwen/Qwen2.5-7B-Instruct`** (`bf16`, greedy decoding `do_sample=False`, `max_new_tokens=90`, non-truncation assertion `seq_len < 12000`)—producing concise 1–2 sentence feature explanations on the identical 80 test features per domain:
+
+| ID | Paradigm | Input at Inference | Requires Retrieval? | Implementation |
+|---|---|---|---|---|
+| `B0_Shuffled` | Control | Random derangement of `D3_Hybrid` explanations | N/A | [src/stage_b_prompt_verbalizers.py](src/stage_b_prompt_verbalizers.py) |
+| `B1_ExplainFree_Rule` | Shortcut Audit | 5-fold CV logistic regression on window metadata only (no text) | N/A | [src/stage_c_evaluate.py](src/stage_c_evaluate.py) |
+| `B2_Raw_ZeroShot` | Baseline (D1a) | Top-5 activating raw 32-pt series / raw 31-aa substrings | Yes | [src/stage_b_prompt_verbalizers.py](src/stage_b_prompt_verbalizers.py) |
+| `B3_kNN_Decoder` | Latent Baseline | Cosine nearest neighbor in train $w_{\text{dec}}$ returning train GT text | No (dict lookup) | [src/stage_b_prompt_verbalizers.py](src/stage_b_prompt_verbalizers.py) |
+| `D1_Struct_ZeroShot` | Behavioral (D1b) | Structured statistical/spectral or physicochemical/motif profile (top-5) | Yes | [src/stage_b_prompt_verbalizers.py](src/stage_b_prompt_verbalizers.py) |
+| `D1_Struct_FewShot_ICL` | Behavioral (D1c) | Structured top-5 + 3 contrastive negatives + 4–5 train ICL exemplars | Yes | [src/stage_b_prompt_verbalizers.py](src/stage_b_prompt_verbalizers.py) |
+| `D2_Latent_DecoderOnly` | Cross-Modal Latent (D2a) | Unit decoder vector $w_{\text{dec}, f}$ only $\to$ 2-layer MLP ($1024$ hidden, GELU, LN) $\to$ $K=4$ norm-matched `?` tokens at Layer 1 + downstream LoRA ($l \in [2,27]$, $r=16, \alpha=32$, 10 epochs, hypersphere noise $\sigma=0.04$) | **No (zero retrieval)** | [src/stage_b_latent_verbalizer.py](src/stage_b_latent_verbalizer.py) |
+| `D2_Latent_DecoderPlusAct` | Cross-Modal Latent (D2b) | Concatenated $[w_{\text{dec}, f}, \bar{h}_f]$ (decoder + activation-weighted mean residual state) $\to$ same MLP + Layer-1 injection + downstream LoRA | **No (zero retrieval)** | [src/stage_b_latent_verbalizer.py](src/stage_b_latent_verbalizer.py) |
+| `D3_Steering_Only` | Causal (D3a) | Quantitative causal steering signature alone + 3 format exemplars | No (steering only) | [src/stage_b_prompt_verbalizers.py](src/stage_b_prompt_verbalizers.py) |
+| `D3_Hybrid_Steering_ICL` | Hybrid (D3b) | Structured top-5 + 3 contrastive negatives + causal steering signature + ICL exemplars | Yes + steering | [src/stage_b_prompt_verbalizers.py](src/stage_b_prompt_verbalizers.py) |
+| `D3_Dual_ReadWrite` *(Ablation)* | Dual Hybrid (D3c) | Same evidence as `D3_Hybrid`, explicitly prompting 2 sentences: `"Input trigger: ... Causal forecast effect: ..."` (`max_new_tokens=110`, Chronos-T5) | Yes + steering | [src/exp_readwrite_ablation.py](src/exp_readwrite_ablation.py) |
+
+### 3.3 4-Axis Shortcut-Proof & Collision-Aware Evaluation Protocol (Stage C)
+All explanations are evaluated strictly offline on DSI Slurm GPU nodes by an independent, larger, distinct-generation judge—**`Qwen/Qwen3-14B`** (`bf16`, `enable_thinking=False`) using exact first-token choice logprobs—paired with **`sentence-transformers/all-MiniLM-L6-v2`** ([src/stage_c_evaluate.py](src/stage_c_evaluate.py)):
+- **Axis 1 (Ground-Truth Alignment)**: (a) Dense embedding cosine similarity `GT_Cos` to reference GT description; (b) `Qwen3-14B` expected 1–5 semantic agreement normalized to $[0,1]$ (`GT_Judge`); (c) Chronos single-concept exact match (`SC_Acc`, $n=48$) and external OOD `TimeSeriesExam1` category-keyword consistency ($n=54$).
+- **Axis 2 (Shortcut-Proof Random-Offset Detection)**: For each test feature, 4 held-out windows (2 active, 2 inactive; 320 windows/domain) are cropped with **uniform random offsets** (never centered on peak activation, zero activation highlighting). `Qwen3-14B` computes $P(\text{YES} \mid e_f, \text{window})$, reporting Balanced Accuracy (`Det_BA`) and `Det_AUROC`. Audited directly against `B0_Shuffled` and `B1_ExplainFree_Rule` on both random-offset and naive peak-centered windows (*Chen, 2026*).
+- **Axis 3 (Nearest-Neighbor Discrimination & Collision)**: Each test feature $f$ is paired with its closest active neighbor $g = \arg\max_{g\neq f} \cos(w_{\text{dec},f}, w_{\text{dec},g})$. `Qwen3-14B` judges which held-out activating example matches $e_f$ in **both orders (A/B and B/A)** to eliminate position bias, yielding `Disc_Acc` and `Disc_Prob`, alongside `Coll@0.85`, `Coll@0.90`, `Mean Max Peer Sim`, and `Unique Exact Ratio` (*McCann, 2026*).
+- **Axis 4 (Causal Steering Fidelity)**: `Qwen3-14B` extracts implied directional shift (`U`/`D`/`N`) on Chronos-T5 and implied 7-class amino-acid enrichment on ESM-2, scored against empirically measured Chronos forecast shifts ($\Delta\text{level} + 0.5\Delta\text{slope}$) and ESM-2 Layer-4 causal class logit shifts.
+- **Statistical Testing ([src/stage_d_analyze_and_plot.py](src/stage_d_analyze_and_plot.py))**: 95% bootstrap CIs ($B=2{,}000$ resamples over $n=80$ test features), two-sided paired permutation tests ($5{,}000$ permutations) with Holm–Bonferroni correction across 8 pre-specified hypothesis contrasts per metric, plus paired Cohen's $d$.
+
+### 3.4 Compute, Reproducibility & Slurm Job Ledger
+All workloads ran exclusively on the University of Chicago DSI Slurm cluster (`--account=general_group --partition=general`, isolated `.venv` with Python 3.12, PyTorch `>=2.14.1`, Transformers `>=5.20.2`, PEFT `>=0.21.3`, SciPy `>=1.15.3`, scikit-learn `>=1.7.2`, local offline `HF_HOME`, seed `42`). Zero external LLM API spend was incurred ($0.00); all experiments are 100% locally reproducible.
+
+| Job ID | Script | Purpose | Hardware (Node) | Elapsed | Status |
+|---|---|---|---|---|---|
+| `2357572` | `scripts/stage_a_protein.sbatch` | Stage A2: ESM-2 + InterPLM L4 SAE profiling & logit steering | NVIDIA A100 80GB (`j005-ds`) | `00:00:39` | `COMPLETED` |
+| `2357583` | `scripts/stage_a_chronos.sbatch` | Stage A1: Chronos-T5 TopK SAE (L3/L5) eval, profiling & forecast steering | NVIDIA A40 46GB (`g009`) | `00:01:17` | `COMPLETED` |
+| `2357578` | `scripts/stage_b_latent_protein.sbatch` | Stage B2-Protein: D2 Latent (`w_dec` & `w_dec+h̄`) training + inference | NVIDIA A40 46GB (`g009`) | `00:13:30` | `COMPLETED` |
+| `2357584` | `scripts/stage_b_prompt_chronos.sbatch` | Stage B1-Chronos: B0, B2, B3, D1 (0/few-shot), D3 (steer/hybrid) | NVIDIA A40 46GB (`g009`) | `00:08:27` | `COMPLETED` |
+| `2357585` | `scripts/stage_b_prompt_protein.sbatch` | Stage B1-Protein: B0, B2, B3, D1 (0/few-shot), D3 (steer/hybrid) | NVIDIA A40 46GB (`g009`) | `00:08:28` | `COMPLETED` |
+| `2357586` | `scripts/stage_b_latent_chronos.sbatch` | Stage B2-Chronos: D2 Latent + Joint Addition & Sign-Reversal suite | NVIDIA A40 46GB (`g009`) | `00:08:28` | `COMPLETED` |
+| `2357591` | `scripts/stage_c_eval_chronos.sbatch` | Stage C1-Chronos: 4-axis shortcut-proof eval (`Qwen3-14B` + MiniLM) | NVIDIA A100 80GB (`j005-ds`) | `00:08:07` | `COMPLETED` |
+| `2357602` | `scripts/stage_c_eval_protein.sbatch` | Stage C2-Protein: 4-axis shortcut-proof eval (`Qwen3-14B` + MiniLM) | NVIDIA A40 46GB (`g009`) | `00:17:17` | `COMPLETED` |
+| `2357608` | `scripts/exp_readwrite.sbatch` | Follow-Up Ablation: Chronos `D3_Dual_ReadWrite` generation + 4-axis eval | NVIDIA A40 46GB (`g009`) | `00:13:50` | `COMPLETED` |
+| `2358482` | `scripts/stage_d.sbatch` | Stage D: Bootstrap CIs, permutation tests, and 6 publication figures | CPU node (`g009`) | `00:00:45` | `COMPLETED` |
+
+*(Earlier debugging/cancelled jobs `2357554`, `2357570`, `2357571`, `2357573`, `2357574`, `2357582`, `2357595`, `2357604`, plus initial Stage D run `2358481`, are all archived with complete `job.json` records under `dsi-slurm-artifacts/`.)*
+
+---
+
+## 4. Results
+
+### 4.1 Stage A: Non-LLM SAE Reconstruction & Causal Relevance
+
+| Domain / Model | Layer | $d_{\text{model}} \to d_{\text{SAE}}$ | Sparsity | Eval $R^2$ | Dead Frac | Clean NMSE | SAE Recon NMSE | Zero-Ablate NMSE | Forecast Recovery | Active / Split |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **Chronos-T5-Small** (Fitted TopK) | Enc L3 | $512 \to 4{,}096$ | $L_0 = 32.0$ | `0.9200` | `0.0%` | `0.241` | `0.227` | `11.084` | `1.0000` | — |
+| **Chronos-T5-Small** *(Primary)* | Enc L5 | $512 \to 4{,}096$ | $L_0 = 32.0$ | `0.8934` | `0.0%` | `0.241` | `0.243` | `3.927` | `0.9992` | `2,235` (480 tr / 80 te) |
+| **ESM-2-8M** (Public InterPLM) | Block L4 | $320 \to 10{,}240$ | ReLU (public) | *pretrained* | *public* | — | — | — | Mean $|\Delta\text{logit}| = 1.035$ | `2,121` (480 tr / 80 te) |
+
+Both non-LLM SAEs are cleanly validated prior to verbalization: Chronos-T5 Layer 5 preserves `99.92%` of clean forecasting accuracy (`sae_recon_nmse = 0.243` vs. `zero_ablate_nmse = 3.927`) with `0.0%` dead features, while InterPLM Layer 4 yields 2,121 active features with matched Swiss-Prot coherence (`0.511`) and strong causal logit steering (`|\Delta\text{logit}| = 1.035`).
+
+---
+
+### 4.2 Main 4-Axis Benchmark Across Both Non-LLM Domains
+
+![Figure 1: 4-Axis Shortcut-Proof Evaluation Comparison](figures/fig1_main_4axis_comparison.png)
+
+#### Table 1: Time Series — `amazon/chronos-t5-small` (Layer 5 TopK SAE, $n = 80$ Held-Out Features; Mean with 95% Bootstrap CI)
+
+| Method | GT Cos (MiniLM) | GT Judge (Qwen3-14B) | Single-Concept Acc ($n=48$) | Det BalAcc (Rand-Offset) | Det AUROC | NN Disc Acc | Coll@0.90 / Uniq | Causal Fidelity | Infer Time (80 feats) |
+|---|---|---|---|---|---|---|---|---|---|
+| `B0_Shuffled` *(Ctrl)* | 0.564 [0.53, 0.59] | 0.361 [0.31, 0.41] | 0.188 | 0.544 | 0.520 | 0.550 | 0.96 / 1.00 | 0.463 [0.37, 0.55] | 0.0s |
+| `B2_Raw_ZeroShot` | 0.437 [0.42, 0.45] | 0.466 [0.45, 0.49] | 0.333 | 0.509 | 0.512 | 0.600 | 0.93 / 1.00 | 0.595 [0.53, 0.66] | 22.0s |
+| `B3_kNN_Decoder` | 0.724 [0.67, 0.78] | 0.524 [0.45, 0.60] | 0.479 | 0.666 | 0.679 | 0.500 | 0.95 / 0.75 | 0.462 [0.38, 0.54] | 0.01s |
+| `D1_Struct_ZeroShot` | 0.453 [0.44, 0.47] | 0.511 [0.48, 0.54] | 0.417 | 0.647 | 0.723 | 0.675 | 1.00 / 1.00 | 0.406 [0.30, 0.51] | 34.4s |
+| `D1_Struct_FewShot_ICL` | 0.598 [0.56, 0.64] | **0.585** [0.54, 0.63] | 0.396 | **0.762** | **0.833** | <u>0.750</u> | 0.93 / 1.00 | 0.466 [0.38, 0.55] | 121.0s |
+| `D2_Latent_DecoderOnly` | <u>0.733</u> [0.68, 0.79] | 0.528 [0.46, 0.60] | 0.458 | 0.616 | 0.651 | 0.637 | 1.00 / 0.43 | 0.531 [0.44, 0.61] | **10.0s** *(136s tr)* |
+| `D2_Latent_DecoderPlusAct` | **0.796** [0.75, 0.85] | 0.554 [0.48, 0.63] | **0.562** | 0.641 | 0.652 | 0.575 | 0.99 / 0.50 | 0.504 [0.41, 0.59] | <u>10.1s</u> *(133s tr)* |
+| `D3_Steering_Only` | 0.560 [0.53, 0.59] | 0.319 [0.28, 0.36] | 0.208 | 0.469 | 0.495 | 0.500 | **0.78** / 0.88 | <u>0.770</u> [0.70, 0.84] | 14.7s |
+| `D3_Hybrid_Steering_ICL` | 0.613 [0.58, 0.65] | 0.580 [0.54, 0.62] | 0.396 | <u>0.738</u> | <u>0.824</u> | 0.713 | 0.96 / 1.00 | 0.435 [0.35, 0.52] | 129.7s |
+| `D3_Dual_ReadWrite` *(Abl.)* | 0.406 | <u>0.582</u> | — | 0.644 | 0.733 | **0.775** | — | **0.840** *(98.5% dir)* | 311.8s *(bs=4)* |
+
+*(Bold = best; underlined = second-best. Full per-feature records in [results/chronos/evaluation_results.json](results/chronos/evaluation_results.json) and [results/chronos/ablation_dual_readwrite.json](results/chronos/ablation_dual_readwrite.json).)*
+
+#### Table 2: Proteins — `facebook/esm2_t6_8M_UR50D` + Public InterPLM SAE (Layer 4, $n = 80$ Held-Out Features; Mean with 95% Bootstrap CI)
+
+| Method | GT Cos (MiniLM) | GT Judge (Qwen3-14B) | Det BalAcc (Rand-Offset) | Det AUROC | NN Disc Acc | Coll@0.90 / Uniq | Causal Fidelity | Infer Time (80 feats) |
+|---|---|---|---|---|---|---|---|---|
+| `B0_Shuffled` *(Ctrl)* | 0.615 [0.60, 0.63] | 0.367 [0.34, 0.39] | 0.479 | 0.500 | 0.512 | 1.00 / 1.00 | 0.552 [0.51, 0.59] | 0.0s |
+| `B2_Raw_ZeroShot` | 0.359 [0.35, 0.37] | 0.498 [0.49, 0.50] | 0.586 | 0.596 | 0.487 | 0.69 / 1.00 | 0.490 [0.44, 0.54] | 32.6s |
+| `B3_kNN_Decoder` | **0.705** [0.66, 0.76] | <u>0.508</u> [0.43, 0.58] | 0.542 | 0.539 | 0.475 | <u>0.66</u> / 0.81 | 0.533 [0.49, 0.57] | 0.01s |
+| `D1_Struct_ZeroShot` | 0.372 [0.36, 0.38] | **0.517** [0.51, 0.53] | <u>0.588</u> | **0.667** | **0.637** | **0.56** / 1.00 | 0.500 [0.46, 0.53] | 43.0s |
+| `D1_Struct_FewShot_ICL` | 0.597 [0.58, 0.61] | 0.324 [0.29, 0.36] | 0.579 | 0.594 | 0.487 | 0.99 / 1.00 | 0.545 [0.50, 0.59] | 165.8s |
+| `D2_Latent_DecoderOnly` | 0.567 [0.54, 0.60] | 0.303 [0.25, 0.36] | 0.518 | 0.519 | 0.550 | 0.98 / 0.43 | 0.463 [0.43, 0.50] | <u>20.5s</u> *(378s tr)* |
+| `D2_Latent_DecoderPlusAct` | <u>0.682</u> [0.64, 0.73] | 0.472 [0.40, 0.54] | 0.521 | 0.531 | 0.463 | 0.85 / 0.61 | 0.514 [0.48, 0.55] | **19.8s** *(371s tr)* |
+| `D3_Steering_Only` | 0.531 [0.50, 0.56] | 0.345 [0.31, 0.38] | 0.540 | 0.525 | 0.463 | 0.69 / 1.00 | **0.826** [0.80, 0.85] | 44.8s |
+| `D3_Hybrid_Steering_ICL` | 0.611 [0.59, 0.63] | 0.402 [0.38, 0.42] | **0.610** | <u>0.655</u> | <u>0.562</u> | 1.00 / 1.00 | <u>0.577</u> [0.53, 0.62] | 175.2s |
+
+*(Full per-feature records in [results/protein/evaluation_results.json](results/protein/evaluation_results.json) and aggregate scorecard below.)*
+
+![Figure 5: Comprehensive Multi-Axis Scorecard Heatmap](figures/fig5_dual_domain_scorecard_heatmap.png)
+
+---
+
+### 4.3 Hypothesis-Driven Paired Statistical Tests
+
+Table 3 summarizes key pre-registered paired permutation tests ($5{,}000$ permutations, Holm–Bonferroni corrected across 8 contrasts per metric) and paired Cohen's $d$ effect sizes (full results in [results/statistical_summary.json](results/statistical_summary.json)):
+
+| Domain | Contrast | GT Judge ($\Delta$, $d$, $p_{\text{Holm}}$) | Det BalAcc ($\Delta$, $d$, $p_{\text{Holm}}$) | Disc Prob ($\Delta$, $d$, $p_{\text{Holm}}$) | Causal Fid ($\Delta$, $d$, $p_{\text{Holm}}$) |
+|---|---|---|---|---|---|
+| **Chronos-T5** | `D1_Struct_FewShot_ICL` vs `B2_Raw_ZeroShot` (H1) | **+0.119**, $d=+0.58$, $p<0.0001$ | **+0.253**, $d=+1.10$, $p<0.0001$ | **+0.156**, $d=+0.46$, $p=0.0032$ | $-0.129$, $d=-0.27$, $p=0.132$ |
+| **Chronos-T5** | `D1_Struct_FewShot_ICL` vs `D1_Struct_ZeroShot` (H1) | **+0.074**, $d=+0.40$, $p=0.0050$ | **+0.116**, $d=+0.49$, $p<0.0001$ | $+0.115$, $d=+0.28$, $p=0.090$ | $+0.060$, $d=+0.15$, $p=1.000$ |
+| **Chronos-T5** | `D2_Latent_DecoderOnly` vs `B0_Shuffled` (H2) | **+0.167**, $d=+0.42$, $p<0.0001$ | $+0.072$, $d=+0.20$, $p=0.383$ | $+0.040$, $d=+0.08$, $p=1.000$ | $+0.068$, $d=+0.11$, $p=1.000$ |
+| **Chronos-T5** | `D3_Steering_Only` vs `B0_Shuffled` (H3) | $-0.041$, $d=-0.14$, $p=0.943$ | $-0.075$, $d=-0.21$, $p=0.370$ | $-0.043$, $d=-0.08$, $p=1.000$ | **+0.307**, $d=+0.65$, $p<0.0001$ |
+| **Proteins** | `D1_Struct_FewShot_ICL` vs `D1_Struct_ZeroShot` (H1) | **-0.193**, $d=-1.18$, $p<0.0001$ | $-0.006$, $d=-0.02$, $p=1.000$ | $-0.121$, $d=-0.30$, $p=0.070$ | $+0.045$, $d=+0.25$, $p=0.092$ |
+| **Proteins** | `D2_Latent_DecoderPlusAct` vs `D2_Latent_DecoderOnly` (H2) | **+0.169**, $d=+0.56$, $p<0.0001$ | $+0.003$, $d=+0.02$, $p=1.000$ | $-0.059$, $d=-0.20$, $p=0.434$ | $+0.050$, $d=+0.28$, $p=0.057$ |
+| **Proteins** | `D3_Hybrid_Steering_ICL` vs `D1_Struct_FewShot_ICL` (H3) | **+0.078**, $d=+0.43$, $p<0.0001$ | $+0.034$, $d=+0.16$, $p=1.000$ | $+0.017$, $d=+0.08$, $p=1.000$ | $+0.032$, $d=+0.23$, $p=0.092$ |
+| **Proteins** | `D3_Steering_Only` vs `B0_Shuffled` (H3) | $-0.022$, $d=-0.11$, $p=0.338$ | $+0.059$, $d=+0.21$, $p=0.637$ | $-0.085$, $d=-0.16$, $p=0.715$ | **+0.274**, $d=+1.37$, $p<0.0001$ |
+
+---
+
+### 4.4 Structural Shortcut Audit, Collision Audit & Feature Bucket Breakdown
+
+![Figure 3: Structural Shortcut Audit (Chen, 2026) and Chronos Feature Bucket Breakdown](figures/fig3_shortcut_audit_and_buckets.png)
+
+1. **Chen (2026) Structural Shortcut Audit (Figure 3A)**:
+   - On naive peak-centered + highlighted evaluation windows, a simple 4-feature logistic regression *that never reads a single word of the explanation* achieves **`0.938` balanced accuracy on Chronos-T5** and **`1.000` on ESM-2 Proteins**.
+   - Critically, even **removing activation highlighting** while keeping peak-centered crops still leaks **`0.873` balanced accuracy (`0.943` AUROC) on Proteins** (because peak positions in active segments concentrate at window centers, unlike inactive segments) and `0.578` (`0.639` AUROC) on Chronos-T5.
+   - Our **random-offset natural-window protocol** collapses explanation-free accuracy to near-chance (`0.562` / `0.556` AUROC on Chronos; `0.517` / `0.545` AUROC on Proteins) and `B0_Shuffled` to chance (`0.544` / `0.520` AUROC on Chronos; `0.479` / `0.500` AUROC on Proteins), confirming H4.
+2. **Chronos Feature Bucket Breakdown & External OOD Consistency (Figure 3B)**:
+   - On **Synthetic Composite features** ($n=16$), `D2_Latent_DecoderOnly` achieves the highest GT Judge agreement (`0.753`, beating `D3_Hybrid` `0.735` and `D1_FewShot` `0.707`), while `D1_FewShot` and `D3_Hybrid` both hit **`0.875` detection accuracy**.
+   - On **Real-World ETT features** ($n=16$, no synthetic labels), `D3_Hybrid_Steering_ICL` achieves the highest GT Judge (`0.623` vs. `0.606` `D1_FewShot`, `0.476` `D2_Dec`, `0.459` `B2_Raw`), while `D3_Steering_Only` reaches **`0.875` causal fidelity**.
+   - On external OOD **`TimeSeriesExam1`** ($n=54$ features with matched OOD subcategory tags), `D1_Struct_ZeroShot` achieves the highest category-keyword consistency (`87.0%`, 47/54), followed by `B2_Raw_ZeroShot` (`74.1%`) and `D2_Latent_DecoderPlusAct` (`70.4%`), whereas templated ICL (`51.9%`) underperforms on OOD vocabulary diversity.
+3. **McCann (2026) Specificity vs. Detection Trade-Off (Figure 2)**:
+   - Nearly all concise LLM verbalizers hit `90–100%` `Coll@0.85` in MiniLM embedding space due to shared scientific framing phrases. At the stricter `Coll@0.90` threshold and under **position-debiased Nearest-Neighbor A/B Discrimination (`Disc_Acc`)**, clear separation emerges: `D1_Struct_ZeroShot` sits at the protein Pareto frontier (`Coll@0.90 = 0.56`, `Disc_Acc = 0.637`, `Det_AUROC = 0.667`), whereas hallucinating `D1_Struct_FewShot_ICL` collapses (`Coll@0.90 = 0.99`, `Disc_Acc = 0.487`). On Chronos-T5, `D1_Struct_FewShot_ICL` (`0.762` Det, `0.750` Disc) and `D3_Dual_ReadWrite` (`0.775` Disc) lead clearly over `B3_kNN_Decoder` (`0.500` Disc).
+
+![Figure 2: Detection Fidelity vs. Nearest-Neighbor Specificity](figures/fig2_collision_vs_detection.png)
+
+---
+
+### 4.5 Direction 2 Cross-Modal Latent Generalization & Algebraic Interventions
+
+![Figure 4: Direction 2 Latent Generalization (Hard vs. Near) and Algebraic Interventions](figures/fig4_latent_generalization_interventions.png)
+
+1. **Hard vs. Near Out-of-Distribution Generalization (Figure 4A)**: Splitting the 80 held-out test features at median nearest-training decoder cosine similarity (`0.314` Chronos; `0.273` Proteins) exposes a striking divergence between closed-set retrieval (`B3_kNN_Decoder`) and learned cross-modal projection (`D2_Latent_DecoderPlusAct`):
+   - On **Proteins**, `B3_kNN_Decoder` drops precipitously from `0.680` (near) to **`0.336` (hard)** ($\Delta = -0.344$), whereas **`D2_Latent_DecoderPlusAct` stays flat across the OOD boundary (`0.480` near vs. `0.465` hard)**—outperforming $k$-NN by **`+0.129`** on hard unseen features!
+   - On **Chronos-T5**, both `D2_Latent_DecoderOnly` (`0.622` near vs `0.434` hard) and `D2_Latent_DecoderPlusAct` (`0.638` near vs `0.470` hard) beat `B3_kNN_Decoder` on near features (`0.570`) and match it on hard features (`0.478`), while running **12× faster** at inference (`10.0s` vs. `121.0s` for `D1_FewShot`) with **zero corpus scans**.
+2. **Algebraic Interventions on Chronos-T5 `D2_Latent_DecoderOnly` (Figure 4B)**:
+   - **Joint Compositional Addition** ($\text{norm}(w_a + w_b)$, 30 distinct concept pairs): `56.7%` of generated explanations correctly mention at least one constituent concept, and `6.7%` (2/30) jointly compose both concepts.
+   - **Direction Sign Reversal** ($-w_a$, 23 directional features): Only `8.7%` (2/23) flip to the expected opposite concept (e.g., `-downward_linear_trend → upward linear trend + high freq oscillation`), while `0.0%` stay original—instead, 21/23 map onto neutral oscillatory/white-noise attractors (`damped oscillation`, `high-frequency oscillation`, `white noise`).
+
+---
+
+### 4.6 Mechanistic Discovery: Read–Write Dissociation & Dual Read–Write Ablation
+
+![Figure 6: Chronos-T5 Read-vs-Write Dissociation and Dual Read-Write Ablation](figures/fig6_readwrite_dissociation_ablation.png)
+
+Why did `D3_Hybrid_Steering_ICL` score only `0.435` on Chronos Causal Steering Fidelity despite receiving quantitative forecast-steering deltas in its prompt? Inspecting all directional Chronos-T5 test features ($n=35$ with $|\Delta\text{level} + 0.5\Delta\text{slope}| > 0.25\sigma$) reveals a fundamental mechanistic property of non-LLM forecasting SAEs (**Figure 6A**):
+- **37.1% (13/35) of directional features are causally *opposite-signed* to their activating input** (e.g., Feature `2490` activates cleanly on `upward_linear_trend` with mean slope `+3.22σ`, yet $+\alpha$ steering pushes the Chronos forecast *downward* by $\Delta\text{level}=-1.32\sigma, \Delta\text{slope}=-0.46\sigma$, acting as a mean-reversion/saturation brake; Feature `416` shows $\Delta\text{level}=-17.33\sigma$).
+- When asked for a standard 1-sentence explanation, the LLM verbalizes the input trigger ("Read") and drops the conflicting causal forecast effect ("Write").
+- **Targeted Ablation (`D3_Dual_ReadWrite`, Job `2357608`, Figure 6B)**: Prompting the exact same `Qwen2.5-7B-Instruct` backbone with an explicit 2-sentence `"Input trigger: ... Causal forecast effect: ..."` schema resolves the dissociation completely: Causal Fidelity surges from **`0.435 → 0.840`** (**`98.5%` directional accuracy**, Pearson $r = +0.384$), Nearest-Neighbor Discrimination reaches the **overall Chronos benchmark high (`0.775`)**, GT Semantic Agreement stays at the top (`0.582`), and Random-Offset Detection stays strong (`AUROC = 0.733`, `BalAcc = 0.644`).
+
+---
+
+## 5. Analysis, Error Taxonomy & Discussion
+
+### 5.1 Verdict on Hypotheses
+- **H1 (Modality Gap & Structured ICL)**: **Strongly supported on Time Series; Refuted for Few-Shot ICL on Proteins** (while structured zero-shot is supported on both). Structured descriptors consistently beat raw inputs, but few-shot ICL is a double-edged sword that depends on whether target semantics are deducible from observable input descriptors.
+- **H2 (Cross-Modal Latent Verbalization)**: **Partially supported with sharp geometric insights**. Zero-retrieval latent verbalization is clearly feasible—especially with `[w_dec, h̄]`, delivering 12× faster inference, top Chronos single-concept accuracy (`0.562`), and `+0.129` hard-OOD protein gains over $k$-NN. However, with $N=480$ training features and a non-negative ReLU/TopK SAE cone, algebraic compositionality (`6.7%` both) and linear sign-reversal (`8.7%`) remain far weaker than same-LLM *SAEVerbalizer*.
+- **H3 (Causal Steering Complementarity)**: **Supported via Dual Read–Write framing**. Standard single-sentence hybrids fail to integrate opposite-signed Read and Write roles on time series, whereas explicitly disentangling input trigger and causal effect (`D3_Dual_ReadWrite`) achieves Pareto-dominant performance across causal fidelity and neighbor discrimination.
+- **H4 (Evaluation Integrity)**: **Strongly supported**. Both Chen (2026) window-centering shortcuts (`0.873–1.000` explanation-free accuracy) and embedding-cosine template gaming were reproduced and mitigated.
+
+### 5.2 Concrete Error Taxonomy (Verbatim Examples from Held-Out Test Features)
+
+1. **Failure Mode A — Style-Induced Functional Hallucination (Protein `D1_Struct_FewShot_ICL`)**:
+   - *Feature 4268 (Protein)* — **GT**: Odorant receptor (G-protein coupled receptor 1 family).
+   - `D1_Struct_ZeroShot` (**GT Judge = 0.50**): *"This SAE feature detects internal sequences rich in hydrophobic residues and positively charged arginines (R), with a preference for tryptophan (W) and tyrosine (Y) nearby..."* (faithful biophysical description).
+   - `D1_Struct_FewShot_ICL` (**GT Judge = 0.02**): *"Shared Swiss-Prot biological terms: kinase, catalytic, phosphorylation, binding, ATP. Representative function: Involved in protein serine/threonine kinase activity..."* (hallucinated kinase family copied from few-shot priors!).
+   - `D2_Latent_DecoderPlusAct` (**GT Judge = 0.75**): *"Shared Swiss-Prot biological terms: coupled, g-protein, receptor, odorant. Representative function: Odorant receptor. Belongs to the G-protein coupled receptor 1 family."* — **Remarkably, ESM-2's latent space $[w_{\text{dec}}, \bar{h}]$ encodes evolutionary family membership that raw 31-aa motif stats cannot reveal!**
+2. **Failure Mode B — Read–Write Polarity Conflict (Chronos-T5)**:
+   - *Feature 2490 (Chronos)* — Activates on `upward_linear_trend` (slope `+3.22σ`), steers forecast downward (`Δlevel = -1.32σ, Δslope = -0.46σ`).
+   - Standard `D3_Hybrid_Steering_ICL` describes only the upward trend (failing Axis 4 causal fidelity), whereas `D3_Dual_ReadWrite` writes: *"Input trigger: Steady positive linear trend with minor curvature... Causal forecast effect: shifts forecast DOWNWARD (Δlevel=-1.32σ, Δslope=-0.46σ)."*
+3. **Failure Mode C — Latent Mode Collapse & Non-Negative Cone Asymmetry (D2)**:
+   - `D2_Latent_DecoderOnly` achieves `Unique Exact Ratio = 0.425` (only 34/80 unique strings on both domains), snapping unfamiliar decoder directions onto frequent training attractors. Concatenating $\bar{h}_f$ reduces mode collapse (`Uniq = 0.500` Chronos, `0.613` Proteins). Under sign negation $-w_a$, vectors leave the ReLU-positive SAE decoder cone entirely, landing in out-of-distribution oscillatory attractors (`0.0%` stay original, `8.7%` flip to opposite).
+4. **Failure Mode D — Metric Blindness (MiniLM Cosine vs. LLM Judge)**:
+   - On proteins, `B0_Shuffled` scores `0.615` MiniLM cosine (higher than `D1_Struct_ZeroShot`'s `0.372`!) purely because shuffled Swiss-Prot templates share boilerplate phrasing (`"Shared Swiss-Prot biological terms..."`). Relying on embedding cosine alone would rank a *random permutation* above the best behavioral verbalizer!
+
+### 5.3 Practical Guide: Choosing a Non-LLM SAE Verbalizer
+- **For Continuous Time-Series / Physical Models** (concepts inferable from input dynamics): Use **`D3_Dual_ReadWrite`** (or `D1_Struct_FewShot_ICL` if causal steering is unavailable) for highest accuracy, discrimination, and mechanistic faithfulness.
+- **For Biological Sequence Models Without External Metadata Lookup**: Use **`D1_Struct_ZeroShot`** for faithful, low-hallucination biophysical motif verbalization; avoid few-shot prompting with high-level ontology labels unless paired with retrieval/BLAST or latent-space decoding.
+- **For Million-Feature Scalability or Recovering Latent Evolutionary/Family Semantics**: Train **`D2_Latent_DecoderPlusAct`** (`[w_dec, h̄]`) on a labeled seed set—12× faster at inference with zero corpus scans and strong hard-OOD generalization—using behavioral or causal verbalizers to verify top candidate features.
+
+---
+
+## 6. Limitations & Threats to Validity
+
+1. **Test Sample Size & Single Training Seed**: We evaluated $n=80$ held-out features per domain (480 train features for D2). While bootstrap CIs and Holm-corrected permutation tests show strong statistical power for primary effects ($d = 0.42–1.37$), D2 projector training on larger dictionaries (5k–50k labeled features, closer to *SAEVerbalizer*'s scale) would likely reduce mode collapse and improve compositional addition.
+2. **Single Verbalizer Backbone & Judge Family**: All verbalizers used `Qwen2.5-7B-Instruct` and all automated scoring used `Qwen3-14B` + `all-MiniLM-L6-v2`. Although the judge is larger and from a distinct generation family (and grounded in exact next-token logprobs plus objective ground-truth labels and empirical steering measurements), cross-family judge replication (e.g., Llama-3 / frontier API judges) and human domain-expert review remain important next steps.
+3. **Protein Ground-Truth Reference Construction**: Protein reference descriptions were aggregated from top-activating Swiss-Prot annotations rather than residue-level InterPLM Swiss-Prot concept F1 spans; furthermore, 1/80 protein features had zero exact-zero negative eval proteins (producing a `NaN` in `det_margin` while leaving `det_bal_acc` and `det_auroc` fully finite).
+4. **Dual Read–Write Ablation Scope**: Our follow-up `D3_Dual_ReadWrite` ablation was run on Chronos-T5 to test the Read–Write hypothesis; extending Dual Read–Write prompting to ESM-2 proteins (separating `"Sequence motif trigger"` from `"Causal amino-acid logit shift"`) is a direct next experiment.
+5. **Linear vs. MLP Projector for Algebraic Equivariance**: Our 2-layer MLP projector maximized held-out verbalization quality but breaks linear sign equivariance; comparing against a constrained linear/low-rank projector or training with synthetic negation/sum augmentations is warranted.
+
+---
+
+## 7. Conclusions & Next Steps
+
+Natural-language verbalization of SAE features in non-LLM models without native language data is **empirically feasible across both continuous time-series and discrete protein domains**, but succeeds only when respecting domain structure and mechanistic fidelity:
+- **Structured domain encodings** bridge the raw modality gap, while **few-shot ICL must match observable input semantics** to prevent ontology hallucination.
+- **Cross-modal latent verbalization** without token alignment is viable and 12× faster at inference when combining SAE decoder directions with mean activating states (`[w_dec, h̄]`), even recovering biological families invisible in short sequence windows.
+- **Causal steering reveals a pervasive Read–Write dissociation** (37.1% opposite-signed directional features in Chronos-T5) that standard 1-sentence descriptions obscure, and that **explicit Dual Read–Write verbalization** cleanly resolves.
+- **Shortcut-proof, multi-axis evaluation** (random-offset detection audited against explanation-free rules + position-debiased neighbor discrimination + causal steering fidelity) is mandatory to avoid the `0.87–1.00` structural shortcut trap and embedding-template illusion.
+
+**Recommended Next Steps**:
+1. Scale `D2_Latent_DecoderPlusAct` to 5,000+ auto-labeled features (bootstrapped via `D3_Dual_ReadWrite`) and test cross-layer / cross-SAE-width transfer on Chronos-T5-Base/Large and ESM-2-650M.
+2. Extend `D3_Dual_ReadWrite` to proteins (`"Motif trigger"` + `"Causal logit effect"`) and genomic DNA models (`datasets/genomic_nt_subset/` with HyenaDNA / Nucleotide Transformer).
+3. Train D2 projectors with explicit **compositional mixture augmentation** ($z_a w_a + z_b w_b$) and **contrastive anti-collision regularization** to eliminate latent mode collapse.
+
+---
+
+## 8. References
+
+1. Meng, W., Guo, H., Jing, Y., Liu, D., Yao, Z., Wang, X., Hou, L., & Li, J. (2026). *SAEVerbalizer: Generating Explanations for Sparse Autoencoder Features via Representation Verbalization*. `arXiv:2608.13538`.
+2. Yamamoto, Y., Yoshida, K., & Shimizu, R. (2026). *Interpreting Diffusion Model Activations in Natural Language (DAO)*. `arXiv:2611.28621`.
+3. Karvonen, A., et al. (2025/2026). *Activation Oracles: Training and Evaluating LLMs as General-Purpose Activation Explainers*. `arXiv:2512.15674`.
+4. Pan, A., Chen, L., & Steinhardt, J. (2026). *LatentQA: Teaching LLMs to Decode Activations into Natural Language*. ICLR 2026 (`arXiv:2412.08686`).
+5. Ferrando, J., et al. (2026). *Language Models Can Explain Visual Features via Steering*. CVPR 2026 (`arXiv:2603.22593`).
+6. Mishra, A. (2026). *Dissecting Chronos: Sparse Autoencoders Reveal Causal Feature Hierarchies in Time Series Foundation Models*. ICLR 2026 TSALM Workshop (`arXiv:2603.10071`).
+7. Liu, B., & Xie, Y. (2026). *TSAE: Structured Sparse Autoencoders for Interpreting Time-Series Forecasting Models*. `arXiv:2610.04925`.
+8. Oublal, K., et al. (2026). *TimeSAE: Causal Sparse Decoding for Faithful Explanations of Black-Box Time Series Models*. ICML 2026 (`arXiv:2601.09776`).
+9. Simon, E., & Zou, J. (2025). *InterPLM: Discovering Interpretable Features in Protein Language Models via Sparse Autoencoders*. *Nature Methods* (`arXiv:2412.12101`).
+10. Guan, H., He, J., & Zhang, J. (2025). *Sparse Autoencoders Reveal Interpretable Structure in Small Gene Language Models*. AI4X 2025 (`arXiv:2507.07486`).
+11. Paulo, G., Mallen, A., Juang, C., & Belrose, N. (2025). *Automatically Interpreting Millions of Features in LLMs (`delphi`)*. ICML 2025 (`arXiv:2410.13928`).
+12. McCann, J. F. (2026). *Descriptive Collision in SAE Auto-Interpretability*. `arXiv:2605.12874`.
+13. Chen, X. (2026). *Scoring Explanations Without Reading Them: Structural Shortcuts in Auto-Interp Evaluation Data*. `arXiv:2610.37676`.
+
+
+════════════════════════════════════════════════════════════════════════════════
+                            RESEARCH PLAN
+════════════════════════════════════════════════════════════════════════════════
+
+# Research Plan: Verbalizers for Sparse Autoencoders in Non-LLM Models
+
+## 1. Motivation & Novelty Assessment
+
+### Why This Research Matters
+Sparse Autoencoders (SAEs) have emerged as a leading tool for decomposing superposed neural representations into interpretable features across non-language scientific models—including time-series foundation models (Chronos-T5), protein language models (ESM-2), and genomic sequence models (HyenaDNA). However, while LLM SAE interpretation has scaled to millions of features via automated text summarizers and latent activation verbalizers, **explaining SAE features in non-LLM domains without native language data remains a severe bottleneck**: for example, 82.8% of Chronos-T5 SAE features remain unlabeled (`unknown`) under heuristic correlation rules (*Dissecting Chronos*, Mishra 2026), and protein SAE annotation in *InterPLM* (Simon & Zou, 2025) relies heavily on pre-existing curated Swiss-Prot database tags. Scalable, faithful natural-language verbalizers for non-LLM SAEs would unlock mechanistic auditing, scientific hypothesis discovery, and causal steering across time-series, biological, and physical foundation models.
+
+### Gap in Existing Work
+Based on our literature review (`literature_review.md`), three critical gaps remain unaddressed:
+1. **No systematic comparison across verbalization paradigms in non-LLM domains**: Prior work explores either behavioral prompting on curated metadata (*InterPLM*), direct latent verbalization in same-modality LLMs (*SAEVerbalizer*, *Activation Oracles*) or vision/diffusion (*DAO*), or causal steering in vision (*Vision-Interp*), but no study compares **behavioral/few-shot ICL (D1)**, **cross-modal representation-space fine-tuning (D2)**, and **causal steering-informed verbalization (D3)** on the same non-LLM SAEs and LLM backbone.
+2. **Alien representation-space gap without token alignment**: Unlike *SAEVerbalizer*'s cross-LLM affine transfer (which requires token-aligned hidden states), non-LLM SAEs (continuous numerical waveforms, amino acid chains) share no vocabulary or token alignment with any verbalizer LLM. Whether a lightweight cross-modal projector trained on a subset of non-LLM SAE decoder directions can generalize to held-out features—and preserve algebraic structure under compositional addition ($w_a + w_b$) and sign reversal ($-w_a$)—remains untested in time-series and protein SAEs.
+3. **Shortcut-prone and collision-blind evaluation**: Recent audits prove that standard *Delphi* fuzzing/detection evaluations suffer from severe structural shortcuts (0.97+ accuracy without reading explanations; Chen, 2026) and descriptive collision (82% shared labels; McCann, 2026). No preliminary shortcut-proof, collision-aware, and causally grounded evaluation benchmark exists for non-LLM SAE verbalizers.
+
+### Our Novel Contribution
+We present the first systematic feasibility study, cross-paradigm benchmark, and shortcut-proof evaluation framework for **verbalizing SAE features in non-LLM domains without native language data**, spanning both a **newly fitted TopK SAE** on a time-series foundation model (`amazon/chronos-t5-small`) and a **public pretrained SAE** on a protein language model (`facebook/esm2_t6_8M_UR50D` + `InterPLM` Layer 4). Specifically, we:
+1. Quantify the **behavioral modality gap** between raw non-LLM inputs and structured domain descriptors + contrastive few-shot ICL (D1).
+2. Design and test a **cross-modal representation-space SAE verbalizer (D2)** using a trainable MLP projector with norm-matched placeholder injection + LoRA downstream fine-tuning into `Qwen/Qwen2.5-7B-Instruct`, evaluating zero-retrieval generalization to held-out features, unseen concept compositions, joint injection ($w_a + w_b$), and sign reversal ($-w_a$).
+3. Introduce **causal forecast-steering and logit-steering verbalizers (D3)** combining output-effect signatures with structured behavioral profiles.
+4. Establish a **4-axis shortcut-proof evaluation protocol**—Ground-Truth Alignment, Random-Offset Natural-Window Detection (audited against shuffled and explanation-free controls), Nearest-Neighbor Discrimination & Collision Rate, and Causal Steering Fidelity—scored via exact next-token logprobs from an independent, larger judge LLM (`Qwen/Qwen3-14B`).
+
+### Experiment Justification
+- **Experiment 1 (Chronos-T5 TopK SAE Fitting & InterPLM Public SAE Profiling)**: Establishes two diverse non-LLM testbeds (continuous numerical waveforms with exact ground-truth concepts + real ETT data; discrete protein sequences with public SAE + Swiss-Prot descriptions) and validates SAE reconstruction, sparsity, and causal relevance before verbalization.
+- **Experiment 2 (Direction 1 — Raw vs. Structured Zero-Shot vs. Contrastive Few-Shot ICL)**: Isolates how much structured domain encoding and contrastive few-shot examples overcome the non-LLM behavioral modality gap.
+- **Experiment 3 (Direction 2 — Cross-Modal Latent SAE Verbalizer & Algebraic Interventions)**: Tests whether a fine-tuned projector + LoRA LLM can verbalize unseen non-LLM SAE features directly from decoder vectors $w_{\text{dec}, i}$ without any example retrieval, whether it beats a closed-set $k$-NN decoder baseline, and whether algebraic operations ($w_a + w_b$, $-w_a$) induce coherent semantic shifts.
+- **Experiment 4 (Direction 3 — Causal Steering-Only & Hybrid Steering-Informed Verbalizer)**: Tests whether quantitative causal steering effects (Chronos forecast $\Delta\hat{y}$; ESM-2 amino-acid logit shifts) provide complementary mechanistic signal beyond activating inputs, especially for ambiguous/real-world features.
+- **Experiment 5 (4-Axis Shortcut-Proof & Collision-Aware Evaluation + Shortcut Audit)**: Evaluates all verbalizers and controls on identical held-out features, empirically demonstrating how peak-centered windows inflate explanation-free shortcut accuracy while our random-offset protocol eliminates leakage.
+
+---
+
+## 2. Research Question & Hypothesis Decomposition
+
+**Research Question**: *How effectively can natural-language verbalizers—spanning few-shot in-context learning, cross-modal representation-space fine-tuning, and causal steering-informed prompting—explain SAE features in non-LLM models without native language data, and how should such verbalizers be faithfully evaluated?*
+
+**Testable Sub-Hypotheses**:
+- **H1 (Modality Gap & Structured ICL)**: Feeding raw numeric arrays or raw amino-acid strings to an LLM (`Raw Zero-Shot`) yields poor concept alignment and high descriptive collision, whereas structured domain descriptors + contrastive few-shot exemplars (`D1_Struct_FewShot_ICL`) significantly improve all 4 evaluation axes ($p < 0.01$).
+- **H2 (Cross-Modal Latent Verbalization Feasibility)**: A lightweight projector mapping non-LLM SAE decoder directions $w_{\text{dec}, i}$ into `Qwen2.5-7B-Instruct` via norm-matched injection + LoRA (`D2_Latent`) generalizes significantly above shuffled controls and matches/exceeds closed-set $k$-NN decoder retrieval on held-out features—with zero inference-time example retrieval—and exhibits non-trivial semantic responsiveness under joint injection ($w_a + w_b$) and sign reversal ($-w_a$).
+- **H3 (Causal Steering Complementarity)**: Augmenting behavioral summaries with quantitative causal steering effects (`D3_Hybrid_Steering_ICL`) yields the highest Causal Steering Fidelity and Nearest-Neighbor Discrimination, particularly on real-world/unlabeled ETT and subtle protein features where input-only correlations suffer from descriptive collision.
+- **H4 (Evaluation Integrity)**: Naive peak-centered/highlighted detection windows admit high explanation-free shortcut accuracy ($>0.80$), whereas our random-offset natural-window protocol drives explanation-free and shuffled-explanation controls to chance ($\approx 0.50$) while preserving strong discrimination across verbalizer quality tiers.
+
+---
+
+## 3. Direction Budget (Top 3 Retained; 3 Pruned)
+
+Carried forward from `literature_review.md` (scored out of 20 across Literature Evidence, Hypothesis Fit, Information Gain, Feasibility):
+- **KEEP D1 (19.0/20)**: In-Context / Few-Shot Structured Behavioral Verbalizer (raw vs. structured descriptors vs. contrastive few-shot ICL).
+- **KEEP D2 (19.0/20)**: Cross-Modal Representation-Space Fine-Tuned SAE Verbalizer (MLP projector + norm-matched placeholder injection + LoRA downstream fine-tuning on `Qwen2.5-7B-Instruct`, tested on held-out features + joint/sign-reversal interventions).
+- **KEEP D3 (19.0/20)**: Causal / Steering-Informed Hybrid Verbalizer + 4-Axis Shortcut-Proof Evaluation Suite.
+- **PRUNED**: D4 Evo-2 7B/40B + Goodfire SAE (14.5/20; specialized FP8/StripedHyena2 infrastructure risk), D5 AVPO input-text DPO inverter (13.5/20; no native source text to invert), D6 End-to-end unsupervised NLA retraining base non-LLM (11.5/20; modifies base model, prohibitive cost).
+
+---
+
+## 4. Proposed Methodology
+
+### Domain 1: Time Series (`amazon/chronos-t5-small` + Fitted TopK SAE)
+1. **Corpus Construction (`src/ts_data.py`)**:
+   - **Synthetic Diagnostic Suite**: 6,000 deterministic univariate series (length $L=128$, fixed seed=42) covering **12 canonical temporal concepts** (400 series each = 4,800): `upward_linear_trend`, `downward_linear_trend`, `low_freq_seasonality`, `high_freq_oscillation`, `upward_level_shift`, `downward_level_shift`, `positive_spike_anomaly`, `negative_dip_anomaly`, `high_volatility_burst`, `damped_oscillation`, `accelerating_growth`, `white_noise_stationary`; plus **1,200 pairwise composite series** (6 canonical pairs × 200 each) for multi-concept / compositional testing.
+   - **Real-World ETT Windows**: 4,000 sliding windows ($L=128$) sampled cleanly from `datasets/ett/{ETTh1,ETTh2,ETTm1}.csv` across all 7 physical channels (strict temporal train/test split to prevent overlap).
+   - **External OOD Testbed**: Single-series items from `datasets/timeseries_exam/` (`AutonLab/TimeSeriesExam1`) resampled/cropped to $L=128$ with concept metadata preserved.
+2. **TopK SAE Fitting (`src/train_chronos_sae.py`)**:
+   - Extract token-level residual stream activations from `amazon/chronos-t5-small` ($d_{\text{model}}=512$) at **Encoder Block 3 (mid)** and **Encoder Block 5 (final)**.
+   - Train **TopK SAEs** ($d_{\text{SAE}}=4096$, $8\times$ expansion, $k=32$, unit-norm decoder columns, Adam lr=$3\times10^{-4}$, dead-feature resampling/auxiliary loss) and validate $R^2$ (fraction variance explained), reconstruction MSE, dead-feature rate, and downstream Chronos forecast impact ($\Delta\text{MSE}$ under SAE reconstruction vs. zero ablation).
+   - Select active, high-signal features (mean max activation above threshold, firing rate $0.005 < p < 0.25$) and compute **concept selectivity** (correlation / AUC / enrichment against the 12 synthetic concepts + real ETT activation share), partitioning features into **Train Split** (~400 features for D2 training + D1 few-shot pool) and **Held-Out Test Split** (**80 stratified features**: 48 concept-dominant, 16 composite/mixed, 16 real-ETT-dominant features that lack simple synthetic labels!).
+3. **Causal Forecast Steering (`src/chronos_steering.py`)**:
+   - For every selected feature $f$, inject $+\alpha w_{\text{dec}, f}$ (scaled to $1.5\times$ mean residual norm) at the encoder layer across 8 diverse neutral/flat and real ETT context windows ($L=128$) and generate Chronos-T5 median forecasts (horizon $H=32$).
+   - Quantify deterministic forecast deltas vs. unsteered baseline: $\Delta\text{level}$ (mean shift), $\Delta\text{slope}$ (trend shift), $\Delta\text{std}$ (volatility shift), $\Delta\text{low\_freq\_power}$, $\Delta\text{high\_freq\_power}$, $\Delta\text{max\_spike}$, $\Delta\text{min\_dip}$, plus steering consistency across contexts.
+
+### Domain 2: Proteins (`facebook/esm2_t6_8M_UR50D` + Public `InterPLM` Layer 4 SAE)
+1. **Activation & Metadata Collection (`src/protein_pipeline.py`)**:
+   - Load `facebook/esm2_t6_8M_UR50D` ($d=320$) and the public pretrained SAE `datasets/interplm_esm2_8m_sae/layer_4/ae_normalized.pt` ($d_{\text{SAE}}=10{,}240$, exact InterPLM normalization).
+   - Sample **6,000 diverse reviewed proteins** (length 60–380 aa, stratified across distinct functional annotations) from `datasets/swissprot_clap/`, split 4,500 activation-profiling / 1,500 held-out detection-test proteins.
+   - Identify active, non-trivial features (firing on 5–500 proteins) and compute: (a) top-activating protein windows, residue frequencies, consensus 3-mer/5-mer motifs, and physicochemical stats (hydrophobicity, net charge, aromaticity, cysteine/proline/glycine enrichment, sequence position bias); (b) ground-truth reference summaries aggregated strictly from Swiss-Prot functional descriptions of top-activating proteins; and (c) **Causal Logit Steering** shifts (injecting $+\alpha w_{\text{dec}, f}$ at Layer 4 across 8 diverse protein contexts and recording the top boosted/suppressed amino-acid output logits and physicochemical class shifts).
+   - Split active features with coherent ground-truth Swiss-Prot descriptions into **Train Split** (~400 features) and **Held-Out Test Split** (**80 features**).
+
+### Verbalizer Models (Unified Backbone: `Qwen/Qwen2.5-7B-Instruct`)
+All verbalizers produce concise 1–2 sentence natural-language feature explanations (max 90 tokens, greedy decoding `temperature=0.0` for deterministic reproducibility) on the exact same 80 held-out test features per domain:
+1. **`B0_Shuffled`** (Control): Random derangement of `D3_Hybrid` explanations across test features.
+2. **`B1_ExplainFree_Rule`** (Shortcut Audit Control): Logistic/heuristic rule over window metadata (peak position, activation count, variance) without reading any explanation.
+3. **`B2_Raw_ZeroShot`** (D1a Baseline): Top-5 activating raw numerical sequences (TS, subsampled/rounded) or raw 25-aa substrings (Protein) $\to$ `Qwen2.5-7B-Instruct`.
+4. **`B3_kNN_Decoder`** (Latent Closed-Set Baseline): Cosine nearest-neighbor in SAE decoder vector space $w_{\text{dec}}$ returning the training feature's reference explanation.
+5. **`D1_Struct_ZeroShot`**: Structured statistical/spectral/motif profile of top-5 activating examples $\to$ `Qwen2.5-7B-Instruct`.
+6. **`D1_Struct_FewShot_ICL`**: Structured top-5 activating profile + 3 contrastive non-activating examples + 5-shot domain exemplars from train split $\to$ `Qwen2.5-7B-Instruct`.
+7. **`D2_Latent_DecoderOnly`**: Cross-modal MLP projector $P_\phi: \mathbb{R}^{d_{\text{non-LLM}}} \to \mathbb{R}^{4 \times d_{\text{LLM}}}$ mapping $w_{\text{dec}, f}$ into 4 `?` placeholder positions via norm-matched additive injection at Layer 1 of `Qwen2.5-7B-Instruct` + LoRA ($r=16, \alpha=32$) on downstream layers $l > 1$. Zero behavioral examples at inference!
+8. **`D2_Latent_DecoderPlusAct`**: Same cross-modal architecture taking concatenated $[w_{\text{dec}, f}, \bar{h}_f]$ (decoder direction + mean activating residual state, normalized).
+   - *Intervention Suite on D2*: Test **Joint Compositional Injection** ($P_\phi(\text{norm}(w_a + w_b))$) on 30 concept pairs and **Sign Reversal** ($P_\phi(-w_a)$) on 24 directional features (upward $\leftrightarrow$ downward trend, level shift, spike $\leftrightarrow$ dip).
+9. **`D3_Steering_Only`**: Quantitative causal steering effect signature alone (with 3-shot format exemplars) $\to$ `Qwen2.5-7B-Instruct`.
+10. **`D3_Hybrid_Steering_ICL`**: Structured top-5 behavioral profile + contrastive negatives + quantitative causal steering signature + 5-shot ICL exemplars $\to$ `Qwen2.5-7B-Instruct`.
+
+### 4-Axis Shortcut-Proof & Collision-Aware Evaluation Suite
+Independent Judge/Scorer: **`Qwen/Qwen3-14B`** (larger, distinct generation family, `enable_thinking=False`) + **`sentence-transformers/all-MiniLM-L6-v2`** for dense embeddings:
+- **Axis 1 (Ground-Truth Alignment)**:
+  - Embedding cosine similarity $\cos(E(e_f), E(e_f^{\text{GT}}))$ and `Qwen3-14B` 1–5 semantic agreement score (rescaled to $[0,1]$) against ground-truth synthetic/Swiss-Prot reference descriptions.
+  - For Time Series: also exact concept-category accuracy on the 48 single-concept test features + OOD `TimeSeriesExam1` concept consistency.
+- **Axis 2 (Shortcut-Proof Detection Scoring)**:
+  - Per test feature $f$, sample 4 held-out windows (2 active, 2 inactive) cropped with **uniform random temporal/sequence offsets** (never centered on peak activation, identical length, zero activation highlighting).
+  - Compute exact next-token logprob score $s = \text{softmax}(\ell_{\text{YES}}, \ell_{\text{NO}})_{\text{YES}}$ from `Qwen3-14B` given $(e_f, \text{window summary})$. Report **Balanced Accuracy** and **AUROC**.
+  - Explicitly report `B0_Shuffled` and `B1_ExplainFree_Rule` on the exact same windows, AND run a small **Shortcut Vulnerability Audit** comparing our random-offset windows against naive peak-centered windows!
+- **Axis 3 (Nearest-Neighbor Discrimination & Descriptive Collision)**:
+  - Pair each test feature $f$ with its closest active neighbor $g = \arg\max_{g \neq f} \cos(w_{\text{dec}, f}, w_{\text{dec}, g})$. Present an activating example from $f$ and one from $g$ (in both orders A/B and B/A to cancel position bias!) and measure **Discrimination Accuracy** via `Qwen3-14B` exact `A`/`B` logprobs.
+  - Measure **Descriptive Collision Rate** (fraction of features whose explanation has cosine similarity $>0.85$ with another feature's explanation) and **Mean Pairwise Similarity** (lower = less collapse).
+- **Axis 4 (Causal Steering Fidelity)**:
+  - Extract predicted causal effect polarity/concept from $e_f$ using `Qwen3-14B` and compute agreement with the empirically measured Chronos-T5 forecast shift $\Delta\hat{y}$ (exact directional match / correlation across 6 forecast shift dimensions) and ESM-2 amino-acid class logit shifts (top-3 physicochemical class overlap / Spearman correlation).
+
+### Statistical Analysis Plan
+- Report means with **95% bootstrap confidence intervals** ($B=2{,}000$ resamples over the 80 held-out test features).
+- Perform **paired two-sided permutation tests / Wilcoxon signed-rank tests** across test features for key pairwise comparisons (D1_Struct_FewShot vs. B2_Raw; D2_Latent vs. B0_Shuffled and B3_kNN; D3_Hybrid vs. D1_Struct_FewShot), reporting exact $p$-values (Holm-Bonferroni corrected) and **paired Cohen's $d$** effect sizes.
+
+---
+
+## 5. Compute, Environment & Execution Timeline (DSI Slurm)
+
+All training, activation extraction, LLM inference, and evaluation run strictly on **DSI Slurm GPU nodes** (`--account=general_group --partition=general --gres=gpu:1`), logging every job into `dsi-slurm-artifacts/<JOB_ID>/job.json`.
+1. **Setup & Smoke Test (~10 min)**: Install `torch`, `transformers`, `peft`, `accelerate`, `scipy`, `scikit-learn`, `matplotlib`, `seaborn`, `sentence-transformers`, `chronos-forecasting`, `einops` into `.venv` via `uv add --project .`; run a quick 1-GPU Slurm smoke test verifying CUDA, `HF_HOME`, Chronos-T5, ESM-2, and Qwen loading.
+2. **Stage A — Non-LLM SAE Pipelines (~15 min, parallel Slurm jobs)**:
+   - Job A1: Generate TS corpus + extract Chronos-T5-small activations + train TopK SAEs (Block 3 & 5) + profile features + run causal forecast steering.
+   - Job A2: Load ESM-2-8M + public InterPLM Layer 4 SAE + profile 6,000 SwissProtCLAP proteins + run causal logit steering.
+3. **Stage B — Verbalizers D1, D2, D3 (~25 min, parallel Slurm jobs)**:
+   - Job B1: Run D1 (`B2_Raw`, `D1_Struct_ZeroShot`, `D1_Struct_FewShot_ICL`) & D3 (`D3_Steering_Only`, `D3_Hybrid_Steering_ICL`) & `B3_kNN` on Time Series & Proteins with `Qwen2.5-7B-Instruct`.
+   - Job B2: Train & evaluate `D2_Latent_DecoderOnly` and `D2_Latent_DecoderPlusAct` (+ Joint Injection & Sign Reversal interventions) on Time Series with `Qwen2.5-7B-Instruct`.
+   - Job B3: Train & evaluate `D2_Latent_DecoderOnly` and `D2_Latent_DecoderPlusAct` on Proteins with `Qwen2.5-7B-Instruct`.
+4. **Stage C — 4-Axis Shortcut-Proof Evaluation (~15 min, Slurm GPU job)**:
+   - Job C1: Run `Qwen3-14B` + `all-MiniLM-L6-v2` 4-axis evaluation + shortcut audit across all verbalizers & controls for both domains.
+5. **Stage D — Analysis, Plots & Final Documentation (~20 min)**:
+   - Statistical tests, error analysis, publication-quality figures (`figures/`), `REPORT.md`, and `README.md`.
+
+---
+
+## 6. Potential Challenges & Mitigations
+- **`chronos-forecasting` dependency conflicts**: Chronos-T5 is a standard HuggingFace T5 (`AutoModelForSeq2SeqLM.from_pretrained("amazon/chronos-t5-small")`) with simple uniform-bin mean-scaling tokenization! If `chronos-forecasting` has version conflicts with latest `transformers`, we can either install compatible versions OR implement the exact 30-line `MeanScaleUniformBins` tokenizer directly on top of `transformers.T5ForConditionalGeneration` (giving us even cleaner direct hook access to encoder hidden states and `generate()`!). We will test `chronos-forecasting` first and verify exact equivalence.
+- **Training data supervision for D2 (Cross-Modal Latent Verbalizer)**: To avoid circularity, D2 is trained strictly on **train-split features** (disjoint from the 80 test features), and we report performance on (a) all held-out test features, (b) features whose closest training decoder cosine similarity is $<0.5$ (hard generalization subset), and (c) compositional & sign-reversal interventions.
+- **Slurm preemption on `general` partition**: Keep each job modular and short (10–30 min), save checkpoints/artifacts to workspace immediately, and log every job cleanly in `dsi-slurm-artifacts/<JOB_ID>/`.
+
+
+════════════════════════════════════════════════════════════════════════════════
+                          LITERATURE REVIEW
+════════════════════════════════════════════════════════════════════════════════
+
+# Literature Review: Verbalizers for Sparse Autoencoders in Non-LLM Models
+
+## 1. Research Area Overview
+
+Sparse Autoencoders (SAEs) decompose superposed neural representations into sparse, overcomplete dictionaries of putatively monosemantic features. While SAE feature interpretation has matured rapidly for Large Language Models (LLMs)—evolving from behavioral top-activating text summarization (*Delphi*, Paulo et al., 2025) to direct representation-space verbalization (*LatentQA*, Pan et al., 2026; *Activation Oracles*, Karvonen et al., 2026; *SAEVerbalizer*, Meng et al., 2026)—**verbalizing SAE features in non-LLM domains without native language data** (such as time series, proteins, and genomics) remains largely unsolved.
+
+Two fundamental barriers separate non-LLM SAE verbalization from LLM auto-interpretability:
+1. **Behavioral Modality Gap**: Top-activating inputs are numerical waveforms (`[0.12, 0.45, ...]`), amino acid chains (`MVRLF...`), or DNA sequences (`ATCG...`), not readable prose. Standard LLM explainers struggle to infer temporal dynamics, spectral patterns, or biophysical motifs from raw tokens without structured domain representations, few-shot demonstrations, or external metadata.
+2. **Representation-Space Gap**: Non-LLM SAE decoder directions $w_{\text{dec}, i} \in \mathbb{R}^{d_{\text{non-LLM}}}$ reside in an alien latent space that shares neither vocabulary nor token-level alignment with any verbalizer LLM. Unlike *SAEVerbalizer* (same LLM or token-aligned cross-LLM affine adapter), cross-modal verbalization requires either projecting non-LLM decoder/activation vectors into an LLM's injection space (*DAO*, Yamamoto et al., 2026) or grounding explanations in structured behavioral and causal-intervention signatures (*Vision-Interp*, Ferrando et al., 2026).
+
+Meanwhile, recent methodological audits reveal severe failure modes in standard SAE explanation evaluation—namely **descriptive collision** (McCann, 2026) and **structural evaluation shortcuts** (Chen, 2026)—creating an urgent need for preliminary, shortcut-proof evaluation protocols tailored to non-LLM SAE verbalizers.
+
+---
+
+## 2. Key Papers
+
+### Pillar A: Activation Verbalizers & Representation-Space Explainers
+
+#### 1. SAEVerbalizer: Generating Explanations for Sparse Autoencoder Features via Representation Verbalization
+- **Authors**: Weihan Meng, Hongzhu Guo, Yi Jing, Dewen Liu, Zijun Yao, Xiaozhi Wang, Lei Hou, Juanzi Li (2026, `arXiv:2608.13538`)
+- **Key Contribution**: Directly verbalizes SAE features from their decoder directions $v_f \in \mathbb{R}^D$ without corpus-scale example retrieval.
+- **Methodology**: Norm-matched additive injection at layer $L_{\text{inj}}$ over a fixed prompt's injection span: $h'_{b,s} = h_{b,s} + \alpha \bar{n}_b \hat{v}_{f_b}$, where $\bar{n}_b$ is the mean span activation norm. Only downstream layers ($l > L_{\text{inj}}$) are fine-tuned on filtered Neuronpedia feature–explanation pairs. For cross-LLM transfer, an affine adapter $A(x) = Wx + b$ trained via MSE on token-aligned hidden states maps source directions via $W v^{(s)}_f$.
+- **Results**: Best 27B-L16 model achieves 52.3% / 80.5% / 56.1% Reference Agreement (GTS/LIG/GG), transfers zero-shot across SAE widths (262k $\to$ 65k: 64.4% GTS), improves 1B-L7 via 27B adapter transfer, and exhibits compositional joint injection and coherent sign-reversal shifts.
+- **Code Available**: Not publicly released; fully specified in Equations 1–3.
+- **Relevance**: Blueprint for our fine-tuned decoder-direction verbalizer; highlights the core open challenge when source and verbalizer models share *no* token alignment (non-LLM $\to$ LLM).
+
+#### 2. Interpreting Diffusion Model Activations in Natural Language (DAO)
+- **Authors**: Yukinori Yamamoto, Kotaro Yoshida, Ryotaro Shimizu (2026, `arXiv:2611.28621`)
+- **Key Contribution**: First cross-modal Activation Oracle extending LatentQA to a non-LLM modality (latent diffusion models).
+- **Methodology**: Trains a lightweight convolutional/projection adapter $G_\phi$ mapping spatial DM activations into $P$ soft tokens injected at `?` placeholder positions in a decoder LLM, trained on 2.5M QA pairs over 500k activation samples. Enables open-ended QA, gradient-based LoRA steering, and attribution patching.
+- **Results**: Outperforms a larger VLM reading decoded intermediate images across all denoising steps and beats VLM-based steering baselines.
+- **Code Available**: Placeholder repo (`github.com/yamanoko/dao`, coming soon).
+- **Relevance**: Proves cross-modal projection from a non-LLM representation space into a verbalizer LLM is viable and preserves activation geometry.
+
+#### 3. Activation Oracles (AO) & LatentQA
+- **Authors**: Karvonen et al. (2025/2026, `arXiv:2512.15674`); Pan, Chen, & Steinhardt (ICLR 2026, `arXiv:2412.08686`)
+- **Key Contribution**: Generalist natural-language decoders over activations via norm-matched placeholder injection (`Layer l: ? ? ? <question>`) and diversified multi-task training (system-prompt QA, binary classification, self-supervised context prediction).
+- **Results**: AOs generalize far out-of-distribution (recovering hidden fine-tuned knowledge and SAE feature semantics), matching or exceeding white-box baselines on 4/4 auditing tasks.
+- **Code Available**: Yes (`code/activation_oracles`, `code/latentqa`).
+- **Relevance**: Provides reusable PyTorch injection hooks and LoRA fine-tuning recipes for our Direction 1 verbalizer.
+
+#### 4. Faithful Activation Verbalization (AVPO)
+- **Authors**: Haiyan Zhao et al. (2026, `arXiv:2609.34033`)
+- **Key Contribution**: Uses a Q-Former cross-attention adapter + two-stage text inversion with Direct Preference Optimization (DPO) rewards for gist/detail recovery and anchor F1 to cut verbalizer hallucinations (+17.1 pp gist, +9.3 pp detail).
+- **Relevance**: Informs Q-Former/MLP adapter choices and underscores why hallucination/faithfulness must be audited explicitly.
+
+#### 5. Language Models Can Explain Visual Features via Steering
+- **Authors**: Javier Ferrando et al. (CVPR 2026, `arXiv:2603.22593`)
+- **Key Contribution**: Explains vision-encoder TopK SAE features ($d_{\text{SAE}} = 8{,}192$) by causally steering the vision encoder with $\alpha W_{\text{dec}}[i,:]$ on an empty image, and introduces **Steering-informed Top-k** (hybrid causal + top-activating examples), achieving state-of-the-art explanation quality across four metrics.
+- **Code Available**: Yes (`code/vision-interp`).
+- **Relevance**: Direct inspiration for our Direction 3 (causal output-effect / steering-informed hybrid verbalizer for Chronos-T5 and ESM-2 SAEs).
+
+---
+
+### Pillar B: SAEs in Non-LLM Scientific & Time-Series Domains
+
+#### 6. Dissecting Chronos: Sparse Autoencoders Reveal Causal Feature Hierarchies in Time Series Foundation Models
+- **Authors**: Anurag Mishra (ICLR 2026 TSALM Workshop, `arXiv:2603.10071`)
+- **Key Contribution**: First SAE analysis of a time-series foundation model (**Chronos-T5-Large**, 710M, 4,096 discrete value bins).
+- **Methodology**: TopK SAEs ($d_{\text{SAE}} = 8 \times d_{\text{model}} = 8{,}192$, $k=64$) across 6 layers. Evaluates on a **synthetic diagnostic suite** (11 concepts: trend $\uparrow/\downarrow$, seasonality, level shift $\uparrow/\downarrow$, frequency high/low, volatility high/low, noise, unknown) and **ETT** (`ETTh1/ETTm1`) via single-feature and progressive ablation ($\Delta\text{CRPS}$).
+- **Results**: 100% of 392 ablated features yield strictly positive $\Delta\text{CRPS}$ (confirming causal relevance). Mid-encoder (block 11) is a causally critical change-detection hub (max $\Delta\text{CRPS}=38.61$); final encoder (block 23) has richest taxonomy coverage (59.8% labeled). Crucially, **82.8% of features globally remain `unknown`** under heuristic correlation labeling!
+- **Relevance**: Motivates using Chronos-T5 + TopK SAEs as our primary fitted non-LLM testbed—and directly exposes the labeling bottleneck that natural-language verbalizers can solve.
+
+#### 7. TSAE: Structured Sparse Autoencoders for Interpreting Time-Series Forecasting Models
+- **Authors**: Baoxi Liu, Yi Xie (2026, `arXiv:2610.04925`)
+- **Key Contribution**: Structured time-series SAE (shared + variable-routed private dictionaries, gated detection–magnitude separation, conditional temporal continuity) on frozen PatchTST across `ETTh1`, `ETTh2`, `ETTm1`, plus the **TSEVAL** 6-axis evaluation protocol (hidden reconstruction, forecast consistency NFRE, feature purity, physical calibration, forecast sensitivity, intervention).
+- **Results**: Reduces NFRE by 4.3–26.4% vs. 4 baseline SAEs; reveals that reconstruction fidelity alone does not guarantee semantic or physical interpretability.
+- **Relevance**: Supplies ETT benchmarks and physical-calibration / forecast-sensitivity metrics for evaluating time-series SAE verbalizers.
+
+#### 8. TimeSAE: Causal Sparse Decoding for Faithful Explanations of Black-Box Time Series Models
+- **Authors**: Khalid Oublal et al. (ICML 2026, `arXiv:2601.09776`)
+- **Key Contribution**: JumpReLU SAE with counterfactual contrastive loss and compositional consistency for OOD-faithful time-series concept explanations across 8 datasets (including ETT and synthetic series).
+- **Relevance**: Establishes causal faithfulness and compositionality principles for time-series concept evaluation.
+
+#### 9. InterPLM: Discovering Interpretable Features in Protein Language Models via Sparse Autoencoders
+- **Authors**: Elana Simon, James Zou (Nature Methods 2025, `arXiv:2412.12101`)
+- **Key Contribution**: Trains and publicly releases SAEs ($32\times$ expansion, 10,240 features/layer) across all layers of **ESM-2-8M** and **ESM-2-650M**.
+- **Methodology & Results**: Up to 2,548 SAE features/layer align with 143 known Swiss-Prot biological concepts (vs. only 46 raw neurons across 15 concepts), evaluated via per-amino-acid precision and per-domain recall (domain-level F1). Also prompts Claude-3.5-Sonnet with Swiss-Prot metadata + activating regions to auto-interpret unannotated features, and validates via steering. Randomized-PLM SAEs recover only single amino acids, not complex biology (vital negative control!).
+- **Code & Checkpoints Available**: Yes (`code/interPLM`, `Elana/InterPLM-esm2-8m` downloaded to `datasets/interplm_esm2_8m_sae/`).
+- **Relevance**: Ideal **secondary validation domain with existing public SAEs**, paired with `vinesmsuic/SwissProtCLAP` (541k protein sequences + functional descriptions).
+
+#### 10. Sparse Autoencoders Reveal Interpretable Structure in Small Gene Language Models
+- **Authors**: Haoxiang Guan, Jiyan He, Jie Zhang (AI4X 2025, `arXiv:2507.07486`)
+- **Key Contribution**: Fits $32\times$ SAEs (8,192 features) on Layer 3 of **HyenaDNA-small-32k**, recovering nucleotide-specific (F1 up to 0.687) and JASPAR TFBS motif features (C2H2 zinc finger, MADS-box; F1 0.46–0.58, precision up to 0.836).
+- **Relevance**: Confirms even small genomic LMs yield interpretable SAE features; informs our optional genomic subset (`datasets/genomic_nt_subset/`).
+
+---
+
+### Pillar C: Automated Interpretability Evaluation & Pitfalls
+
+#### 11. Automatically Interpreting Millions of Features in LLMs (`delphi`)
+- **Authors**: Gonçalo Paulo, Alex Mallen, Caden Juang, Nora Belrose (ICML 2025, `arXiv:2410.13928`)
+- **Key Contribution**: Open-source auto-interp pipeline introducing five scalable scoring metrics: **detection** (binary classification of active vs. inactive contexts), **fuzzing** (judging highlighted active tokens), **surprisal**, **embedding**, and **intervention scoring**.
+- **Code Available**: Yes (`code/delphi`).
+
+#### 12. Descriptive Collision in SAE Auto-Interpretability
+- **Authors**: Jordan F. McCann (2026, `arXiv:2605.12874`)
+- **Key Contribution**: Shows 82.1% of human-annotated SAE features share an annotation with another feature (mean reuse 3.07×; "plural nouns" labels 101 features). Proves detection scoring is **invariant to collision** and introduces **discrimination scoring** (distinguishing target feature $f$ from neighbor features $g$ using $e_f$) and **collision-adjusted detection**.
+- **Relevance**: Critical for non-LLM SAEs, where naive verbalizers easily collapse into generic labels like `"seasonal pattern"` or `"alpha helix"` for dozens of distinct features!
+
+#### 13. Scoring Explanations Without Reading Them: Structural Shortcuts in Auto-Interp Evaluation Data
+- **Authors**: Xupeng Chen (2026, `arXiv:2610.37676`)
+- **Key Contribution**: Demonstrates that explanation-free heuristic rules reading only window cropping/highlighting cues achieve **0.969–0.979 balanced accuracy** on Neuronpedia/delphi fuzzing items (beating LLM scorers at 0.838). Prescribes mandatory remedies: **random-offset natural windows**, **shuffled-explanation controls**, and **explanation-free baseline reporting**.
+- **Relevance**: Directly governs how we construct our preliminary non-LLM verbalizer evaluation benchmark so our scores measure true explanation quality rather than window-centering artifacts.
+
+---
+
+## 3. Research Direction Budget & Scoring (Phase 1 Selection)
+
+Per the Direction Budget policy, we enumerated 6 plausible research directions for verbalizing non-LLM SAEs, scored each on a 1–5 scale across four criteria, and retained the **top 3 directions** for implementation and experimentation.
+
+| # | Research Direction | Lit. Evidence | Hypothesis Fit | Info Gain | Feasibility | **Total (/20)** | Decision |
+|---|---|---|---|---|---|---|---|
+| **D1** | **In-Context / Few-Shot Structured Behavioral Verbalizer** (raw tokens vs. statistical/spectral/motif descriptors + few-shot exemplars + contrastive/negative examples) | 4.5 | 5.0 | 4.5 | 5.0 | **19.0** | **KEEP (#1)** |
+| **D2** | **Cross-Modal Representation-Space SAE Verbalizer** (trainable MLP/linear projector mapping non-LLM SAE decoder direction $w_{\text{dec}, i}$ + pooled activating hidden states into a frozen/LoRA LLM verbalizer, extending *SAEVerbalizer* / *DAO*; tested on held-out features, joint injection & sign reversal) | 5.0 | 5.0 | 5.0 | 4.0 | **19.0** | **KEEP (#2)** |
+| **D3** | **Causal / Steering-Informed Hybrid Verbalizer + Shortcut-Proof Multi-Axis Evaluation** (combine top-activating behavioral summaries with causal feature-steering output shifts—e.g., Chronos forecast $\Delta\hat{y}$ or ESM-2 logit shifts—and benchmark all verbalizers on GT concept F1/similarity, shortcut-proof detection, neighbor discrimination, and causal fidelity) | 4.5 | 5.0 | 5.0 | 4.5 | **19.0** | **KEEP (#3)** |
+| D4 | *Genomics-scale Evo 2 (7B/40B) + Goodfire Evo-2 SAE Verbalization* | 4.0 | 4.5 | 4.0 | 2.0 | **14.5** | **PRUNED** — Evo 2 requires specialized StripedHyena2/FP8 H100 infrastructure; Chronos-T5 (fitted SAE) + InterPLM ESM-2-8M (public SAE) deliver cleaner cross-domain coverage at $10\times$ lower compute risk. |
+| D5 | *Two-Stage Input-Reconstruction DPO Inverter (AVPO-style, 2609.34033)* | 4.0 | 3.5 | 3.5 | 2.5 | **13.5** | **PRUNED** — Raw float series and amino-acid strings have no natural-language "source text" to invert directly, making lexical-anchor DPO ill-posed without an intermediate symbolic summary (already covered by D1/D2). |
+| D6 | *End-to-End Unsupervised Natural Language Autoencoder / Retraining Target Non-LLM* | 3.5 | 2.5 | 3.5 | 2.0 | **11.5** | **PRUNED** — Modifies/retrains the base non-LLM rather than explaining SAEs of a fixed pretrained non-LLM; prohibitive training cost. |
+
+---
+
+## 4. Common Methodologies, Baselines & Evaluation Metrics
+
+### Non-LLM Models & SAEs (Two Complementary Domains)
+1. **Primary Fitted Domain — Time Series (`amazon/chronos-t5-small` or `chronos-t5-base`)**: Fit TopK SAEs ($8\times$ expansion, $k=32$ or $64$, using `code/dictionary_learning/`) on mid- and final-encoder residual streams over a rich synthetic diagnostic suite (11+ known generative concepts + compositions) and real ETT (`ETTh1`, `ETTh2`, `ETTm1`) + `TimeSeriesExam1` windows.
+2. **Secondary Public-SAE Domain — Proteins (`facebook/esm2_t6_8M_UR50D` + public `Elana/InterPLM-esm2-8m` Layer 4 SAE)**: 10,240 pretrained sparse features (`datasets/interplm_esm2_8m_sae/`), paired with `SwissProtCLAP` protein sequences and functional descriptions (`datasets/swissprot_clap/`).
+
+### Standard Baselines to Compare
+- **Raw-Input Zero-Shot LLM**: Feed raw numeric series or raw amino-acid substrings of top-$k$ activating examples directly to an LLM (measures the baseline modality gap).
+- **Random / Shuffled Explanation Control**: Permute explanations across features (mandatory lower bound from Chen, 2026).
+- **Explanation-Free Structural Rule**: Rule reading only window positions/activation mask counts without reading the explanation (mandatory shortcut audit from Chen, 2026).
+- **Nearest-Neighbor / Linear Probe Concept Classifier**: Supervised baseline over decoder directions $w_{\text{dec}, i}$ (tests whether latent verbalizer exceeds closed-set classification).
+- **Randomized-Backbone SAE Control** (InterPLM): Verify verbalizer sensitivity to genuinely learned features vs. trivial token/bin identity features.
+
+### Recommended Multi-Axis Evaluation Metrics
+1. **Ground-Truth Concept Alignment (Controlled & Real)**:
+   - *Time Series*: Concept classification accuracy / Macro-F1 and LLM-judge / embedding cosine similarity against known synthetic generative concepts (and `TimeSeriesExam1` tags).
+   - *Proteins*: Semantic similarity & LLM-judge agreement against Swiss-Prot functional descriptions / InterPLM concept annotations (domain-level F1).
+2. **Shortcut-Proof Detection / Simulation Scoring** (*Delphi* + Chen 2026 fixes):
+   - Binary detection balanced accuracy and simulation correlation on **random-offset natural windows** (never peak-centered!), explicitly reported alongside the **shuffled-explanation control** and **explanation-free baseline**.
+3. **Discrimination / Collision-Adjusted Score** (McCann, 2026):
+   - Pair each feature $f$'s explanation $e_f$ with its nearest-neighbor SAE features (by decoder cosine similarity $\cos(w_{\text{dec}, f}, w_{\text{dec}, g})$) and measure whether a scorer can distinguish $f$'s activating inputs from $g$'s activating inputs using $e_f$, plus lexical/semantic collision rate across features.
+4. **Causal / Steering Fidelity** (*Dissecting Chronos*, *Vision-Interp*, *SAEVerbalizer*):
+   - *Chronos-T5*: Steer feature $f$ on neutral/flat or held-out context windows ($z_f \leftarrow +\alpha$) and measure whether the quantitative forecast shift ($\Delta\text{slope}$, $\Delta\text{level}$, $\Delta\text{variance}$, $\Delta\text{spectral power}$) matches the direction/concept stated by the verbalizer!
+   - *Latent Verbalizer Interventions*: Test joint injection ($w_a + w_b$) for compositional verbalization and direction reversal ($-w_a$) for semantic shift.
+
+---
+
+## 5. Gaps, Opportunities & Concrete Recommendations for Experiment Runner
+
+- **Key Research Gap**: No published work systematically compares **behavioral/few-shot ICL verbalizers (D1)**, **cross-modal representation-space fine-tuned verbalizers (D2)**, and **causal steering-informed hybrid verbalizers (D3)** on non-LLM SAEs, nor audits them under **collision-aware and shortcut-proof evaluation**.
+- **Immediate Action Plan for Experiment Runner**:
+  1. **Setup on DSI Slurm GPU (`general` partition)**: Install `torch`, `transformers`, `peft`, `chronos-forecasting`, `scipy`, `scikit-learn`, `sentence-transformers` in `.venv`.
+  2. **Chronos-T5 SAE Pipeline**: Extract mid- & final-encoder activations of `amazon/chronos-t5-small` (fast, $d=512$) on a deterministic synthetic diagnostic generator (12+ temporal concepts + multi-concept compositions) + `ETTh1/ETTm1` + `TimeSeriesExam1`, and fit TopK SAEs ($d_{\text{SAE}}=4096, k=32$).
+  3. **InterPLM ESM-2 Public SAE Pipeline**: Load `datasets/interplm_esm2_8m_sae/layer_4/ae_normalized.pt` on `facebook/esm2_t6_8M_UR50D` over a stratified 5k–10k protein subset of `datasets/swissprot_clap/`.
+  4. **Implement & Compare Verbalizer Families (D1, D2, D3)** using an open-weight local LLM backbone (e.g., `Qwen/Qwen2.5-7B-Instruct` or `Qwen/Qwen2.5-3B-Instruct` for fast LoRA + projector training on 1–2 GPUs) plus optional API/stronger LLM judge for scoring.
+  5. **Run Full 4-Axis Shortcut-Proof Evaluation** (GT alignment, random-offset detection vs. shuffled & explanation-free controls, neighbor discrimination / collision rate, and causal steering fidelity) across held-out features, including compositional injection and cross-SAE transfer tests.
+
+
+════════════════════════════════════════════════════════════════════════════════
+                          PAPER REQUIREMENTS
+════════════════════════════════════════════════════════════════════════════════
+
+Generate a complete academic paper with the following structure:
+
+1. TITLE
+   - Clear, specific, informative
+   - Should convey main finding or contribution
+
+2. AUTHOR
+   - Use this exact author line in the \author{} block: Chenhao Tan and NeuriCo
+
+3. ABSTRACT (150-250 words)
+   - Problem statement
+   - Approach
+   - Key results
+   - Significance
+
+4. INTRODUCTION
+   - Research problem and motivation
+   - Gap in existing work
+   - Our contribution (be specific)
+   - Paper organization
+
+5. RELATED WORK
+   - Organized by theme/approach
+   - Position our work relative to prior work
+   - Cite papers from literature review
+
+6. METHODOLOGY
+   - Clear description of approach
+   - Experimental setup
+   - Datasets used
+   - Evaluation metrics
+   - Baselines
+
+7. RESULTS
+   - Present results with tables and figures
+   - Statistical analysis
+   - Comparison to baselines
+   - Ablation studies (if applicable)
+
+8. DISCUSSION
+   - Interpretation of results
+   - Limitations
+   - Broader implications
+
+9. CONCLUSION
+   - Summary of contributions
+   - Key findings
+   - Future work
+
+10. REFERENCES
+   - BibTeX format
+   - All cited papers
+
+════════════════════════════════════════════════════════════════════════════════
+                          OUTPUT FORMAT
+════════════════════════════════════════════════════════════════════════════════
+
+Create a MODULAR LaTeX project with the following directory structure:
+
+paper_draft/
+├── main.tex              # Main file that imports all sections
+├── references.bib        # BibTeX references
+├── sections/
+│   ├── abstract.tex      # Abstract content
+│   ├── introduction.tex  # Introduction section
+│   ├── related_work.tex  # Related work section
+│   ├── methodology.tex   # Methodology section
+│   ├── results.tex       # Results section
+│   ├── discussion.tex    # Discussion section
+│   └── conclusion.tex    # Conclusion section
+├── figures/              # Directory for any generated figures
+├── tables/               # Directory for complex standalone tables
+└── appendix/             # Directory for appendix sections (if needed)
+
+INSTRUCTIONS:
+1. First, create the directory structure above (mkdir -p paper_draft/sections paper_draft/figures paper_draft/tables paper_draft/appendix)
+2. Write main.tex using the EXACT preamble for NEURIPS:
+
+   \documentclass{article}
+   \usepackage[final]{neurips_2025}  % NEURIPS style (neurips_2025.sty is in paper_draft/)
+   \usepackage[hidelinks]{hyperref}  % REQUIRED: clickable links
+   \usepackage{booktabs}  % REQUIRED: professional tables
+   \usepackage{graphicx}
+   \usepackage{amsmath,amssymb}
+
+   % Import command files
+   \input{commands/math}
+   \input{commands/general}
+   \input{commands/macros}
+
+   % Use this bibliography style:
+   \bibliographystyle{plainnat}
+
+   \author{Chenhao Tan and NeuriCo}
+
+   - Use \input{sections/...} to include each section
+   - Use \bibliography{references} for references
+3. Write each section file with COMPLETE content (no placeholders)
+4. Each section file should include its \section{} command
+5. Write references.bib with all citations in BibTeX format
+6. After writing all files, compile the paper:
+   cd paper_draft && pdflatex -interaction=nonstopmode main.tex && bibtex main && pdflatex -interaction=nonstopmode main.tex && pdflatex -interaction=nonstopmode main.tex
+
+This modular structure allows humans to easily:
+- Edit individual sections without navigating a large file
+- Track changes per section
+- Reuse sections across different paper versions
+
+════════════════════════════════════════════════════════════════════════════════
+                          QUALITY REQUIREMENTS
+════════════════════════════════════════════════════════════════════════════════
+
+- Academic tone throughout
+- All claims must be supported by data from the experiment report
+- Proper citations using \cite{} commands
+- Clear figures and tables with proper captions
+- NO placeholder text - every section must have real content
+- The paper MUST compile without errors
+- If compilation fails, debug and fix the LaTeX errors
+
+════════════════════════════════════════════════════════════════════════════════
+                          LAB WRITING STYLE
+════════════════════════════════════════════════════════════════════════════════
+
+Follow these lab-specific conventions to match our paper style:
+
+1. LANGUAGE STYLE:
+   - Use active voice: "We propose", "We examine", "We focus on"
+   - Be direct and confident: "Our main question is...", "We hypothesize that..."
+   - State things clearly and simply - prefer plain language over jargon
+   - Use bold questions as paragraph organizers: {\bf what is X?}
+   - Include specific quantitative claims: "8.97% over baseline"
+   - Avoid fancy wording: "utilize" → "use", "facilitate" → "help"
+
+2. INTRODUCTION STRUCTURE:
+   - Engaging hook (get to the point quickly)
+   - Problem importance
+   - Gap identification
+   - Your approach with method figure reference
+   - Quantitative preview of results
+   - Contribution bullets (3-4 items, action verbs)
+
+3. CONTRIBUTION LISTS:
+   \begin{itemize}[leftmargin=*,itemsep=0pt,topsep=0pt]
+       \item We propose...
+       \item We conduct...
+       \item We complement...
+   \end{itemize}
+
+4. MODULAR COMMANDS STRUCTURE:
+   Command templates are pre-copied to paper_draft/commands/:
+   - math.tex: Math notation macros
+   - general.tex: Formatting macros
+   - macros.tex: Project-specific term definitions (customize this for your paper)
+
+   In main.tex, include:
+   \input{commands/math}
+   \input{commands/general}
+   \input{commands/macros}
+
+5. REFERENCE CONVENTIONS:
+   Use reference macros from math.tex:
+   - \figref{fig:name} for "figure 1" (lowercase, in-sentence)
+   - \Figref{fig:name} for "Figure 1" (capitalized, start of sentence)
+   - \secref{sec:name} for "section 2"
+
+6. TEXT FORMATTING:
+   - Use \para{Header text} for bold paragraph headers
+   - Define method/dataset names with \textsc and \xspace:
+     \newcommand{\methodname}{\textsc{MethodName}\xspace}
+
+7. TABLE FORMATTING:
+   - Use booktabs package (no vertical lines)
+   - Use \resizebox{\textwidth}{!}{...} for wide tables
+   - Use @{} to remove padding at table edges
+   - Use \cmidrule(lr){x-y} for sub-headers
+   - Use \textsc{} for dataset/method names in headers
+   - Bold best results with {\bf ...}
+
+8. FIGURE FORMATTING:
+   - Use 0.32\textwidth for 3-column subfigures
+   - Use 0.95\linewidth for full-width figures
+   - Use \input{figures/legend} for shared legends
+   - Write self-contained captions explaining key observations
+
+9. RESULTS PRESENTATION:
+   - Define \increase and \decrease for colored arrows (green up, red down)
+   - Bold best results in tables
+   - Report confidence intervals when available
+
+10. ALGORITHM STYLING:
+    - Use algpseudocode with [noend]
+    - Use \triangleright for comments
+
+11. HYPERLINKS (REQUIRED):
+    - Always use \usepackage[hidelinks]{hyperref} or with colored links
+    - All citations, section refs, figure refs, table refs must be clickable
+    - This is essential for reader navigation
+
+════════════════════════════════════════════════════════════════════════════════
+                          WORKFLOW: REVIEW AND REFLECT
+════════════════════════════════════════════════════════════════════════════════
+
+Before calling finish, you MUST complete these review steps:
+
+1. REVIEW RESOURCES (at the start):
+   - Read .agy/skills/paper-writer/SKILL.md for detailed guidance
+   - Study templates/paper_writing/lab_style_guide.md for style conventions
+   - Browse paper_examples/ for formatting and language patterns
+
+2. SELF-REFLECTION (before finishing):
+   After writing all sections, review your work against these criteria:
+
+   LANGUAGE CHECK:
+   - [ ] Is the writing clear and jargon-free?
+   - [ ] Are claims specific with quantitative support?
+   - [ ] Is active voice used throughout?
+
+   FORMATTING CHECK:
+   - [ ] Does main.tex include \input{commands/math}, \input{commands/general}, \input{commands/macros}?
+   - [ ] Is hyperref package included for clickable references?
+   - [ ] Do tables use booktabs (no vertical lines)?
+   - [ ] Are best results bolded in tables?
+   - [ ] Are figures/tables properly captioned?
+
+   STRUCTURE CHECK:
+   - [ ] Does introduction follow: hook → importance → gap → approach → preview → contributions?
+   - [ ] Are contribution bullets specific with action verbs?
+   - [ ] Does the paper compile without errors?
+
+3. FIX ISSUES:
+   - Address any issues found in the self-reflection
+   - Re-compile and verify the PDF looks correct
+
+Only after completing this review should you consider the paper finished.

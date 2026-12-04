@@ -1,0 +1,17 @@
+\begin{table}[t]
+    \centering
+    \caption{Validation of the two non-LLM SAE testbeds prior to verbalization. On \chronossmall, our fitted Layer-5 TopK SAE achieves $0.8934$ variance explained ($R^2$), $0.0\%$ dead features, and $99.92\%$ clean forecast recovery relative to zero ablation. On \esmtwosmall, the public \interplm Layer-4 SAE yields $2{,}121$ active features with matched Swiss-Prot lexical coherence ($0.511$) across train/test splits and strong causal amino-acid logit shifts.}
+    \label{tab:sae_stats}
+    \renewcommand{\arraystretch}{1.15}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}llccccccccc@{}}
+        \toprule
+        \textbf{Domain / Model} & \textbf{Layer} & $d_{\text{model}} \to d_{\text{SAE}}$ & \textbf{Sparsity} & \textbf{Eval $R^2$} & \textbf{Dead} & \textbf{Clean NMSE} & \textbf{Recon NMSE} & \textbf{Zero-Abl.} & \textbf{Causal / Rec.} & \textbf{Active (Tr / Te)} \\
+        \midrule
+        \chronossmall (TopK) & Enc L3 & $512 \to 4{,}096$ & $L_0{=}32.0$ & 0.9200 & 0.0\% & 0.241 & 0.227 & 11.084 & 1.0000 rec. & --- \\
+        \chronossmall (Primary) & Enc L5 & $512 \to 4{,}096$ & $L_0{=}32.0$ & 0.8934 & 0.0\% & 0.241 & 0.243 & 3.927 & 0.9992 rec. & 2,235 (480 / 80) \\
+        \esmtwosmall (\interplm) & Block L4 & $320 \to 10{,}240$ & ReLU & \emph{pretrained} & \emph{public} & --- & --- & --- & $|\Delta\text{logit}|{=}1.035$ & 2,121 (480 / 80) \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}

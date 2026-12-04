@@ -1,0 +1,10 @@
+\section{Conclusion}
+\label{sec:conclusion}
+
+We conducted the first systematic cross-paradigm study of natural-language verbalizers for Sparse Autoencoders in non-LLM models without native language data, spanning a newly fitted TopK SAE on \chronossmall and a public pretrained \interplm SAE on \esmtwosmall. Across $80$ strictly held-out features per domain audited on a 4-axis shortcut-proof protocol, we showed that structured domain descriptors reliably bridge the raw modality gap, whereas few-shot ICL helps time series ($0.833$ detection AUROC) but induces severe ontology hallucination on proteins ($-0.193$ GT Judge, $p < 0.0001$). We demonstrated that cross-modal representation-space verbalization without token alignment is feasible and $12\times$ faster at inference when combining decoder directions with mean activating residual states ($[\wdec, \hbaract]$), beating $k$-NN lookup by $+0.129$ on hard out-of-distribution protein features while exposing geometric limits under vector addition and sign reversal. Finally, we uncovered a pervasive Read--Write Dissociation in forecasting SAEs ($37.1\%$ opposite-signed directional features) and resolved it via explicit Dual Read--Write verbalization ($0.840$ causal fidelity, $0.775$ neighbor discrimination), while proving that random-offset natural windows and multi-axis evaluation are essential to prevent $0.873$--$1.000$ structural shortcut leakage and embedding-template gaming.
+
+\para{Key takeaway.}
+Faithful verbalization of non-LLM SAE features requires matching the verbalizer paradigm to domain observability, explicitly disentangling input triggers from causal steering effects, and auditing every verbalizer under shortcut-proof, collision-aware evaluation.
+
+\para{Future work.}
+Promising next directions include bootstrapping $5{,}000+$ \ddual explanations to scale \dlatboth across layers and model sizes (\chronos-Base/Large, \esmtwo-650M, and genomic DNA models), extending Dual Read--Write prompting to protein logit steering, and training cross-modal projectors with explicit compositional mixture augmentation and anti-collision regularization.

@@ -1,17 +1,17 @@
 # Research State
 
 - Current phase: `None`
-- Pipeline completed: `False`
+- Pipeline completed: `True`
 
 ## Previous phases
 
-resource_finder (succeeded), experiment_runner (failed)
+resource_finder (succeeded), experiment_runner (succeeded)
 
 ## Current phase context
 
 - Phase: `experiment_runner`
-- Status: `failed`
-- Started: `2026-12-04T02:37:39.681967Z`
+- Status: `completed`
+- Started: `2026-12-04T13:11:20.654316Z`
 - Next steps:
   - Validate the report and experimental artifacts before finalizing.
 
@@ -22,9 +22,9 @@ resource_finder (succeeded), experiment_runner (failed)
 
 ## Output validation
 
-- Valid: `False`
+- Valid: `True`
 - Expected: `REPORT.md`
-- Missing: `REPORT.md`
+- Missing: None
 - Outside workspace: None
 
 ## Agent notes
@@ -53,12 +53,14 @@ resource_finder (succeeded), experiment_runner (failed)
 
 ### experiment_runner
 <!-- NEURICO_AGENT_NOTES_START:experiment_runner -->
-- **Current phase**: Stage A (Non-LLM SAE fitting & profiling) COMPLETED for both domains; Stage B (Verbalizers D1, D2, D3) RUNNING in parallel across 4 Slurm GPUs (`2357578`, `2357584`, `2357585`, `2357586`).
-- **Stage A key verified results**:
-  - **Time Series (`amazon/chronos-t5-small` + fitted TopK SAE, $d_{\text{SAE}}=4096, k=32$, 1.01M train tokens)**: Layer 3 $R^2=0.9200$, 0.0% dead features, forecast recovery fidelity=1.000; Layer 5 (primary) $R^2=0.8934$, 0.0% dead features, forecast recovery fidelity=0.9992 (`clean_nmse=0.241`, `sae_recon_nmse=0.243`, `zero_ablate_nmse=3.927`). 2,235 active candidate features; 480 train / 80 held-out test features (48 single-concept, 16 composite, 16 real-ETT; median `max_train_cos=0.314`, mean causal forecast steering consistency `+0.421`). Saved in `results/chronos/`.
-  - **Proteins (`facebook/esm2_t6_8M_UR50D` + public `InterPLM` Layer 4 SAE, $d_{\text{SAE}}=10{,}240$)**: Profiled on 5,000 stratified SwissProtCLAP proteins (3,800 train / 1,200 eval). 2,121 active candidate features; 480 train / 80 held-out test features (matched Swiss-Prot coherence `0.511`, median `max_train_cos=0.273`, mean causal ESM-2 logit steering `|Δlogit|=1.035`). Saved in `results/protein/`.
-- **Resolved runtime issues**: Compute nodes lack outbound internet -> pre-downloaded all HF models into shared `HF_HOME` and enabled `HF_HUB_OFFLINE=1` + `use_kernels=False` (`transformers 5.26`). Caught & fixed 4096-token truncation in few-shot prompts (`max_length=12288` + compact 4-shot exemplars + non-truncation assertion).
-- **Next steps**: Complete Stage B verbalizations, launch Stage C (`Qwen3-14B` 4-axis shortcut-proof evaluation), run Stage D statistical analysis + figures, and write final `REPORT.md` and `README.md`.
+- **Current phase & completion**: `experiment_runner` COMPLETED across all phases (Stages A, B, C, Follow-up Read–Write Ablation, Stage D Statistical Analysis & Figures, Phase 5 Validation, Phase 6 Documentation). All Slurm jobs finished cleanly (`squeue` empty) and every job directory under `dsi-slurm-artifacts/` contains a valid `job.json` (19 bundles total).
+- **Verified key findings**:
+  - **Stage A (Non-LLM SAEs)**: Fitted TopK SAEs on `amazon/chronos-t5-small` ($d_{\text{SAE}}=4096, k=32$, Layer 5 $R^2=0.8934$, 0% dead, forecast recovery fidelity `0.9992`, 480 train / 80 held-out test features); profiled public `Elana/InterPLM-esm2-8m` Layer 4 SAE on `facebook/esm2_t6_8M_UR50D` over 5,000 `SwissProtCLAP` proteins (2,121 active features, coherence `0.511`, 480 train / 80 test, zero Swiss-Prot text leakage in behavioral prompts).
+  - **D1 Behavioral / Few-Shot ICL**: On Chronos-T5, `D1_Struct_FewShot_ICL` achieves best behavioral scores (`GT_Judge=0.585`, `Det_BalAcc=0.762`, `Det_AUROC=0.833`, `Disc_Acc=0.750`, Holm $p<0.0001$ vs. `B2_Raw_ZeroShot` `0.509`). On ESM-2 Proteins, few-shot Swiss-Prot targets cause style-induced family hallucination (`GT_Judge` drops `0.517 → 0.324`, $d=-1.18$, Holm $p<0.0001$), making `D1_Struct_ZeroShot` the strongest behavioral protein verbalizer (`GT_Judge=0.517`, `Det_AUROC=0.667`, `Disc_Acc=0.637`).
+  - **D2 Cross-Modal Latent Verbalizer**: Zero-retrieval MLP projector + Layer-1 norm-matched `?` injection + downstream LoRA (`Qwen2.5-7B-Instruct`) runs 12× faster at inference (`10.0s` vs `121.0s`). Pairing `[w_dec, h̄]` (`D2_Latent_DecoderPlusAct`) achieves highest Chronos single-concept accuracy (`0.562`) and boosts protein `GT_Judge` from `0.303 → 0.472` ($d=+0.56$, Holm $p<0.0001$), beating `B3_kNN_Decoder` by `+0.129` on hard OOD features (`max_train_cos < 0.273`). Algebraic probes on Chronos `D2` yield partial joint composition (`56.7%` either / `6.7%` both) and low linear sign-reversal equivariance (`8.7%` opposite, `0.0%` original) due to ReLU cone non-negativity.
+  - **D3 Causal Steering & Read–Write Dissociation**: `D3_Steering_Only` dominates causal fidelity (`0.770` Chronos, `0.826` Proteins, Holm $p<0.0001$). Discovering that `37.1%` (13/35) of directional Chronos features steer forecasts opposite to their input trigger, our follow-up `D3_Dual_ReadWrite` ablation (Job `2357608`) resolves the Read–Write trade-off: `Causal=0.840` (`98.5%` directional acc), `Disc_Acc=0.775` (overall best), `GT_Judge=0.582`, `Det_AUROC=0.733`.
+  - **Shortcut & Collision Audits**: Explanation-free logistic rules score `0.938` (Chronos) and `1.000` (Proteins) on naive peak-centered + highlighted windows (`0.873` on proteins even without highlighting); random-offset windows eliminate leakage (`0.562` / `0.517`, `B0_Shuffled` `0.544` / `0.479`).
+- **Deliverables & verified paths**: `REPORT.md`, `README.md`, `planning.md`, `results/statistical_summary.json`, `results/{chronos,protein}/{feature_profiles,verbalizations_prompt,verbalizations_latent,evaluation_results}.json`, `results/chronos/ablation_dual_readwrite.json`, `figures/fig{1..6}_*.png`, and `src/verify_artifacts.py` (all checks passed).
 <!-- NEURICO_AGENT_NOTES_END:experiment_runner -->
 
 <!-- NEURICO_AGENT_NOTES_END -->

@@ -4,14 +4,10 @@
     "resource_finder": {
       "status": "completed",
       "started_at": "2026-12-04T02:13:58.688730Z",
-      "completed_at": "2026-12-04T02:37:39.495329Z",
+      "completed_at": "2026-12-04T13:11:04.946711Z",
       "success": true,
       "outputs": {
-        "literature_review": "/net/spaces/scratch/chenhao/NeuriCo/workspaces/verbalizers-for-saes-in-non-llm-models-6fe6-agy/literature_review.md",
-        "resources_catalog": "/net/spaces/scratch/chenhao/NeuriCo/workspaces/verbalizers-for-saes-in-non-llm-models-6fe6-agy/resources.md",
-        "papers_dir": "/net/spaces/scratch/chenhao/NeuriCo/workspaces/verbalizers-for-saes-in-non-llm-models-6fe6-agy/papers",
-        "datasets_dir": "/net/spaces/scratch/chenhao/NeuriCo/workspaces/verbalizers-for-saes-in-non-llm-models-6fe6-agy/datasets",
-        "code_dir": "/net/spaces/scratch/chenhao/NeuriCo/workspaces/verbalizers-for-saes-in-non-llm-models-6fe6-agy/code"
+        "skipped": true
       },
       "expected_outputs": [
         "literature_review.md",
@@ -47,17 +43,18 @@
       }
     },
     "experiment_runner": {
-      "status": "failed",
-      "started_at": "2026-12-04T02:37:39.681967Z",
-      "completed_at": "2026-12-04T03:37:41.900492Z",
-      "success": false,
+      "status": "completed",
+      "started_at": "2026-12-04T13:11:20.654316Z",
+      "completed_at": "2026-12-04T13:28:30.401440Z",
+      "success": true,
       "outputs": {
-        "success": false,
-        "return_code": 1,
-        "elapsed_time": 3601.9050076007843,
+        "success": true,
+        "return_code": 0,
+        "elapsed_time": 1019.6707248687744,
         "log_file": "/net/spaces/scratch/chenhao/NeuriCo/workspaces/verbalizers-for-saes-in-non-llm-models-6fe6-agy/logs/execution_agy.log",
         "transcript_file": "/net/spaces/scratch/chenhao/NeuriCo/workspaces/verbalizers-for-saes-in-non-llm-models-6fe6-agy/logs/execution_agy_transcript.jsonl",
-        "background_processes_terminated": false
+        "background_processes_terminated": false,
+        "dsi_slurm_artifacts": "/net/spaces/scratch/chenhao/NeuriCo/workspaces/verbalizers-for-saes-in-non-llm-models-6fe6-agy/logs/dsi-slurm-artifacts"
       },
       "expected_outputs": [
         "REPORT.md"
@@ -78,19 +75,20 @@
         "healthy": true
       },
       "output_validation": {
-        "valid": false,
+        "valid": true,
         "expected": [
           "REPORT.md"
         ],
-        "present": [],
-        "missing": [
+        "present": [
           "REPORT.md"
         ],
+        "missing": [],
         "outside_workspace": []
       }
     }
   },
   "current_stage": null,
-  "completed": false,
-  "workspace_mode": "native"
+  "completed": true,
+  "workspace_mode": "native",
+  "completed_at": "2026-12-04T13:28:34.888065Z"
 }

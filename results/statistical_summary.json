@@ -1,0 +1,2028 @@
+{
+  "chronos": {
+    "domain": "chronos",
+    "ci_table": {
+      "B0_Shuffled": {
+        "gt_embed_cos": {
+          "mean": 0.5636012144386768,
+          "ci_lo": 0.5302870404021814,
+          "ci_hi": 0.5943265660246834
+        },
+        "gt_judge_agreement": {
+          "mean": 0.36074290092578815,
+          "ci_lo": 0.3136753892867035,
+          "ci_hi": 0.4061251124446158
+        },
+        "det_acc": {
+          "mean": 0.54375,
+          "ci_lo": 0.484375,
+          "ci_hi": 0.60625
+        },
+        "disc_prob": {
+          "mean": 0.5338240232444544,
+          "ci_lo": 0.45649463928412465,
+          "ci_hi": 0.613134989692222
+        },
+        "causal_fidelity": {
+          "mean": 0.4625423609006285,
+          "ci_lo": 0.36865797269010053,
+          "ci_hi": 0.5503785513228276
+        },
+        "det_bal_acc": 0.54375,
+        "det_auroc": 0.52005859375,
+        "disc_acc": 0.55,
+        "collision_rate_85": 1.0,
+        "collision_rate_90": 0.9625,
+        "mean_max_nn_sim": 0.9735557436943054,
+        "unique_exact_ratio": 1.0,
+        "collision_adj_det": 0.271875,
+        "single_concept_acc": 0.1875
+      },
+      "B2_Raw_ZeroShot": {
+        "gt_embed_cos": {
+          "mean": 0.4365786176174879,
+          "ci_lo": 0.42158127390779554,
+          "ci_hi": 0.4518282612040639
+        },
+        "gt_judge_agreement": {
+          "mean": 0.4662580820049126,
+          "ci_lo": 0.447872282148684,
+          "ci_hi": 0.4850671178183883
+        },
+        "det_acc": {
+          "mean": 0.509375,
+          "ci_lo": 0.484375,
+          "ci_hi": 0.534375
+        },
+        "disc_prob": {
+          "mean": 0.5609944012379401,
+          "ci_lo": 0.5120504096609705,
+          "ci_hi": 0.6074959079751318
+        },
+        "causal_fidelity": {
+          "mean": 0.595252159837955,
+          "ci_lo": 0.5279775596622437,
+          "ci_hi": 0.6636442517357718
+        },
+        "det_bal_acc": 0.509375,
+        "det_auroc": 0.5115234375000001,
+        "disc_acc": 0.6,
+        "collision_rate_85": 0.9625,
+        "collision_rate_90": 0.925,
+        "mean_max_nn_sim": 0.9501287341117859,
+        "unique_exact_ratio": 1.0,
+        "collision_adj_det": 0.26423828125000004,
+        "single_concept_acc": 0.3333333333333333
+      },
+      "B3_kNN_Decoder": {
+        "gt_embed_cos": {
+          "mean": 0.7236941877752543,
+          "ci_lo": 0.6724217490199953,
+          "ci_hi": 0.7769490481354296
+        },
+        "gt_judge_agreement": {
+          "mean": 0.5240188927443652,
+          "ci_lo": 0.4471010601944158,
+          "ci_hi": 0.5991238441181927
+        },
+        "det_acc": {
+          "mean": 0.665625,
+          "ci_lo": 0.618671875,
+          "ci_hi": 0.71875
+        },
+        "disc_prob": {
+          "mean": 0.5050414849402344,
+          "ci_lo": 0.4228236168763696,
+          "ci_hi": 0.589109688041641
+        },
+        "causal_fidelity": {
+          "mean": 0.4615014097462032,
+          "ci_lo": 0.38133123403177965,
+          "ci_hi": 0.5428915668217955
+        },
+        "det_bal_acc": 0.665625,
+        "det_auroc": 0.67880859375,
+        "disc_acc": 0.5,
+        "collision_rate_85": 0.95,
+        "collision_rate_90": 0.95,
+        "mean_max_nn_sim": 0.9872550964355469,
+        "unique_exact_ratio": 0.75,
+        "collision_adj_det": 0.34945312500000003,
+        "single_concept_acc": 0.4791666666666667
+      },
+      "D1_Struct_ZeroShot": {
+        "gt_embed_cos": {
+          "mean": 0.4530520973727107,
+          "ci_lo": 0.43602479708381,
+          "ci_hi": 0.4701144458074123
+        },
+        "gt_judge_agreement": {
+          "mean": 0.5113722720432088,
+          "ci_lo": 0.4796948157715009,
+          "ci_hi": 0.5425524010667561
+        },
+        "det_acc": {
+          "mean": 0.646875,
+          "ci_lo": 0.60625,
+          "ci_hi": 0.690625
+        },
+        "disc_prob": {
+          "mean": 0.6019546393526397,
+          "ci_lo": 0.5191489222542565,
+          "ci_hi": 0.6823032324031423
+        },
+        "causal_fidelity": {
+          "mean": 0.4062213026768264,
+          "ci_lo": 0.30491950125843376,
+          "ci_hi": 0.5052545636694801
+        },
+        "det_bal_acc": 0.6468750000000001,
+        "det_auroc": 0.7228906249999999,
+        "disc_acc": 0.675,
+        "collision_rate_85": 1.0,
+        "collision_rate_90": 1.0,
+        "mean_max_nn_sim": 0.9513372182846069,
+        "unique_exact_ratio": 1.0,
+        "collision_adj_det": 0.32343750000000004,
+        "single_concept_acc": 0.4166666666666667
+      },
+      "D1_Struct_FewShot_ICL": {
+        "gt_embed_cos": {
+          "mean": 0.5977661233395338,
+          "ci_lo": 0.5593032655725255,
+          "ci_hi": 0.6362815285706892
+        },
+        "gt_judge_agreement": {
+          "mean": 0.5849522660865966,
+          "ci_lo": 0.5421434821135098,
+          "ci_hi": 0.6272250775478541
+        },
+        "det_acc": {
+          "mean": 0.7625,
+          "ci_lo": 0.715625,
+          "ci_hi": 0.80625
+        },
+        "disc_prob": {
+          "mean": 0.7168083360037386,
+          "ci_lo": 0.6454216186229715,
+          "ci_hi": 0.7866405190962394
+        },
+        "causal_fidelity": {
+          "mean": 0.46640158523948705,
+          "ci_lo": 0.3797276055727266,
+          "ci_hi": 0.5533866261812778
+        },
+        "det_bal_acc": 0.7625,
+        "det_auroc": 0.8333398437499999,
+        "disc_acc": 0.75,
+        "collision_rate_85": 0.9875,
+        "collision_rate_90": 0.925,
+        "mean_max_nn_sim": 0.9672912359237671,
+        "unique_exact_ratio": 1.0,
+        "collision_adj_det": 0.386015625,
+        "single_concept_acc": 0.3958333333333333
+      },
+      "D2_Latent_DecoderOnly": {
+        "gt_embed_cos": {
+          "mean": 0.7327324341982603,
+          "ci_lo": 0.6776725819800049,
+          "ci_hi": 0.7894228827767075
+        },
+        "gt_judge_agreement": {
+          "mean": 0.5276892975742943,
+          "ci_lo": 0.45790300730735845,
+          "ci_hi": 0.5998275951218184
+        },
+        "det_acc": {
+          "mean": 0.615625,
+          "ci_lo": 0.565625,
+          "ci_hi": 0.66875
+        },
+        "disc_prob": {
+          "mean": 0.573847394542657,
+          "ci_lo": 0.4946521041833602,
+          "ci_hi": 0.6566560889695218
+        },
+        "causal_fidelity": {
+          "mean": 0.5309498973946088,
+          "ci_lo": 0.4434754752050038,
+          "ci_hi": 0.6125020581474054
+        },
+        "det_bal_acc": 0.615625,
+        "det_auroc": 0.65052734375,
+        "disc_acc": 0.6375,
+        "collision_rate_85": 1.0,
+        "collision_rate_90": 1.0,
+        "mean_max_nn_sim": 0.9991613626480103,
+        "unique_exact_ratio": 0.425,
+        "collision_adj_det": 0.3078125,
+        "single_concept_acc": 0.4583333333333333
+      },
+      "D2_Latent_DecoderPlusAct": {
+        "gt_embed_cos": {
+          "mean": 0.7955203410238028,
+          "ci_lo": 0.7460946849826723,
+          "ci_hi": 0.848782223444432
+        },
+        "gt_judge_agreement": {
+          "mean": 0.5536784550187819,
+          "ci_lo": 0.4837772557721379,
+          "ci_hi": 0.6250692363365983
+        },
+        "det_acc": {
+          "mean": 0.640625,
+          "ci_lo": 0.58125,
+          "ci_hi": 0.7
+        },
+        "disc_prob": {
+          "mean": 0.5591055610459588,
+          "ci_lo": 0.47317265104132583,
+          "ci_hi": 0.6440267308184209
+        },
+        "causal_fidelity": {
+          "mean": 0.5043808069912998,
+          "ci_lo": 0.4126433992143904,
+          "ci_hi": 0.5918376045820566
+        },
+        "det_bal_acc": 0.640625,
+        "det_auroc": 0.65169921875,
+        "disc_acc": 0.575,
+        "collision_rate_85": 0.9875,
+        "collision_rate_90": 0.9875,
+        "mean_max_nn_sim": 0.9967554807662964,
+        "unique_exact_ratio": 0.5,
+        "collision_adj_det": 0.32431640624999997,
+        "single_concept_acc": 0.5625
+      },
+      "D3_Steering_Only": {
+        "gt_embed_cos": {
+          "mean": 0.5603466866537928,
+          "ci_lo": 0.5282352157030255,
+          "ci_hi": 0.5915924748266115
+        },
+        "gt_judge_agreement": {
+          "mean": 0.3194435778218683,
+          "ci_lo": 0.27654136616723807,
+          "ci_hi": 0.36277240475581235
+        },
+        "det_acc": {
+          "mean": 0.46875,
+          "ci_lo": 0.421875,
+          "ci_hi": 0.5125781249999996
+        },
+        "disc_prob": {
+          "mean": 0.4906222800041647,
+          "ci_lo": 0.40930938563038555,
+          "ci_hi": 0.5743868416646402
+        },
+        "causal_fidelity": {
+          "mean": 0.7697457687756895,
+          "ci_lo": 0.696097257565357,
+          "ci_hi": 0.8392853575710503
+        },
+        "det_bal_acc": 0.46875,
+        "det_auroc": 0.49462890625,
+        "disc_acc": 0.5,
+        "collision_rate_85": 0.9625,
+        "collision_rate_90": 0.775,
+        "mean_max_nn_sim": 0.9505063891410828,
+        "unique_exact_ratio": 0.875,
+        "collision_adj_det": 0.24316406250000003,
+        "single_concept_acc": 0.20833333333333334
+      },
+      "D3_Hybrid_Steering_ICL": {
+        "gt_embed_cos": {
+          "mean": 0.612832909822464,
+          "ci_lo": 0.577916447627358,
+          "ci_hi": 0.6496384080918506
+        },
+        "gt_judge_agreement": {
+          "mean": 0.5799108560754991,
+          "ci_lo": 0.5400211996869335,
+          "ci_hi": 0.6211971800956657
+        },
+        "det_acc": {
+          "mean": 0.7375,
+          "ci_lo": 0.690625,
+          "ci_hi": 0.7875
+        },
+        "disc_prob": {
+          "mean": 0.6554523495605722,
+          "ci_lo": 0.5803201566434788,
+          "ci_hi": 0.7255944255536241
+        },
+        "causal_fidelity": {
+          "mean": 0.4349463279492368,
+          "ci_lo": 0.34795965710733223,
+          "ci_hi": 0.5221440105708633
+        },
+        "det_bal_acc": 0.7375,
+        "det_auroc": 0.82435546875,
+        "disc_acc": 0.7125,
+        "collision_rate_85": 1.0,
+        "collision_rate_90": 0.9625,
+        "mean_max_nn_sim": 0.9735557436943054,
+        "unique_exact_ratio": 1.0,
+        "collision_adj_det": 0.36875,
+        "single_concept_acc": 0.3958333333333333
+      }
+    },
+    "stat_tests": {
+      "gt_judge_agreement": {
+        "H1_StructICL_vs_Raw": {
+          "mean_a": 0.5849522660865966,
+          "mean_b": 0.4662580820049126,
+          "mean_diff": 0.11869418408168404,
+          "cohen_d": 0.5819563556930756,
+          "p_perm": 0.0,
+          "p_wilcoxon": 3.0594554412674813e-06,
+          "p_holm": 0.0
+        },
+        "H1_FewShot_vs_ZeroShot": {
+          "mean_a": 0.5849522660865966,
+          "mean_b": 0.5113722720432088,
+          "mean_diff": 0.07357999404338791,
+          "cohen_d": 0.4045543772481753,
+          "p_perm": 0.001,
+          "p_wilcoxon": 0.0002300094388081969,
+          "p_holm": 0.005
+        },
+        "H2_D2Dec_vs_Shuffled": {
+          "mean_a": 0.5276892975742943,
+          "mean_b": 0.36074290092578815,
+          "mean_diff": 0.16694639664850602,
+          "cohen_d": 0.4223604923721432,
+          "p_perm": 0.0,
+          "p_wilcoxon": 0.0011659297748234767,
+          "p_holm": 0.0
+        },
+        "H2_D2Dec_vs_kNN": {
+          "mean_a": 0.5276892975742943,
+          "mean_b": 0.5240188927443652,
+          "mean_diff": 0.0036704048299289584,
+          "cohen_d": 0.009329254299852159,
+          "p_perm": 0.94,
+          "p_wilcoxon": 0.875496776911592,
+          "p_holm": 1.0
+        },
+        "H2_D2Both_vs_D2Dec": {
+          "mean_a": 0.5536784550187819,
+          "mean_b": 0.5276892975742943,
+          "mean_diff": 0.02598915744448773,
+          "cohen_d": 0.07198369752750153,
+          "p_perm": 0.5168,
+          "p_wilcoxon": 0.4174273637589436,
+          "p_holm": 1.0
+        },
+        "H3_Hybrid_vs_StructICL": {
+          "mean_a": 0.5799108560754991,
+          "mean_b": 0.5849522660865966,
+          "mean_diff": -0.005041410011097409,
+          "cohen_d": -0.03411384138429895,
+          "p_perm": 0.765,
+          "p_wilcoxon": 0.45168508181907063,
+          "p_holm": 1.0
+        },
+        "H3_SteerOnly_vs_Shuffled": {
+          "mean_a": 0.3194435778218683,
+          "mean_b": 0.36074290092578815,
+          "mean_diff": -0.041299323103919885,
+          "cohen_d": -0.13583431943226149,
+          "p_perm": 0.2358,
+          "p_wilcoxon": 0.08167442006672135,
+          "p_holm": 0.9432
+        },
+        "H3_Hybrid_vs_Raw": {
+          "mean_a": 0.5799108560754991,
+          "mean_b": 0.4662580820049126,
+          "mean_diff": 0.11365277407058663,
+          "cohen_d": 0.598608358786853,
+          "p_perm": 0.0,
+          "p_wilcoxon": 1.7783953809116173e-06,
+          "p_holm": 0.0
+        }
+      },
+      "det_acc": {
+        "H1_StructICL_vs_Raw": {
+          "mean_a": 0.7625,
+          "mean_b": 0.509375,
+          "mean_diff": 0.253125,
+          "cohen_d": 1.0995416694256994,
+          "p_perm": 0.0,
+          "p_wilcoxon": 1.1283787988028566e-10,
+          "p_holm": 0.0
+        },
+        "H1_FewShot_vs_ZeroShot": {
+          "mean_a": 0.7625,
+          "mean_b": 0.646875,
+          "mean_diff": 0.115625,
+          "cohen_d": 0.4917286696931487,
+          "p_perm": 0.0,
+          "p_wilcoxon": 7.537867692676525e-05,
+          "p_holm": 0.0
+        },
+        "H2_D2Dec_vs_Shuffled": {
+          "mean_a": 0.615625,
+          "mean_b": 0.54375,
+          "mean_diff": 0.071875,
+          "cohen_d": 0.19810299729094522,
+          "p_perm": 0.0958,
+          "p_wilcoxon": 0.08601579126759021,
+          "p_holm": 0.3832
+        },
+        "H2_D2Dec_vs_kNN": {
+          "mean_a": 0.615625,
+          "mean_b": 0.665625,
+          "mean_diff": -0.05,
+          "cohen_d": -0.19080233214937184,
+          "p_perm": 0.1162,
+          "p_wilcoxon": 0.0841005397525873,
+          "p_holm": 0.3832
+        },
+        "H2_D2Both_vs_D2Dec": {
+          "mean_a": 0.640625,
+          "mean_b": 0.615625,
+          "mean_diff": 0.025,
+          "cohen_d": 0.09987365756127979,
+          "p_perm": 0.4314,
+          "p_wilcoxon": 0.29303150407559697,
+          "p_holm": 0.5744
+        },
+        "H3_Hybrid_vs_StructICL": {
+          "mean_a": 0.7375,
+          "mean_b": 0.7625,
+          "mean_diff": -0.025,
+          "cohen_d": -0.13522957160635835,
+          "p_perm": 0.2872,
+          "p_wilcoxon": 0.2177095561774579,
+          "p_holm": 0.5744
+        },
+        "H3_SteerOnly_vs_Shuffled": {
+          "mean_a": 0.46875,
+          "mean_b": 0.54375,
+          "mean_diff": -0.075,
+          "cohen_d": -0.21027700280867576,
+          "p_perm": 0.074,
+          "p_wilcoxon": 0.056036083437954395,
+          "p_holm": 0.37
+        },
+        "H3_Hybrid_vs_Raw": {
+          "mean_a": 0.7375,
+          "mean_b": 0.509375,
+          "mean_diff": 0.228125,
+          "cohen_d": 0.9532671554822894,
+          "p_perm": 0.0,
+          "p_wilcoxon": 1.0232595414826706e-09,
+          "p_holm": 0.0
+        }
+      },
+      "disc_prob": {
+        "H1_StructICL_vs_Raw": {
+          "mean_a": 0.7168083360037386,
+          "mean_b": 0.5609944012379401,
+          "mean_diff": 0.15581393476579847,
+          "cohen_d": 0.4642885300080063,
+          "p_perm": 0.0004,
+          "p_wilcoxon": 0.0003099868947883625,
+          "p_holm": 0.0032
+        },
+        "H1_FewShot_vs_ZeroShot": {
+          "mean_a": 0.7168083360037386,
+          "mean_b": 0.6019546393526397,
+          "mean_diff": 0.11485369665109886,
+          "cohen_d": 0.2810808264158335,
+          "p_perm": 0.015,
+          "p_wilcoxon": 0.005532346838137121,
+          "p_holm": 0.09
+        },
+        "H2_D2Dec_vs_Shuffled": {
+          "mean_a": 0.573847394542657,
+          "mean_b": 0.5338240232444544,
+          "mean_diff": 0.04002337129820255,
+          "cohen_d": 0.07800847775525513,
+          "p_perm": 0.481,
+          "p_wilcoxon": 0.24381755519538673,
+          "p_holm": 1.0
+        },
+        "H2_D2Dec_vs_kNN": {
+          "mean_a": 0.573847394542657,
+          "mean_b": 0.5050414849402344,
+          "mean_diff": 0.06880590960242267,
+          "cohen_d": 0.13887897733795562,
+          "p_perm": 0.2112,
+          "p_wilcoxon": 0.12323750280549874,
+          "p_holm": 0.8448
+        },
+        "H2_D2Both_vs_D2Dec": {
+          "mean_a": 0.5591055610459588,
+          "mean_b": 0.573847394542657,
+          "mean_diff": -0.014741833496698175,
+          "cohen_d": -0.029378675793666615,
+          "p_perm": 0.7872,
+          "p_wilcoxon": 0.3593769100615909,
+          "p_holm": 1.0
+        },
+        "H3_Hybrid_vs_StructICL": {
+          "mean_a": 0.6554523495605722,
+          "mean_b": 0.7168083360037386,
+          "mean_diff": -0.06135598644316644,
+          "cohen_d": -0.2767181515571991,
+          "p_perm": 0.01,
+          "p_wilcoxon": 0.2861814405626967,
+          "p_holm": 0.07
+        },
+        "H3_SteerOnly_vs_Shuffled": {
+          "mean_a": 0.4906222800041647,
+          "mean_b": 0.5338240232444544,
+          "mean_diff": -0.04320174324028976,
+          "cohen_d": -0.0824254227626817,
+          "p_perm": 0.4758,
+          "p_wilcoxon": 0.43152127119096695,
+          "p_holm": 1.0
+        },
+        "H3_Hybrid_vs_Raw": {
+          "mean_a": 0.6554523495605722,
+          "mean_b": 0.5609944012379401,
+          "mean_diff": 0.09445794832263203,
+          "cohen_d": 0.25662445134636214,
+          "p_perm": 0.0222,
+          "p_wilcoxon": 0.009464835144664256,
+          "p_holm": 0.111
+        }
+      },
+      "causal_fidelity": {
+        "H1_StructICL_vs_Raw": {
+          "mean_a": 0.46640158523948705,
+          "mean_b": 0.595252159837955,
+          "mean_diff": -0.128850574598468,
+          "cohen_d": -0.2669157550533392,
+          "p_perm": 0.022,
+          "p_wilcoxon": 0.029282268522045143,
+          "p_holm": 0.132
+        },
+        "H1_FewShot_vs_ZeroShot": {
+          "mean_a": 0.46640158523948705,
+          "mean_b": 0.4062213026768264,
+          "mean_diff": 0.06018028256266067,
+          "cohen_d": 0.1474420755932539,
+          "p_perm": 0.2004,
+          "p_wilcoxon": 0.17643594779380856,
+          "p_holm": 1.0
+        },
+        "H2_D2Dec_vs_Shuffled": {
+          "mean_a": 0.5309498973946088,
+          "mean_b": 0.4625423609006285,
+          "mean_diff": 0.06840753649398046,
+          "cohen_d": 0.11417858675671194,
+          "p_perm": 0.3072,
+          "p_wilcoxon": 0.2505017265235414,
+          "p_holm": 1.0
+        },
+        "H2_D2Dec_vs_kNN": {
+          "mean_a": 0.5309498973946088,
+          "mean_b": 0.4615014097462032,
+          "mean_diff": 0.06944848764840578,
+          "cohen_d": 0.1389635248070478,
+          "p_perm": 0.204,
+          "p_wilcoxon": 0.2497019279939805,
+          "p_holm": 1.0
+        },
+        "H2_D2Both_vs_D2Dec": {
+          "mean_a": 0.5043808069912998,
+          "mean_b": 0.5309498973946088,
+          "mean_diff": -0.02656909040330907,
+          "cohen_d": -0.055779379554975035,
+          "p_perm": 0.6386,
+          "p_wilcoxon": 0.8656283783381296,
+          "p_holm": 1.0
+        },
+        "H3_Hybrid_vs_StructICL": {
+          "mean_a": 0.4349463279492368,
+          "mean_b": 0.46640158523948705,
+          "mean_diff": -0.0314552572902503,
+          "cohen_d": -0.11144623561198902,
+          "p_perm": 0.3196,
+          "p_wilcoxon": 0.19634448189412979,
+          "p_holm": 1.0
+        },
+        "H3_SteerOnly_vs_Shuffled": {
+          "mean_a": 0.7697457687756895,
+          "mean_b": 0.4625423609006285,
+          "mean_diff": 0.30720340787506106,
+          "cohen_d": 0.6527310148698052,
+          "p_perm": 0.0,
+          "p_wilcoxon": 3.248679718911976e-07,
+          "p_holm": 0.0
+        },
+        "H3_Hybrid_vs_Raw": {
+          "mean_a": 0.4349463279492368,
+          "mean_b": 0.595252159837955,
+          "mean_diff": -0.1603058318887183,
+          "cohen_d": -0.3098360628751727,
+          "p_perm": 0.0092,
+          "p_wilcoxon": 0.006252817966068888,
+          "p_holm": 0.0644
+        }
+      }
+    },
+    "cos_strat": {
+      "median_max_train_cos": 0.3140275329351425,
+      "hard_n": 40,
+      "near_n": 40,
+      "methods": {
+        "B3_kNN_Decoder": {
+          "hard_gt_judge": 0.47769639427143495,
+          "near_gt_judge": 0.5703413912172955,
+          "hard_det_acc": 0.63125,
+          "near_det_acc": 0.7,
+          "hard_disc_prob": 0.4877185774921421,
+          "near_disc_prob": 0.5223643923883265
+        },
+        "D2_Latent_DecoderOnly": {
+          "hard_gt_judge": 0.43365868665163576,
+          "near_gt_judge": 0.6217199084969525,
+          "hard_det_acc": 0.5375,
+          "near_det_acc": 0.69375,
+          "hard_disc_prob": 0.5515228056130639,
+          "near_disc_prob": 0.5961719834722501
+        },
+        "D2_Latent_DecoderPlusAct": {
+          "hard_gt_judge": 0.4696770242765787,
+          "near_gt_judge": 0.6376798857609852,
+          "hard_det_acc": 0.56875,
+          "near_det_acc": 0.7125,
+          "hard_disc_prob": 0.4749441790280618,
+          "near_disc_prob": 0.6432669430638558
+        },
+        "D1_Struct_FewShot_ICL": {
+          "hard_gt_judge": 0.5639313722363115,
+          "near_gt_judge": 0.6059731599368817,
+          "hard_det_acc": 0.7,
+          "near_det_acc": 0.825,
+          "hard_disc_prob": 0.6018650254668699,
+          "near_disc_prob": 0.8317516465406072
+        },
+        "D3_Hybrid_Steering_ICL": {
+          "hard_gt_judge": 0.568765850776716,
+          "near_gt_judge": 0.5910558613742822,
+          "hard_det_acc": 0.675,
+          "near_det_acc": 0.8,
+          "hard_disc_prob": 0.5314805210510685,
+          "near_disc_prob": 0.7794241780700759
+        }
+      }
+    },
+    "bucket_strat": {
+      "composite": {
+        "n": 16,
+        "methods": {
+          "B0_Shuffled": {
+            "gt_judge": 0.409496926305342,
+            "det_acc": 0.4375,
+            "disc_acc": 0.5625,
+            "causal": 0.3798095079416318
+          },
+          "B2_Raw_ZeroShot": {
+            "gt_judge": 0.47605738750083393,
+            "det_acc": 0.46875,
+            "disc_acc": 0.4375,
+            "causal": 0.6865263157506936
+          },
+          "B3_kNN_Decoder": {
+            "gt_judge": 0.7046124872012294,
+            "det_acc": 0.75,
+            "disc_acc": 0.5,
+            "causal": 0.46625483846597293
+          },
+          "D1_Struct_ZeroShot": {
+            "gt_judge": 0.6028603287411607,
+            "det_acc": 0.703125,
+            "disc_acc": 0.75,
+            "causal": 0.28476873577953393
+          },
+          "D1_Struct_FewShot_ICL": {
+            "gt_judge": 0.707228216312463,
+            "det_acc": 0.875,
+            "disc_acc": 0.8125,
+            "causal": 0.2814591535747083
+          },
+          "D2_Latent_DecoderOnly": {
+            "gt_judge": 0.753046412976217,
+            "det_acc": 0.71875,
+            "disc_acc": 0.625,
+            "causal": 0.46855171002789475
+          },
+          "D2_Latent_DecoderPlusAct": {
+            "gt_judge": 0.7352382819746843,
+            "det_acc": 0.75,
+            "disc_acc": 0.6875,
+            "causal": 0.43750000353188445
+          },
+          "D3_Steering_Only": {
+            "gt_judge": 0.27466454210239927,
+            "det_acc": 0.4375,
+            "disc_acc": 0.4375,
+            "causal": 0.5927292315297734
+          },
+          "D3_Hybrid_Steering_ICL": {
+            "gt_judge": 0.7354354261012377,
+            "det_acc": 0.875,
+            "disc_acc": 0.75,
+            "causal": 0.28223609051205345
+          }
+        }
+      },
+      "real_ett": {
+        "n": 16,
+        "methods": {
+          "B0_Shuffled": {
+            "gt_judge": 0.48622965976422416,
+            "det_acc": 0.625,
+            "disc_acc": 0.625,
+            "causal": 0.5643553206074213
+          },
+          "B2_Raw_ZeroShot": {
+            "gt_judge": 0.45884218824063877,
+            "det_acc": 0.5,
+            "disc_acc": 0.625,
+            "causal": 0.655809531624169
+          },
+          "B3_kNN_Decoder": {
+            "gt_judge": 0.4664744619523751,
+            "det_acc": 0.65625,
+            "disc_acc": 0.375,
+            "causal": 0.526508878735682
+          },
+          "D1_Struct_ZeroShot": {
+            "gt_judge": 0.5329022549111831,
+            "det_acc": 0.625,
+            "disc_acc": 0.5,
+            "causal": 0.3724836015158388
+          },
+          "D1_Struct_FewShot_ICL": {
+            "gt_judge": 0.6059946605746119,
+            "det_acc": 0.6875,
+            "disc_acc": 0.5,
+            "causal": 0.5239288955872935
+          },
+          "D2_Latent_DecoderOnly": {
+            "gt_judge": 0.4759461138962897,
+            "det_acc": 0.515625,
+            "disc_acc": 0.375,
+            "causal": 0.5314591570487294
+          },
+          "D2_Latent_DecoderPlusAct": {
+            "gt_judge": 0.49982006022345093,
+            "det_acc": 0.59375,
+            "disc_acc": 0.5,
+            "causal": 0.4687500149134956
+          },
+          "D3_Steering_Only": {
+            "gt_judge": 0.40119390010939393,
+            "det_acc": 0.46875,
+            "disc_acc": 0.625,
+            "causal": 0.8750028090085351
+          },
+          "D3_Hybrid_Steering_ICL": {
+            "gt_judge": 0.6233231477770227,
+            "det_acc": 0.59375,
+            "disc_acc": 0.4375,
+            "causal": 0.40278721403625806
+          }
+        }
+      },
+      "single": {
+        "n": 48,
+        "methods": {
+          "B0_Shuffled": {
+            "gt_judge": 0.3026626395197915,
+            "det_acc": 0.5520833333333334,
+            "disc_acc": 0.5208333333333334,
+            "causal": 0.45618232531802966
+          },
+          "B2_Raw_ZeroShot": {
+            "gt_judge": 0.46546361142769666,
+            "det_acc": 0.5260416666666666,
+            "disc_acc": 0.6458333333333334,
+            "causal": 0.5446416506049708
+          },
+          "B3_kNN_Decoder": {
+            "gt_judge": 0.48300250485607393,
+            "det_acc": 0.640625,
+            "disc_acc": 0.5416666666666666,
+            "causal": 0.4382477771764535
+          },
+          "D1_Struct_ZeroShot": {
+            "gt_judge": 0.4736995921878999,
+            "det_acc": 0.6354166666666666,
+            "disc_acc": 0.7083333333333334,
+            "causal": 0.4579513920295864
+          },
+          "D1_Struct_FewShot_ICL": {
+            "gt_judge": 0.5371794845153026,
+            "det_acc": 0.75,
+            "disc_acc": 0.8125,
+            "causal": 0.5088732923451444
+          },
+          "D2_Latent_DecoderOnly": {
+            "gt_judge": 0.46981798699965477,
+            "det_acc": 0.6145833333333334,
+            "disc_acc": 0.7291666666666666,
+            "causal": 0.5515795399654734
+          },
+          "D2_Latent_DecoderPlusAct": {
+            "gt_judge": 0.5111113109652581,
+            "det_acc": 0.6197916666666666,
+            "disc_acc": 0.5625,
+            "causal": 0.5385513388370397
+          },
+          "D3_Steering_Only": {
+            "gt_judge": 0.30711981563251606,
+            "det_acc": 0.4791666666666667,
+            "disc_acc": 0.4791666666666667,
+            "causal": 0.7936656011133797
+          },
+          "D3_Hybrid_Steering_ICL": {
+            "gt_judge": 0.5135985688330784,
+            "det_acc": 0.7395833333333334,
+            "disc_acc": 0.7916666666666666,
+            "causal": 0.49656944506595746
+          }
+        }
+      }
+    },
+    "timings": {
+      "B2_Raw_ZeroShot": 22.000333309173584,
+      "D1_Struct_ZeroShot": 34.442232847213745,
+      "D1_Struct_FewShot_ICL": 120.98917174339294,
+      "D3_Steering_Only": 14.71265697479248,
+      "D3_Hybrid_Steering_ICL": 129.6620500087738,
+      "B3_kNN_Decoder": 0.01,
+      "B0_Shuffled": 0.0,
+      "D2_Latent_DecoderOnly_infer": 9.973766565322876,
+      "D2_Latent_DecoderOnly_train": 135.73924350738525,
+      "D2_Latent_DecoderPlusAct_infer": 10.113561868667603,
+      "D2_Latent_DecoderPlusAct_train": 133.2716715335846
+    },
+    "shortcut_audit": {
+      "domain": "chronos",
+      "random_offset_explain_free": {
+        "balanced_accuracy": 0.5625,
+        "auroc": 0.55625,
+        "n_windows": 320
+      },
+      "naive_peak_centered_only_explain_free": {
+        "balanced_accuracy": 0.578125,
+        "auroc": 0.6388671875,
+        "n_windows": 320
+      },
+      "naive_peak_centered_plus_highlight_explain_free": {
+        "balanced_accuracy": 0.9375,
+        "auroc": 0.99390625,
+        "n_windows": 320
+      }
+    },
+    "d2_interventions": {
+      "joint_composition": {
+        "n_pairs": 30,
+        "mention_a_rate": 0.4,
+        "mention_b_rate": 0.23333333333333334,
+        "mention_either_rate": 0.5666666666666667,
+        "mention_both_rate": 0.06666666666666667,
+        "examples": [
+          {
+            "pair": "upward_linear_trend + low_freq_seasonality",
+            "pred": "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.40\u03c3, dominant period 10.7).",
+            "p_a": 7.835042293777295e-13,
+            "p_b": 4.5990555808117506e-10
+          },
+          {
+            "pair": "upward_linear_trend + low_freq_seasonality",
+            "pred": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+            "p_a": 1.0,
+            "p_b": 4.508755348242577e-12
+          },
+          {
+            "pair": "downward_linear_trend + low_freq_seasonality",
+            "pred": "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.40\u03c3, dominant period 10.8).",
+            "p_a": 1.0,
+            "p_b": 5.905304023556823e-10
+          },
+          {
+            "pair": "downward_linear_trend + low_freq_seasonality",
+            "pred": "Composite pattern combining downward linear trend and low freq seasonality: Steady downward linear trend where the series decreases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps).",
+            "p_a": 1.0,
+            "p_b": 1.0
+          },
+          {
+            "pair": "upward_linear_trend + high_freq_oscillation",
+            "pred": "Nonlinear convex accelerating upward curve whose rate of increase grows steeper toward the end. (Mean activating slope +3.09\u03c3, dominant period 128.0).",
+            "p_a": 2.1724398668876432e-10,
+            "p_b": 1.0815941892117209e-11
+          },
+          {
+            "pair": "upward_linear_trend + high_freq_oscillation",
+            "pred": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+            "p_a": 1.0,
+            "p_b": 1.0
+          },
+          {
+            "pair": "downward_linear_trend + high_freq_oscillation",
+            "pred": "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.40\u03c3, dominant period 10.9).",
+            "p_a": 1.0,
+            "p_b": 1.29177994256241e-12
+          },
+          {
+            "pair": "downward_linear_trend + high_freq_oscillation",
+            "pred": "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.40\u03c3, dominant period 19.9).",
+            "p_a": 1.0,
+            "p_b": 6.914400150527522e-13
+          },
+          {
+            "pair": "upward_linear_trend + positive_spike_anomaly",
+            "pred": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope +0.13\u03c3, dominant period 14.6).",
+            "p_a": 7.433680407342713e-12,
+            "p_b": 7.99195987166712e-11
+          },
+          {
+            "pair": "upward_linear_trend + positive_spike_anomaly",
+            "pred": "Nonlinear convex accelerating upward curve whose rate of increase grows steeper toward the end. (Mean activating slope +3.09\u03c3, dominant period 128.0).",
+            "p_a": 2.1724398668876432e-10,
+            "p_b": 3.0590220490012143e-07
+          }
+        ]
+      },
+      "sign_reversal": {
+        "n_features": 23,
+        "flipped_to_opposite_rate": 0.08695652173913043,
+        "stayed_original_rate": 0.0,
+        "mean_p_opposite": 0.08695649355649948,
+        "mean_p_original": 1.8720505977398716e-05,
+        "examples": [
+          {
+            "orig": "upward_linear_trend",
+            "expected_opp": "downward_linear_trend",
+            "pred": "Stationary flat random white noise with near-zero autocorrelation, no trend, and no dominant cycle. (Mean activating slope +0.06\u03c3, dominant period 4.7).",
+            "p_opp": 4.8473686869998645e-11,
+            "p_orig": 5.905304023556823e-10
+          },
+          {
+            "orig": "upward_linear_trend",
+            "expected_opp": "downward_linear_trend",
+            "pred": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 6.7).",
+            "p_opp": 1.2256066821147993e-11,
+            "p_orig": 1.3887944613766301e-11
+          },
+          {
+            "orig": "upward_linear_trend",
+            "expected_opp": "downward_linear_trend",
+            "pred": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope +0.06\u03c3, dominant period 14.3).",
+            "p_opp": 8.423464183116014e-12,
+            "p_orig": 7.433680407342713e-12
+          },
+          {
+            "orig": "downward_linear_trend",
+            "expected_opp": "upward_linear_trend",
+            "pred": "Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). (Mean activating slope +0.14\u03c3, dominant period 29.4).",
+            "p_opp": 9.23744991609965e-09,
+            "p_orig": 4.8473686869998645e-11
+          },
+          {
+            "orig": "downward_linear_trend",
+            "expected_opp": "upward_linear_trend",
+            "pred": "Stationary flat random white noise with near-zero autocorrelation, no trend, and no dominant cycle. (Mean activating slope -0.04\u03c3, dominant period 3.7).",
+            "p_opp": 1.783247334519178e-11,
+            "p_orig": 1.1861120086109622e-08
+          },
+          {
+            "orig": "downward_linear_trend",
+            "expected_opp": "upward_linear_trend",
+            "pred": "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope +0.03\u03c3, dominant period 29.7).",
+            "p_opp": 1.0815941892117209e-11,
+            "p_orig": 5.905304023556823e-10
+          },
+          {
+            "orig": "downward_linear_trend",
+            "expected_opp": "upward_linear_trend",
+            "pred": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+            "p_opp": 0.9999994039535522,
+            "p_orig": 1.0815941892117209e-11
+          },
+          {
+            "orig": "upward_level_shift",
+            "expected_opp": "downward_level_shift",
+            "pred": "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope +0.00\u03c3, dominant period 29.6).",
+            "p_opp": 1.6052279505629485e-09,
+            "p_orig": 6.5602007333354084e-12
+          },
+          {
+            "orig": "upward_level_shift",
+            "expected_opp": "downward_level_shift",
+            "pred": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope -0.14\u03c3, dominant period 11.7).",
+            "p_opp": 1.0261879540562902e-10,
+            "p_orig": 5.1090889331695255e-12
+          },
+          {
+            "orig": "upward_level_shift",
+            "expected_opp": "downward_level_shift",
+            "pred": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope +0.13\u03c3, dominant period 14.6).",
+            "p_opp": 1.0815941892117209e-11,
+            "p_orig": 1.783247334519178e-11
+          }
+        ]
+      }
+    },
+    "rw_ablation": {
+      "method": "D3_Dual_ReadWrite_Ablation",
+      "gen_seconds": 311.8086655139923,
+      "gt_embed_cos": 0.40554553270339966,
+      "gt_judge_agreement": 0.5818966069445352,
+      "det_bal_acc": 0.64375,
+      "det_auroc": 0.7325195312499999,
+      "disc_acc": 0.775,
+      "disc_mean_prob": 0.6959840059280396,
+      "collision_rate_85": 1.0,
+      "causal_directional_acc": 0.9852941176470589,
+      "causal_dir_corr": 0.3839624760939452,
+      "causal_fidelity_score": 0.8397745778485091,
+      "sample_explanations": [
+        {
+          "fid": 2679,
+          "tag": "upward_linear_trend",
+          "emp_dir": 0.44444220626610353,
+          "explanation": "Input trigger: Steady strong positive linear trend with minor curvature, characterized by consistent upward movement and slight deviation from linearity. (Mean activating slope +3.42\u03c3, dominant period 2.1). Causal forecast effect: slightly increases the forecast level (\u0394level=+0.42\u03c3) and slope (\u0394slope=+0.04\u03c3)."
+        },
+        {
+          "fid": 2490,
+          "tag": "upward_linear_trend",
+          "emp_dir": -1.545824553727554,
+          "explanation": "Input trigger: Steady positive linear trend with minor curvature, characterized by consistent upward movement and slight deviation from linearity. (Mean activating slope +3.22\u03c3, dominant period 3.5). Causal forecast effect: shifts forecast DOWNWARD (\u0394level=-1.32\u03c3, \u0394slope=-0.46\u03c3)."
+        },
+        {
+          "fid": 1472,
+          "tag": "upward_linear_trend",
+          "emp_dir": 0.7371233243347065,
+          "explanation": "Input trigger: Steady strong positive linear trend with minor curvature, characterized by consistent upward movement and slight deviation from linearity. (Mean activating slope +3.41\u03c3, dominant period 2.2). Causal forecast effect: slightly reduces the forecast level (\u0394level=+0.82\u03c3) and slopes (\u0394slope=-0.16\u03c3)."
+        },
+        {
+          "fid": 3698,
+          "tag": "downward_linear_trend",
+          "emp_dir": -0.6394218722575304,
+          "explanation": "Input trigger: Persistent downward trend with a strong negative slope and occasional sharp downward impulses. (Mean activating slope -3.40\u03c3, dominant period 2.5). Causal forecast effect: causes a slight downward shift in the forecast (\u0394level=-0.58\u03c3, \u0394slope=-0.11\u03c3)."
+        },
+        {
+          "fid": 551,
+          "tag": "downward_linear_trend",
+          "emp_dir": -0.6861421334403781,
+          "explanation": "Input trigger: Steady downward linear trend with a strong negative slope, accompanied by a sharp downward step-change and brief upward impulse spikes. (Mean activating slope -3.43\u03c3, dominant period 3.0). Causal forecast effect: steers forecast DOWNWARD (\u0394level=-0.65\u03c3, \u0394slope=-0.06\u03c3)."
+        },
+        {
+          "fid": 416,
+          "tag": "downward_linear_trend",
+          "emp_dir": -18.386123005978092,
+          "explanation": "Input trigger: Steady positive linear trend combined with a smooth low-frequency seasonal pattern. (Mean activating slope +2.38\u03c3, dominant period 4.6). Causal forecast effect: steers forecast DOWNWARD (\u0394level=-17.33\u03c3, \u0394slope=-2.10\u03c3)."
+        },
+        {
+          "fid": 2494,
+          "tag": "downward_linear_trend",
+          "emp_dir": -3.2203463189811883,
+          "explanation": "Input trigger: Steady downward linear trend with a strong negative slope, combined with a short-term upward impulse. (Mean activating slope -3.41\u03c3, dominant period 2.8). Causal forecast effect: steers forecast DOWNWARD (\u0394level=-3.14\u03c3, \u0394slope=-0.15\u03c3)."
+        },
+        {
+          "fid": 4013,
+          "tag": "low_freq_seasonality",
+          "emp_dir": 6.13596705852119,
+          "explanation": "Input trigger: Sharp upward impulse spike followed by a brief return to near baseline levels. (Mean activating slope +0.33\u03c3, dominant period 25.6). Causal forecast effect: steers forecast UPWARD (\u0394level=+5.65\u03c3, \u0394slope=+0.97\u03c3)."
+        },
+        {
+          "fid": 148,
+          "tag": "low_freq_seasonality",
+          "emp_dir": -8.073572144113397,
+          "explanation": "Input trigger: Sharp downward impulse dip followed by a brief recovery, indicating a sudden drop in values that quickly returns to normal. (Mean activating slope -0.54\u03c3, dominant period 25.6). Causal forecast effect: steers forecast DOWNWARD (\u0394level=-4.75\u03c3, \u0394slope=-6.64\u03c3)."
+        },
+        {
+          "fid": 3967,
+          "tag": "low_freq_seasonality",
+          "emp_dir": 12.297493040138352,
+          "explanation": "Input trigger: Sharp downward step-change followed by a brief upward impulse spike. (Mean activating slope -0.21\u03c3, dominant period 25.6). Causal forecast effect: steers forecast UPWARD (\u0394level=+10.89\u03c3, \u0394slope=+2.81\u03c3)."
+        }
+      ]
+    },
+    "ood_consistency": {
+      "B0_Shuffled": {
+        "hits": 33,
+        "total": 54,
+        "rate": 0.6111111111111112
+      },
+      "B2_Raw_ZeroShot": {
+        "hits": 40,
+        "total": 54,
+        "rate": 0.7407407407407407
+      },
+      "B3_kNN_Decoder": {
+        "hits": 34,
+        "total": 54,
+        "rate": 0.6296296296296297
+      },
+      "D1_Struct_ZeroShot": {
+        "hits": 47,
+        "total": 54,
+        "rate": 0.8703703703703703
+      },
+      "D1_Struct_FewShot_ICL": {
+        "hits": 28,
+        "total": 54,
+        "rate": 0.5185185185185185
+      },
+      "D2_Latent_DecoderOnly": {
+        "hits": 37,
+        "total": 54,
+        "rate": 0.6851851851851852
+      },
+      "D2_Latent_DecoderPlusAct": {
+        "hits": 38,
+        "total": 54,
+        "rate": 0.7037037037037037
+      },
+      "D3_Steering_Only": {
+        "hits": 34,
+        "total": 54,
+        "rate": 0.6296296296296297
+      },
+      "D3_Hybrid_Steering_ICL": {
+        "hits": 31,
+        "total": 54,
+        "rate": 0.5740740740740741
+      }
+    },
+    "qual_examples": [
+      {
+        "fid": 3377,
+        "bucket": "composite",
+        "primary_tag": "upward_linear_trend+high_freq_oscillation",
+        "gt_description": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "B2_Raw_ZeroShot": "The SAE feature detects a pattern characterized by an initial downward trend followed by a series of oscillations with increasing amplitude, indicating a high-volatility burst that gradually subsides. Key quantitative characteristics include a range of values from approximately -2.19 to 2.09 and a progressive increase in volatility over time.",
+        "D1_Struct_FewShot_ICL": "Upward linear trend with moderate volatility and periodic oscillations. (Mean slope +2.42\u03c3, dominant period 4.9).",
+        "D2_Latent_DecoderOnly": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "D3_Steering_Only": "Upward level shift followed by a steady downward linear trend. (Mean activating slope -0.15\u03c3, dominant low-frequency oscillation period 89.6).",
+        "D3_Hybrid_Steering_ICL": "Upward linear trend with periodic spikes and dips, characterized by a consistent increase with regular positive and negative impulses. (Mean activating slope +2.42\u03c3, dominant period 4.9).",
+        "d3_gt_judge": 0.9906682192858887,
+        "d2_gt_judge": 1.000000000001657
+      },
+      {
+        "fid": 505,
+        "bucket": "composite",
+        "primary_tag": "upward_linear_trend+high_freq_oscillation",
+        "gt_description": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "B2_Raw_ZeroShot": "The SAE feature detects a pattern characterized by an initial downward trend followed by a series of oscillations with decreasing amplitude, indicating a damped oscillation. Key quantitative characteristics include a rapid decline at the start and gradually diminishing fluctuations thereafter.",
+        "D1_Struct_FewShot_ICL": "Upward linear trend with moderate volatility and periodic oscillations at a frequency of approximately 4.9 steps. (Mean slope +2.39\u03c3, dominant period 4.9).",
+        "D2_Latent_DecoderOnly": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "D3_Steering_Only": "Downward level shift with a temporary increase followed by a gradual upward trend. (Dominant low-frequency oscillation period 12.8, mean activating slope +0.06\u03c3).",
+        "D3_Hybrid_Steering_ICL": "Upward linear trend with moderate volatility and periodic high-frequency oscillations. (Mean activating slope +2.39\u03c3, dominant period 4.8).",
+        "d3_gt_judge": 0.890544166201795,
+        "d2_gt_judge": 1.000000000001657
+      },
+      {
+        "fid": 2355,
+        "bucket": "composite",
+        "primary_tag": "upward_linear_trend+high_freq_oscillation",
+        "gt_description": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "B2_Raw_ZeroShot": "The SAE feature detects a pattern with an initial downward trend followed by a series of positive spikes and high volatility bursts, indicating rapid increases in values after periods of decline. Key quantitative characteristics include multiple instances of values exceeding 1.5 standard deviations from the mean.",
+        "D1_Struct_FewShot_ICL": "Upward linear trend with moderate volatility and periodic impulses. (Mean slope +2.39\u03c3, dominant period 5.0).",
+        "D2_Latent_DecoderOnly": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "D3_Steering_Only": "Slight downward linear trend with minimal volatility and a noticeable low-frequency oscillation. (Mean activating slope -0.15\u03c3, dominant period 6.0).",
+        "D3_Hybrid_Steering_ICL": "Upward linear trend with moderate volatility and periodic high-frequency oscillations. (Mean activating slope +2.39\u03c3, dominant period 5.0).",
+        "d3_gt_judge": 0.8172353347607062,
+        "d2_gt_judge": 1.000000000001657
+      },
+      {
+        "fid": 416,
+        "bucket": "single",
+        "primary_tag": "downward_linear_trend",
+        "gt_description": "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope +1.23\u03c3, dominant period 5.0).",
+        "B2_Raw_ZeroShot": "The top-activating features detect an initial downward trend followed by a recovery and upward spike, with some variability in the amplitude and duration of the spike across different samples. Key quantitative characteristics include a range of negative values transitioning to positive values with varying magnitudes and timings.",
+        "D1_Struct_FewShot_ICL": "Upward linear trend with moderate volatility and periodic impulses. (Mean activating slope +2.37\u03c3, dominant period 4.6).",
+        "D2_Latent_DecoderOnly": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope +0.13\u03c3, dominant period 14.0).",
+        "D3_Steering_Only": "Sudden large downward level shift followed by high-frequency oscillations and a strong positive spike. (Mean activating slope -2.10\u03c3, dominant period 1.5).",
+        "D3_Hybrid_Steering_ICL": "Upward linear trend with moderate volatility and periodic high-frequency oscillations. (Mean activating slope +2.38\u03c3, dominant period 4.6).",
+        "d3_gt_judge": 0.0010214752197321708,
+        "d2_gt_judge": 0.2535070949039875
+      },
+      {
+        "fid": 148,
+        "bucket": "single",
+        "primary_tag": "low_freq_seasonality",
+        "gt_description": "Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). (Mean activating slope -0.21\u03c3, dominant period 29.4).",
+        "B2_Raw_ZeroShot": "The top-5 activating standardized time series exhibit a combination of high-frequency oscillations with occasional positive spikes, particularly around sample 8-10 and 16-18, superimposed on a generally downward trend. Key quantitative characteristics include amplitude variations and sharp increases amidst a declining baseline.",
+        "D1_Struct_FewShot_ICL": "Sharp downward impulse spike followed by a quick return to baseline, characterized by a large negative spike and rapid recovery. (Mean activating slope -0.54\u03c3, dominant period 25.6).",
+        "D2_Latent_DecoderOnly": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "D3_Steering_Only": "Severe downward level shift followed by rapid decline, accompanied by high volatility and extreme spikes and dips. (Dominant low-frequency oscillation period 1.0, high-frequency oscillation period 0.1).",
+        "D3_Hybrid_Steering_ICL": "Sharp upward impulse spike followed by a rapid return to baseline, with occasional downward dips. (Mean activating slope +0.00\u03c3, dominant period 25.6).",
+        "d3_gt_judge": 0.06935671182968495,
+        "d2_gt_judge": 0.40557507134150206
+      },
+      {
+        "fid": 1256,
+        "bucket": "composite",
+        "primary_tag": "upward_linear_trend+low_freq_seasonality",
+        "gt_description": "Composite pattern combining upward linear trend and low freq seasonality: Steady upward linear trend where the series increases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps).",
+        "B2_Raw_ZeroShot": "This SAE feature detects a pattern with an initial upward trend followed by a series of decreasing values, indicating a damped oscillation that gradually diminishes over time. Key quantitative characteristics include a rapid increase at the beginning, followed by a slower decline with multiple oscillations of decreasing amplitude.",
+        "D1_Struct_FewShot_ICL": "Downward linear trend with moderate volatility and periodic impulses. (Mean slope -2.47\u03c3, dominant period 25.6).",
+        "D2_Latent_DecoderOnly": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "D3_Steering_Only": "Sustained upward level shift followed by a gradual downward linear trend. (Mean activating slope +0.83\u03c3, dominant period 12.3).",
+        "D3_Hybrid_Steering_ICL": "Downward linear trend with moderate volatility and periodic impulses. (Mean slope -2.48\u03c3, dominant period 25.6).",
+        "d3_gt_judge": 0.12625929042832373,
+        "d2_gt_judge": 0.48103521729481924
+      }
+    ]
+  },
+  "protein": {
+    "domain": "protein",
+    "ci_table": {
+      "B0_Shuffled": {
+        "gt_embed_cos": {
+          "mean": 0.614588150009513,
+          "ci_lo": 0.595141400611028,
+          "ci_hi": 0.6328177640121431
+        },
+        "gt_judge_agreement": {
+          "mean": 0.36712827327899783,
+          "ci_lo": 0.3409477304371197,
+          "ci_hi": 0.3925507030631915
+        },
+        "det_acc": {
+          "mean": 0.475,
+          "ci_lo": 0.425,
+          "ci_hi": 0.528125
+        },
+        "disc_prob": {
+          "mean": 0.5460955810405869,
+          "ci_lo": 0.473384958761306,
+          "ci_hi": 0.6154283416945643
+        },
+        "causal_fidelity": {
+          "mean": 0.5515172580249373,
+          "ci_lo": 0.5138375772807791,
+          "ci_hi": 0.5894302206400487
+        },
+        "det_bal_acc": 0.4786226114649681,
+        "det_auroc": 0.5002189490445861,
+        "disc_acc": 0.5125,
+        "collision_rate_85": 1.0,
+        "collision_rate_90": 1.0,
+        "mean_max_nn_sim": 0.9961901903152466,
+        "unique_exact_ratio": 1.0,
+        "collision_adj_det": 0.23931130573248405,
+        "single_concept_acc": null
+      },
+      "B2_Raw_ZeroShot": {
+        "gt_embed_cos": {
+          "mean": 0.35884703919291494,
+          "ci_lo": 0.34788978681899607,
+          "ci_hi": 0.3703725915309042
+        },
+        "gt_judge_agreement": {
+          "mean": 0.49810735990527544,
+          "ci_lo": 0.49333385765283516,
+          "ci_hi": 0.5026064772364756
+        },
+        "det_acc": {
+          "mean": 0.578125,
+          "ci_lo": 0.53125,
+          "ci_hi": 0.628125
+        },
+        "disc_prob": {
+          "mean": 0.5318315915923236,
+          "ci_lo": 0.4546865163461044,
+          "ci_hi": 0.6121951674324069
+        },
+        "causal_fidelity": {
+          "mean": 0.49025520691693875,
+          "ci_lo": 0.4413761251352792,
+          "ci_hi": 0.5361362070425959
+        },
+        "det_bal_acc": 0.5856488853503186,
+        "det_auroc": 0.5960589171974522,
+        "disc_acc": 0.4875,
+        "collision_rate_85": 0.9125,
+        "collision_rate_90": 0.6875,
+        "mean_max_nn_sim": 0.9125477075576782,
+        "unique_exact_ratio": 1.0,
+        "collision_adj_det": 0.3184465814092357,
+        "single_concept_acc": null
+      },
+      "B3_kNN_Decoder": {
+        "gt_embed_cos": {
+          "mean": 0.705413193628192,
+          "ci_lo": 0.6566178127471358,
+          "ci_hi": 0.7550187788996845
+        },
+        "gt_judge_agreement": {
+          "mean": 0.50780050555802,
+          "ci_lo": 0.43332115767998525,
+          "ci_hi": 0.5802243546352481
+        },
+        "det_acc": {
+          "mean": 0.5375,
+          "ci_lo": 0.490625,
+          "ci_hi": 0.5844531249999996
+        },
+        "disc_prob": {
+          "mean": 0.45935435590326107,
+          "ci_lo": 0.39491324610810846,
+          "ci_hi": 0.5252803516967832
+        },
+        "causal_fidelity": {
+          "mean": 0.5325975856738943,
+          "ci_lo": 0.4921394099910956,
+          "ci_hi": 0.569625166771933
+        },
+        "det_bal_acc": 0.5424363057324841,
+        "det_auroc": 0.5390127388535032,
+        "disc_acc": 0.475,
+        "collision_rate_85": 0.675,
+        "collision_rate_90": 0.6625,
+        "mean_max_nn_sim": 0.8943063616752625,
+        "unique_exact_ratio": 0.8125,
+        "collision_adj_det": 0.3593640525477707,
+        "single_concept_acc": null
+      },
+      "D1_Struct_ZeroShot": {
+        "gt_embed_cos": {
+          "mean": 0.37150768246501686,
+          "ci_lo": 0.3594333968311548,
+          "ci_hi": 0.3834371235221624
+        },
+        "gt_judge_agreement": {
+          "mean": 0.5174995267141533,
+          "ci_lo": 0.5051292085734962,
+          "ci_hi": 0.5314157753267618
+        },
+        "det_acc": {
+          "mean": 0.584375,
+          "ci_lo": 0.528125,
+          "ci_hi": 0.640625
+        },
+        "disc_prob": {
+          "mean": 0.6320152119838213,
+          "ci_lo": 0.5523356164312592,
+          "ci_hi": 0.7147628347207062
+        },
+        "causal_fidelity": {
+          "mean": 0.49956135444819677,
+          "ci_lo": 0.46310901094403184,
+          "ci_hi": 0.53465959303182
+        },
+        "det_bal_acc": 0.5880573248407643,
+        "det_auroc": 0.6668391719745222,
+        "disc_acc": 0.6375,
+        "collision_rate_85": 0.975,
+        "collision_rate_90": 0.5625,
+        "mean_max_nn_sim": 0.9040172696113586,
+        "unique_exact_ratio": 1.0,
+        "collision_adj_det": 0.3013793789808917,
+        "single_concept_acc": null
+      },
+      "D1_Struct_FewShot_ICL": {
+        "gt_embed_cos": {
+          "mean": 0.5971406035125255,
+          "ci_lo": 0.579385867388919,
+          "ci_hi": 0.614606702728197
+        },
+        "gt_judge_agreement": {
+          "mean": 0.32445112760276734,
+          "ci_lo": 0.29013563362234035,
+          "ci_hi": 0.35858683502956856
+        },
+        "det_acc": {
+          "mean": 0.578125,
+          "ci_lo": 0.525,
+          "ci_hi": 0.628125
+        },
+        "disc_prob": {
+          "mean": 0.5109141084702685,
+          "ci_lo": 0.4453891020223054,
+          "ci_hi": 0.5763832002951743
+        },
+        "causal_fidelity": {
+          "mean": 0.5447886163333138,
+          "ci_lo": 0.49841470370309743,
+          "ci_hi": 0.5880349844094752
+        },
+        "det_bal_acc": 0.5788614649681528,
+        "det_auroc": 0.5942675159235669,
+        "disc_acc": 0.4875,
+        "collision_rate_85": 1.0,
+        "collision_rate_90": 0.9875,
+        "mean_max_nn_sim": 0.9861322641372681,
+        "unique_exact_ratio": 1.0,
+        "collision_adj_det": 0.2894307324840764,
+        "single_concept_acc": null
+      },
+      "D2_Latent_DecoderOnly": {
+        "gt_embed_cos": {
+          "mean": 0.5667022407054901,
+          "ci_lo": 0.5370096383523196,
+          "ci_hi": 0.5996207746397704
+        },
+        "gt_judge_agreement": {
+          "mean": 0.30292788787383695,
+          "ci_lo": 0.2527118708104039,
+          "ci_hi": 0.35508508146823625
+        },
+        "det_acc": {
+          "mean": 0.5125,
+          "ci_lo": 0.478125,
+          "ci_hi": 0.55
+        },
+        "disc_prob": {
+          "mean": 0.5474623110385437,
+          "ci_lo": 0.4829021184371959,
+          "ci_hi": 0.6098930851332625
+        },
+        "causal_fidelity": {
+          "mean": 0.4631086099765322,
+          "ci_lo": 0.425607974864092,
+          "ci_hi": 0.5006845140783248
+        },
+        "det_bal_acc": 0.5181528662420383,
+        "det_auroc": 0.5185907643312102,
+        "disc_acc": 0.55,
+        "collision_rate_85": 0.975,
+        "collision_rate_90": 0.975,
+        "mean_max_nn_sim": 0.9916425943374634,
+        "unique_exact_ratio": 0.425,
+        "collision_adj_det": 0.26555334394904456,
+        "single_concept_acc": null
+      },
+      "D2_Latent_DecoderPlusAct": {
+        "gt_embed_cos": {
+          "mean": 0.6820911016315222,
+          "ci_lo": 0.635080533362925,
+          "ci_hi": 0.7284814287256449
+        },
+        "gt_judge_agreement": {
+          "mean": 0.4724278398935796,
+          "ci_lo": 0.4030923292381402,
+          "ci_hi": 0.5404203526596139
+        },
+        "det_acc": {
+          "mean": 0.515625,
+          "ci_lo": 0.48125,
+          "ci_hi": 0.553125
+        },
+        "disc_prob": {
+          "mean": 0.48840248898360583,
+          "ci_lo": 0.42857222457658106,
+          "ci_hi": 0.5444956449595875
+        },
+        "causal_fidelity": {
+          "mean": 0.5135968165318527,
+          "ci_lo": 0.478549368199413,
+          "ci_hi": 0.5478611059762171
+        },
+        "det_bal_acc": 0.5213375796178344,
+        "det_auroc": 0.5305732484076433,
+        "disc_acc": 0.4625,
+        "collision_rate_85": 0.9,
+        "collision_rate_90": 0.85,
+        "mean_max_nn_sim": 0.9611204266548157,
+        "unique_exact_ratio": 0.6125,
+        "collision_adj_det": 0.286735668789809,
+        "single_concept_acc": null
+      },
+      "D3_Steering_Only": {
+        "gt_embed_cos": {
+          "mean": 0.5307794328778982,
+          "ci_lo": 0.5030414462462067,
+          "ci_hi": 0.5570398355834186
+        },
+        "gt_judge_agreement": {
+          "mean": 0.3448000359061444,
+          "ci_lo": 0.30672923978979766,
+          "ci_hi": 0.38091238408492234
+        },
+        "det_acc": {
+          "mean": 0.534375,
+          "ci_lo": 0.5,
+          "ci_hi": 0.56875
+        },
+        "disc_prob": {
+          "mean": 0.4607906291077679,
+          "ci_lo": 0.3729669335555125,
+          "ci_hi": 0.5485449042847841
+        },
+        "causal_fidelity": {
+          "mean": 0.8258890822618234,
+          "ci_lo": 0.7993809169310874,
+          "ci_hi": 0.8501152477541036
+        },
+        "det_bal_acc": 0.5395501592356688,
+        "det_auroc": 0.5250995222929936,
+        "disc_acc": 0.4625,
+        "collision_rate_85": 0.9125,
+        "collision_rate_90": 0.6875,
+        "mean_max_nn_sim": 0.9323898553848267,
+        "unique_exact_ratio": 1.0,
+        "collision_adj_det": 0.2933803990843949,
+        "single_concept_acc": null
+      },
+      "D3_Hybrid_Steering_ICL": {
+        "gt_embed_cos": {
+          "mean": 0.6114078111946583,
+          "ci_lo": 0.5917554806545376,
+          "ci_hi": 0.6293422752525657
+        },
+        "gt_judge_agreement": {
+          "mean": 0.4019755991862155,
+          "ci_lo": 0.3791737517828158,
+          "ci_hi": 0.4231464161110729
+        },
+        "det_acc": {
+          "mean": 0.6125,
+          "ci_lo": 0.559375,
+          "ci_hi": 0.659375
+        },
+        "disc_prob": {
+          "mean": 0.5280487115812326,
+          "ci_lo": 0.45489042834904064,
+          "ci_hi": 0.6023480619373097
+        },
+        "causal_fidelity": {
+          "mean": 0.5767907460341408,
+          "ci_lo": 0.5344378288589469,
+          "ci_hi": 0.6170091929777187
+        },
+        "det_bal_acc": 0.6098726114649682,
+        "det_auroc": 0.6554339171974521,
+        "disc_acc": 0.5625,
+        "collision_rate_85": 1.0,
+        "collision_rate_90": 1.0,
+        "mean_max_nn_sim": 0.9961901903152466,
+        "unique_exact_ratio": 1.0,
+        "collision_adj_det": 0.3049363057324841,
+        "single_concept_acc": null
+      }
+    },
+    "stat_tests": {
+      "gt_judge_agreement": {
+        "H1_StructICL_vs_Raw": {
+          "mean_a": 0.32445112760276734,
+          "mean_b": 0.49810735990527544,
+          "mean_diff": -0.17365623230250812,
+          "cohen_d": -1.100717925545383,
+          "p_perm": 0.0,
+          "p_wilcoxon": 4.901414120880568e-13,
+          "p_holm": 0.0
+        },
+        "H1_FewShot_vs_ZeroShot": {
+          "mean_a": 0.32445112760276734,
+          "mean_b": 0.5174995267141533,
+          "mean_diff": -0.1930483991113861,
+          "cohen_d": -1.175021830715112,
+          "p_perm": 0.0,
+          "p_wilcoxon": 7.861634418607227e-14,
+          "p_holm": 0.0
+        },
+        "H2_D2Dec_vs_Shuffled": {
+          "mean_a": 0.30292788787383695,
+          "mean_b": 0.36712827327899783,
+          "mean_diff": -0.06420038540516089,
+          "cohen_d": -0.22273215920732437,
+          "p_perm": 0.051,
+          "p_wilcoxon": 0.006730303722367682,
+          "p_holm": 0.102
+        },
+        "H2_D2Dec_vs_kNN": {
+          "mean_a": 0.30292788787383695,
+          "mean_b": 0.50780050555802,
+          "mean_diff": -0.20487261768418313,
+          "cohen_d": -0.5684997952042622,
+          "p_perm": 0.0,
+          "p_wilcoxon": 7.816853623237913e-06,
+          "p_holm": 0.0
+        },
+        "H2_D2Both_vs_D2Dec": {
+          "mean_a": 0.4724278398935796,
+          "mean_b": 0.30292788787383695,
+          "mean_diff": 0.16949995201974272,
+          "cohen_d": 0.5630100987745811,
+          "p_perm": 0.0,
+          "p_wilcoxon": 9.12250159350813e-06,
+          "p_holm": 0.0
+        },
+        "H3_Hybrid_vs_StructICL": {
+          "mean_a": 0.4019755991862155,
+          "mean_b": 0.32445112760276734,
+          "mean_diff": 0.07752447158344815,
+          "cohen_d": 0.42731301642156827,
+          "p_perm": 0.0,
+          "p_wilcoxon": 0.0025139196940785116,
+          "p_holm": 0.0
+        },
+        "H3_SteerOnly_vs_Shuffled": {
+          "mean_a": 0.3448000359061444,
+          "mean_b": 0.36712827327899783,
+          "mean_diff": -0.022328237372853423,
+          "cohen_d": -0.10865639992998749,
+          "p_perm": 0.3382,
+          "p_wilcoxon": 0.4485627134055369,
+          "p_holm": 0.3382
+        },
+        "H3_Hybrid_vs_Raw": {
+          "mean_a": 0.4019755991862155,
+          "mean_b": 0.49810735990527544,
+          "mean_diff": -0.09613176071906,
+          "cohen_d": -0.9818203525167705,
+          "p_perm": 0.0,
+          "p_wilcoxon": 3.5352257312540235e-12,
+          "p_holm": 0.0
+        }
+      },
+      "det_acc": {
+        "H1_StructICL_vs_Raw": {
+          "mean_a": 0.578125,
+          "mean_b": 0.578125,
+          "mean_diff": 0.0,
+          "cohen_d": 0.0,
+          "p_perm": 1.0,
+          "p_wilcoxon": 0.927318812851705,
+          "p_holm": 1.0
+        },
+        "H1_FewShot_vs_ZeroShot": {
+          "mean_a": 0.578125,
+          "mean_b": 0.584375,
+          "mean_diff": -0.00625,
+          "cohen_d": -0.021587535949009504,
+          "p_perm": 0.9202,
+          "p_wilcoxon": 0.9004013655737687,
+          "p_holm": 1.0
+        },
+        "H2_D2Dec_vs_Shuffled": {
+          "mean_a": 0.5125,
+          "mean_b": 0.475,
+          "mean_diff": 0.0375,
+          "cohen_d": 0.1359306108902517,
+          "p_perm": 0.2642,
+          "p_wilcoxon": 0.25084489661081066,
+          "p_holm": 1.0
+        },
+        "H2_D2Dec_vs_kNN": {
+          "mean_a": 0.5125,
+          "mean_b": 0.5375,
+          "mean_diff": -0.025,
+          "cohen_d": -0.11180339887448949,
+          "p_perm": 0.3706,
+          "p_wilcoxon": 0.30680842919237816,
+          "p_holm": 1.0
+        },
+        "H2_D2Both_vs_D2Dec": {
+          "mean_a": 0.515625,
+          "mean_b": 0.5125,
+          "mean_diff": 0.003125,
+          "cohen_d": 0.021386623844706784,
+          "p_perm": 1.0,
+          "p_wilcoxon": 0.8485077680980763,
+          "p_holm": 1.0
+        },
+        "H3_Hybrid_vs_StructICL": {
+          "mean_a": 0.6125,
+          "mean_b": 0.578125,
+          "mean_diff": 0.034375,
+          "cohen_d": 0.1558557487987137,
+          "p_perm": 0.2146,
+          "p_wilcoxon": 0.18916127259520787,
+          "p_holm": 1.0
+        },
+        "H3_SteerOnly_vs_Shuffled": {
+          "mean_a": 0.534375,
+          "mean_b": 0.475,
+          "mean_diff": 0.059375,
+          "cohen_d": 0.20651185628819624,
+          "p_perm": 0.0796,
+          "p_wilcoxon": 0.07187275405909355,
+          "p_holm": 0.6368
+        },
+        "H3_Hybrid_vs_Raw": {
+          "mean_a": 0.6125,
+          "mean_b": 0.578125,
+          "mean_diff": 0.034375,
+          "cohen_d": 0.10909780432885709,
+          "p_perm": 0.3724,
+          "p_wilcoxon": 0.2842113360062075,
+          "p_holm": 1.0
+        }
+      },
+      "disc_prob": {
+        "H1_StructICL_vs_Raw": {
+          "mean_a": 0.5109141084702685,
+          "mean_b": 0.5318315915923236,
+          "mean_diff": -0.020917483122055158,
+          "cohen_d": -0.04780182523630896,
+          "p_perm": 0.6702,
+          "p_wilcoxon": 0.8872970466580237,
+          "p_holm": 1.0
+        },
+        "H1_FewShot_vs_ZeroShot": {
+          "mean_a": 0.5109141084702685,
+          "mean_b": 0.6320152119838213,
+          "mean_diff": -0.12110110351355272,
+          "cohen_d": -0.2963551575688908,
+          "p_perm": 0.0088,
+          "p_wilcoxon": 0.006982737326354727,
+          "p_holm": 0.0704
+        },
+        "H2_D2Dec_vs_Shuffled": {
+          "mean_a": 0.5474623110385437,
+          "mean_b": 0.5460955810405869,
+          "mean_diff": 0.0013667299979568171,
+          "cohen_d": 0.0035611264233655314,
+          "p_perm": 0.979,
+          "p_wilcoxon": 0.8815095681729873,
+          "p_holm": 1.0
+        },
+        "H2_D2Dec_vs_kNN": {
+          "mean_a": 0.5474623110385437,
+          "mean_b": 0.45935435590326107,
+          "mean_diff": 0.08810795513528262,
+          "cohen_d": 0.21771953976014455,
+          "p_perm": 0.0558,
+          "p_wilcoxon": 0.0628415383072193,
+          "p_holm": 0.3906
+        },
+        "H2_D2Both_vs_D2Dec": {
+          "mean_a": 0.48840248898360583,
+          "mean_b": 0.5474623110385437,
+          "mean_diff": -0.05905982205493787,
+          "cohen_d": -0.20083068905473989,
+          "p_perm": 0.0724,
+          "p_wilcoxon": 0.07525503742453817,
+          "p_holm": 0.4344
+        },
+        "H3_Hybrid_vs_StructICL": {
+          "mean_a": 0.5280487115812326,
+          "mean_b": 0.5109141084702685,
+          "mean_diff": 0.017134603110964042,
+          "cohen_d": 0.07611020484181086,
+          "p_perm": 0.5022,
+          "p_wilcoxon": 0.4946578320325006,
+          "p_holm": 1.0
+        },
+        "H3_SteerOnly_vs_Shuffled": {
+          "mean_a": 0.4607906291077679,
+          "mean_b": 0.5460955810405869,
+          "mean_diff": -0.08530495193281898,
+          "cohen_d": -0.16488108520326028,
+          "p_perm": 0.143,
+          "p_wilcoxon": 0.07565837552995808,
+          "p_holm": 0.715
+        },
+        "H3_Hybrid_vs_Raw": {
+          "mean_a": 0.5280487115812326,
+          "mean_b": 0.5318315915923236,
+          "mean_diff": -0.0037828800110911165,
+          "cohen_d": -0.008889944250080491,
+          "p_perm": 0.932,
+          "p_wilcoxon": 0.5845299643705922,
+          "p_holm": 1.0
+        }
+      },
+      "causal_fidelity": {
+        "H1_StructICL_vs_Raw": {
+          "mean_a": 0.5447886163333138,
+          "mean_b": 0.49025520691693875,
+          "mean_diff": 0.054533409416375,
+          "cohen_d": 0.23246183320008298,
+          "p_perm": 0.0422,
+          "p_wilcoxon": 0.1236558882307725,
+          "p_holm": 0.09240000000000001
+        },
+        "H1_FewShot_vs_ZeroShot": {
+          "mean_a": 0.5447886163333138,
+          "mean_b": 0.49956135444819677,
+          "mean_diff": 0.04522726188511696,
+          "cohen_d": 0.24992766534964977,
+          "p_perm": 0.0308,
+          "p_wilcoxon": 0.06480940294155069,
+          "p_holm": 0.09240000000000001
+        },
+        "H2_D2Dec_vs_Shuffled": {
+          "mean_a": 0.4631086099765322,
+          "mean_b": 0.5515172580249373,
+          "mean_diff": -0.08840864804840523,
+          "cohen_d": -0.3224827823045804,
+          "p_perm": 0.0054,
+          "p_wilcoxon": 0.001448867713636564,
+          "p_holm": 0.0324
+        },
+        "H2_D2Dec_vs_kNN": {
+          "mean_a": 0.4631086099765322,
+          "mean_b": 0.5325975856738943,
+          "mean_diff": -0.06948897569736204,
+          "cohen_d": -0.294509124842986,
+          "p_perm": 0.0078,
+          "p_wilcoxon": 0.013507985444475299,
+          "p_holm": 0.039
+        },
+        "H2_D2Both_vs_D2Dec": {
+          "mean_a": 0.5135968165318527,
+          "mean_b": 0.4631086099765322,
+          "mean_diff": 0.05048820655532048,
+          "cohen_d": 0.27533121349164985,
+          "p_perm": 0.0142,
+          "p_wilcoxon": 0.014318934545770505,
+          "p_holm": 0.0568
+        },
+        "H3_Hybrid_vs_StructICL": {
+          "mean_a": 0.5767907460341408,
+          "mean_b": 0.5447886163333138,
+          "mean_diff": 0.03200212970082705,
+          "cohen_d": 0.23151976988709458,
+          "p_perm": 0.0414,
+          "p_wilcoxon": 0.26996374374336596,
+          "p_holm": 0.09240000000000001
+        },
+        "H3_SteerOnly_vs_Shuffled": {
+          "mean_a": 0.8258890822618234,
+          "mean_b": 0.5515172580249373,
+          "mean_diff": 0.27437182423688594,
+          "cohen_d": 1.3749826039368962,
+          "p_perm": 0.0,
+          "p_wilcoxon": 1.8076700784798858e-13,
+          "p_holm": 0.0
+        },
+        "H3_Hybrid_vs_Raw": {
+          "mean_a": 0.5767907460341408,
+          "mean_b": 0.49025520691693875,
+          "mean_diff": 0.08653553911720206,
+          "cohen_d": 0.3518588503140326,
+          "p_perm": 0.0018,
+          "p_wilcoxon": 0.006982821784166464,
+          "p_holm": 0.0126
+        }
+      }
+    },
+    "cos_strat": {
+      "median_max_train_cos": 0.27297644317150116,
+      "hard_n": 40,
+      "near_n": 40,
+      "methods": {
+        "B3_kNN_Decoder": {
+          "hard_gt_judge": 0.33578998401294413,
+          "near_gt_judge": 0.6798110271030959,
+          "hard_det_acc": 0.5125,
+          "near_det_acc": 0.5625,
+          "hard_disc_prob": 0.47035369264411314,
+          "near_disc_prob": 0.448355019162409
+        },
+        "D2_Latent_DecoderOnly": {
+          "hard_gt_judge": 0.24021558634600138,
+          "near_gt_judge": 0.3656401894016725,
+          "hard_det_acc": 0.53125,
+          "near_det_acc": 0.49375,
+          "hard_disc_prob": 0.5900412099668756,
+          "near_disc_prob": 0.5048834121102118
+        },
+        "D2_Latent_DecoderPlusAct": {
+          "hard_gt_judge": 0.46524738538632915,
+          "near_gt_judge": 0.4796082944008301,
+          "hard_det_acc": 0.53125,
+          "near_det_acc": 0.5,
+          "hard_disc_prob": 0.48380178077554775,
+          "near_disc_prob": 0.4930031971916639
+        },
+        "D1_Struct_FewShot_ICL": {
+          "hard_gt_judge": 0.32514252806682387,
+          "near_gt_judge": 0.3237597271387108,
+          "hard_det_acc": 0.60625,
+          "near_det_acc": 0.55,
+          "hard_disc_prob": 0.4986100751247477,
+          "near_disc_prob": 0.5232181418157893
+        },
+        "D3_Hybrid_Steering_ICL": {
+          "hard_gt_judge": 0.3957368710983331,
+          "near_gt_judge": 0.40821432727409784,
+          "hard_det_acc": 0.6375,
+          "near_det_acc": 0.5875,
+          "hard_disc_prob": 0.5183720485370874,
+          "near_disc_prob": 0.5377253746253776
+        }
+      }
+    },
+    "bucket_strat": {},
+    "timings": {
+      "B2_Raw_ZeroShot": 32.579753398895264,
+      "D1_Struct_ZeroShot": 43.04014825820923,
+      "D1_Struct_FewShot_ICL": 165.84662055969238,
+      "D3_Steering_Only": 44.83986234664917,
+      "D3_Hybrid_Steering_ICL": 175.22290086746216,
+      "B3_kNN_Decoder": 0.01,
+      "B0_Shuffled": 0.0,
+      "D2_Latent_DecoderOnly_infer": 20.52866840362549,
+      "D2_Latent_DecoderOnly_train": 378.34730100631714,
+      "D2_Latent_DecoderPlusAct_infer": 19.7770254611969,
+      "D2_Latent_DecoderPlusAct_train": 370.9960780143738
+    },
+    "shortcut_audit": {
+      "domain": "protein",
+      "random_offset_explain_free": {
+        "balanced_accuracy": 0.5172173566878981,
+        "auroc": 0.5446656050955414,
+        "n_windows": 317
+      },
+      "naive_peak_centered_only_explain_free": {
+        "balanced_accuracy": 0.873328025477707,
+        "auroc": 0.943312101910828,
+        "n_windows": 317
+      },
+      "naive_peak_centered_plus_highlight_explain_free": {
+        "balanced_accuracy": 1.0,
+        "auroc": 1.0,
+        "n_windows": 317
+      }
+    },
+    "d2_interventions": {},
+    "rw_ablation": null,
+    "ood_consistency": {},
+    "qual_examples": [
+      {
+        "fid": 1896,
+        "bucket": "protein",
+        "primary_tag": "coh=0.60",
+        "gt_description": "Shared Swiss-Prot biological terms: upf0761. Representative function: Belongs to the UPF0761 family. (Mean window hydropathy=+1.37, top residues: L:22%, I:10%, V:9%, G:8%).",
+        "B2_Raw_ZeroShot": "This SAE feature detects a sequence motif centered around hydrophobic and charged residues, with a preference for positions 18-24 featuring a conserved Asp-Glu-Ser-Ala sequence, indicative of a potential beta-strand or a region involved in electrostatic interactions and hydrophobic clustering in the protein structure.",
+        "D1_Struct_FewShot_ICL": "Shared Swiss-Prot biological terms: recognition, interaction, binding, dimerization, oligomerization. Representative function: Involved in protein-protein interactions and dimerization, playing a crucial role in the assembly and stability of protein complexes. (Mean window hydropathy=+1.27, top residues: L:20%, I:15%, V:10%, G:10%).",
+        "D2_Latent_DecoderOnly": "Shared Swiss-Prot biological terms: s-adenosyl-l-homocysteine, methyltransferase, s-adenosyl-l-methionine, methylates, superfamily, prma, l-lysyl-, -trimethyl-l-lysyl-. Representative function: Methylates ribosomal protein L11. L-lysyl-[protein] + 3 S-adenosyl-L-methionine",
+        "D3_Steering_Only": "Shared Swiss-Prot biological terms: peptidase, protease, cleavage, processing, cleaves, specificity, recognition. Representative function: Involved in the processing and cleavage of proteins, particularly at specific recognition sites. (Mean window hydropathy=+0.24, top residues: P:20%, M:15%, T:10%, V:10%).",
+        "D3_Hybrid_Steering_ICL": "Shared Swiss-Prot biological terms: recognition, interaction, binding, dimerization, oligomerization. Representative function: Involved in protein-protein interactions and dimerization, playing a crucial role in cellular signaling pathways. (Mean window hydropathy=+1.14, top residues: L:20%, I:15%, V:13%, G:10%).",
+        "d3_gt_judge": 0.5043891865505161,
+        "d2_gt_judge": 0.30557548799302925
+      },
+      {
+        "fid": 8308,
+        "bucket": "protein",
+        "primary_tag": "coh=0.11",
+        "gt_description": "Shared Swiss-Prot biological terms: similarity, channels, mediates, calcium-binding, calcium-dependent, regulatory, subunit, interacts. Representative function: Calcium-binding protein involved in different processes such as regulation of vesicular trafficking, plasma membrane Na(+)/H(+) exchanger and gene transcription. Involved in the constitutive exocytic membrane traffic. (Mean window hydropathy=-0.11, top residues: L:12%, F:10%, E:10%, D:9%).",
+        "B2_Raw_ZeroShot": "This SAE feature detects a sequence motif centered around a hydrophobic core with positively charged residues (K, R) positioned at key intervals, flanked by less conserved but specific amino acids. The motif is likely involved in forming stable protein-protein interactions or stabilizing secondary structures through hydrophobic clustering and electrostatic interactions.",
+        "D1_Struct_FewShot_ICL": "Shared Swiss-Prot biological terms: kinase, catalytic, phosphorylation, activity, ATP-binding. Representative function: Involved in protein serine/threonine kinase activity, catalyzing the transfer of a phosphate group from ATP to a serine or threonine residue in target proteins. (Mean window hydropathy=+0.05, top residues: E:14%, L:12%, F:10%,",
+        "D2_Latent_DecoderOnly": "Shared Swiss-Prot biological terms: s-adenosyl-l-homocysteine, methyltransferase, s-adenosyl-l-methionine, methylates, prma, superfamily, l-lysyl-, -trimethyl-l-lysyl-. Representative function: Methylates ribosomal protein L11. L-lysyl-[protein] + 3 S-adenosyl-L-methionine",
+        "D3_Steering_Only": "Shared Swiss-Prot biological terms: kinase, phosphorylation, regulation, signaling, transmembrane. Representative function: Involved in kinase activity, phosphorylation, and signal transduction. Likely a transmembrane protein with roles in cellular regulation. (Mean window hydropathy=+0.22, top residues: Y:14%, K:13%, T:10%, E:9%).",
+        "D3_Hybrid_Steering_ICL": "Shared Swiss-Prot biological terms: binding, recognition, interaction, regulation, signaling. Representative function: Involved in protein-protein interactions and signaling pathways. Recognizes specific protein sequences and modulates cellular processes. (Mean window hydropathy=+0.05, top residues: L:12%, E:11%, F:10%, A:10%).",
+        "d3_gt_judge": 0.5010171664863875,
+        "d2_gt_judge": 0.2455147875074154
+      },
+      {
+        "fid": 1034,
+        "bucket": "protein",
+        "primary_tag": "coh=0.21",
+        "gt_description": "Shared Swiss-Prot biological terms: binds, 2fe-2s, transcription, operons, regulates, fe-s, fe-s-containing, several. Representative function: Regulates the transcription of several operons and genes involved in the biogenesis of Fe-S clusters and Fe-S-containing proteins. Binds 1 [2Fe-2S] cluster. (Mean window hydropathy=-0.44, top residues: L:16%, R:12%, G:12%, S:8%).",
+        "B2_Raw_ZeroShot": "This SAE feature detects a sequence motif centered around a hydrophobic core with a positively charged flanking region, specifically SLSYLEQLFSRLRKNGLVSSVRGPGGGYLLG, located near the N-terminus. This motif is likely involved in forming a structured region that may serve as a binding site or contribute to protein stability through interactions with other molecules.",
+        "D1_Struct_FewShot_ICL": "Shared Swiss-Prot biological terms: binding, interaction, recognition, dimerization, heterodimerization. Representative function: Involved in protein-protein interactions and dimerization. Forms a complex with other proteins to regulate cellular processes. (Mean window hydropathy=-0.40, top residues: L:16%, G:13%, S:13%, R:10%).",
+        "D2_Latent_DecoderOnly": "Shared Swiss-Prot biological terms: s-adenosyl-l-homocysteine, methyltransferase, s-adenosyl-l-methionine, superfamily, class, rrna, 16s, methylates. Representative function: Specifically dimethylates two adjacent adenosines (A1518 and A1519) in the loop of a conserved hairpin near the 3'-",
+        "D3_Steering_Only": "Shared Swiss-Prot biological terms: transmembrane, transporter, permease, channel, integral. Representative function: Integral membrane protein involved in the transport of ions across the membrane, likely functioning as a transmembrane channel or transporter. (Mean window hydropathy=+1.23, top residues: F:14%, Y:12%, H:11%, W:10%).",
+        "D3_Hybrid_Steering_ICL": "Shared Swiss-Prot biological terms: binding, interaction, recognition, regulation, signaling. Representative function: Involved in protein-protein interactions and signaling pathways. Recognizes and binds specific protein partners to regulate cellular processes. (Mean window hydropathy=-0.37, top residues: L:16%, R:13%, G:10%, S:10%).",
+        "d3_gt_judge": 0.5006177214722806,
+        "d2_gt_judge": 0.24994707237825992
+      },
+      {
+        "fid": 4855,
+        "bucket": "protein",
+        "primary_tag": "coh=0.31",
+        "gt_description": "Shared Swiss-Prot biological terms: co-chaperone, help, stimulates, maturation, folded, atpase, hscb, toward. Representative function: Co-chaperone involved in the maturation of iron-sulfur cluster-containing proteins. Seems to help targeting proteins to be folded toward HscA. (Mean window hydropathy=-1.13, top residues: A:11%, K:10%, L:10%, R:8%).",
+        "B2_Raw_ZeroShot": "This SAE feature detects a sequence motif centered around a hydrophobic core with flanking positively charged and polar residues, typically found in positions 20-35 of the sequence, indicative of a transmembrane helix or a region involved in protein-protein interactions. The presence of conserved positively charged lysines and arginines, along with hydrophobic residues like phenylalanine and leucine, suggests a role in",
+        "D1_Struct_FewShot_ICL": "Shared Swiss-Prot biological terms: kinase, catalytic, phosphorylation, ATP-binding, regulation, activity. Representative function: Involved in the regulation of kinase activity and ATP-binding. Contains a catalytic domain responsible for protein kinase activity. (Mean window hydropathy=-0.85, top residues: K:14%, H:12%, R:10%, D:10%).",
+        "D2_Latent_DecoderOnly": "Shared Swiss-Prot biological terms: s-adenosyl-l-homocysteine, methyltransferase, s-adenosyl-l-methionine, methylates, prma, superfamily, l-lysyl-, -trimethyl-l-lysyl-. Representative function: Methylates ribosomal protein L11. L-lysyl-[protein] + 3 S-adenosyl-L-methionine",
+        "D3_Steering_Only": "Shared Swiss-Prot biological terms: signal, recognition, transduction, receptor, tyrosine, kinase, activation. Representative function: Involved in signal transduction by activating tyrosine kinase receptors. Contains a signal recognition particle (SRP) receptor domain. (Mean window hydropathy=+0.24, top residues: I:15%, F:12%, N:11%, L:10%).",
+        "D3_Hybrid_Steering_ICL": "Shared Swiss-Prot biological terms: kinase, phosphorylation, regulation, binding, catalytic. Representative function: Involved in protein kinase activity, phosphorylating serine and threonine residues. Regulates various cellular processes through phosphorylation. (Mean window hydropathy=-1.11, top residues: K:14%, H:12%, R:10%, L:10%).",
+        "d3_gt_judge": 0.246808218625792,
+        "d2_gt_judge": 0.018966678407446536
+      },
+      {
+        "fid": 8668,
+        "bucket": "protein",
+        "primary_tag": "coh=0.34",
+        "gt_description": "Shared Swiss-Prot biological terms: system, probably, permease, binding-protein-dependent, transport, translocation, responsible, substrate. Representative function: Probably part of the ABC transporter complex YdcSTUV. Probably responsible for the translocation of the substrate across the membrane. (Mean window hydropathy=+0.28, top residues: L:14%, A:13%, R:12%, I:10%).",
+        "B2_Raw_ZeroShot": "This SAE feature detects a sequence motif centered around a hydrophobic core with charged residues at specific positions, such as lysine and arginine, flanked by alanines and serines. The motif is likely involved in forming stable protein-protein interactions or stabilizing secondary structures like helices.",
+        "D1_Struct_FewShot_ICL": "Shared Swiss-Prot biological terms: kinase, catalytic, domain, activity, phosphorylation, regulation. Representative function: Involved in the regulation of kinase activity through phosphorylation. Contains a catalytic domain that is essential for its kinase activity. (Mean window hydropathy=-0.32, top residues: R:13%, L:10%, N:10%, A:10%).",
+        "D2_Latent_DecoderOnly": "Shared Swiss-Prot biological terms: abc, transmembrane, atp-binding, superfamily, composed, energy, transporter, transport. Representative function: Part of the ABC transporter complex PstSACB involved in phosphate import. Responsible for energy coupling to the transport system. (Mean window hydropathy=+0.58, top residues: L:19%, A:13%, V:10%, I:7",
+        "D3_Steering_Only": "Shared Swiss-Prot biological terms: binding, nucleotide-binding, adp, atp, gdp, gtp. Representative function: Involved in nucleotide binding and ATP/ADP/GDP/GTP exchange, crucial for signal transduction and cellular metabolism. (Mean window hydropathy=-0.22, top residues: N:12%, D:11%, K:10%, R:9%).",
+        "D3_Hybrid_Steering_ICL": "Shared Swiss-Prot biological terms: kinase, catalytic, phosphorylation, binding, regulation. Representative function: Involved in the regulation of protein kinases and plays a role in phosphorylation events. (Mean window hydropathy=-0.16, top residues: L:13%, R:13%, G:10%, A:10%).",
+        "d3_gt_judge": 0.2500256855285625,
+        "d2_gt_judge": 0.6827644543025564
+      },
+      {
+        "fid": 8187,
+        "bucket": "protein",
+        "primary_tag": "coh=0.22",
+        "gt_description": "Shared Swiss-Prot biological terms: synthesis, step, biosynthesis, catalyzes, -phosphate, adenosylcobinamide-gdp, c-diamide, inamide-gdp. Representative function: Joins adenosylcobinamide-GDP and alpha-ribazole to generate adenosylcobalamin (Ado-cobalamin). Also synthesizes adenosylcobalamin 5'-phosphate from adenosylcobinamide-GDP and alpha-ribazole 5'-phosphate. (Mean window hydropathy=+0.67, top residues: L:18%, G:14%, A:10%, S:8%).",
+        "B2_Raw_ZeroShot": "This SAE feature detects a sequence motif involving a hydrophobic core flanked by charged and polar residues, typically centered around positions 16-28, with a preference for leucine, alanine, and valine in the central hydrophobic region, and aspartate or glutamate nearby, suggesting a role in beta-sheet or membrane interaction structures.",
+        "D1_Struct_FewShot_ICL": "Shared Swiss-Prot biological terms: recognition, interaction, binding, dimerization, complex. Representative function: Involved in protein-protein interactions and dimerization, playing a crucial role in the formation of complexes that regulate cellular processes. (Mean window hydropathy=+0.47, top residues: L:15%, G:12%, A:12%, D:10%).",
+        "D2_Latent_DecoderOnly": "Shared Swiss-Prot biological terms: represses, gtp-binding, phase, indicator, senses, many, limitations, gtp. Representative function: DNA-binding protein that represses the expression of many genes that are induced as cells make the transition from rapid exponential growth to stationary phase and sporulation. It is a GTP-binding protein that senses the intracellular GTP concentration as an i (Mean window hydropathy=+0.",
+        "D3_Steering_Only": "Shared Swiss-Prot biological terms: kinase, phosphorylation, catalytic, activity, binding, regulation. Representative function: Involved in kinase activity, phosphorylating serine/threonine residues, crucial for cellular signaling and regulation. (Mean window hydropathy=+0.24, top residues: Y:20%, F:15%, K:10%, W:10%).",
+        "D3_Hybrid_Steering_ICL": "Shared Swiss-Prot biological terms: transmembrane, transporter, permease, channel, integral. Representative function: Forms a pore through the membrane that allows the transport of molecules across the cell wall. (Mean window hydropathy=+0.63, top residues: L:15%, G:12%, A:12%, F:10%).",
+        "d3_gt_judge": 0.25053588121611714,
+        "d2_gt_judge": 0.23132620647691166
+      }
+    ]
+  }
+}

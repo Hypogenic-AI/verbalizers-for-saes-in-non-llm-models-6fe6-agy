@@ -1,0 +1,76 @@
+{
+  "method": "D3_Dual_ReadWrite_Ablation",
+  "gen_seconds": 311.8086655139923,
+  "gt_embed_cos": 0.40554553270339966,
+  "gt_judge_agreement": 0.5818966069445352,
+  "det_bal_acc": 0.64375,
+  "det_auroc": 0.7325195312499999,
+  "disc_acc": 0.775,
+  "disc_mean_prob": 0.6959840059280396,
+  "collision_rate_85": 1.0,
+  "causal_directional_acc": 0.9852941176470589,
+  "causal_dir_corr": 0.3839624760939452,
+  "causal_fidelity_score": 0.8397745778485091,
+  "sample_explanations": [
+    {
+      "fid": 2679,
+      "tag": "upward_linear_trend",
+      "emp_dir": 0.44444220626610353,
+      "explanation": "Input trigger: Steady strong positive linear trend with minor curvature, characterized by consistent upward movement and slight deviation from linearity. (Mean activating slope +3.42\u03c3, dominant period 2.1). Causal forecast effect: slightly increases the forecast level (\u0394level=+0.42\u03c3) and slope (\u0394slope=+0.04\u03c3)."
+    },
+    {
+      "fid": 2490,
+      "tag": "upward_linear_trend",
+      "emp_dir": -1.545824553727554,
+      "explanation": "Input trigger: Steady positive linear trend with minor curvature, characterized by consistent upward movement and slight deviation from linearity. (Mean activating slope +3.22\u03c3, dominant period 3.5). Causal forecast effect: shifts forecast DOWNWARD (\u0394level=-1.32\u03c3, \u0394slope=-0.46\u03c3)."
+    },
+    {
+      "fid": 1472,
+      "tag": "upward_linear_trend",
+      "emp_dir": 0.7371233243347065,
+      "explanation": "Input trigger: Steady strong positive linear trend with minor curvature, characterized by consistent upward movement and slight deviation from linearity. (Mean activating slope +3.41\u03c3, dominant period 2.2). Causal forecast effect: slightly reduces the forecast level (\u0394level=+0.82\u03c3) and slopes (\u0394slope=-0.16\u03c3)."
+    },
+    {
+      "fid": 3698,
+      "tag": "downward_linear_trend",
+      "emp_dir": -0.6394218722575304,
+      "explanation": "Input trigger: Persistent downward trend with a strong negative slope and occasional sharp downward impulses. (Mean activating slope -3.40\u03c3, dominant period 2.5). Causal forecast effect: causes a slight downward shift in the forecast (\u0394level=-0.58\u03c3, \u0394slope=-0.11\u03c3)."
+    },
+    {
+      "fid": 551,
+      "tag": "downward_linear_trend",
+      "emp_dir": -0.6861421334403781,
+      "explanation": "Input trigger: Steady downward linear trend with a strong negative slope, accompanied by a sharp downward step-change and brief upward impulse spikes. (Mean activating slope -3.43\u03c3, dominant period 3.0). Causal forecast effect: steers forecast DOWNWARD (\u0394level=-0.65\u03c3, \u0394slope=-0.06\u03c3)."
+    },
+    {
+      "fid": 416,
+      "tag": "downward_linear_trend",
+      "emp_dir": -18.386123005978092,
+      "explanation": "Input trigger: Steady positive linear trend combined with a smooth low-frequency seasonal pattern. (Mean activating slope +2.38\u03c3, dominant period 4.6). Causal forecast effect: steers forecast DOWNWARD (\u0394level=-17.33\u03c3, \u0394slope=-2.10\u03c3)."
+    },
+    {
+      "fid": 2494,
+      "tag": "downward_linear_trend",
+      "emp_dir": -3.2203463189811883,
+      "explanation": "Input trigger: Steady downward linear trend with a strong negative slope, combined with a short-term upward impulse. (Mean activating slope -3.41\u03c3, dominant period 2.8). Causal forecast effect: steers forecast DOWNWARD (\u0394level=-3.14\u03c3, \u0394slope=-0.15\u03c3)."
+    },
+    {
+      "fid": 4013,
+      "tag": "low_freq_seasonality",
+      "emp_dir": 6.13596705852119,
+      "explanation": "Input trigger: Sharp upward impulse spike followed by a brief return to near baseline levels. (Mean activating slope +0.33\u03c3, dominant period 25.6). Causal forecast effect: steers forecast UPWARD (\u0394level=+5.65\u03c3, \u0394slope=+0.97\u03c3)."
+    },
+    {
+      "fid": 148,
+      "tag": "low_freq_seasonality",
+      "emp_dir": -8.073572144113397,
+      "explanation": "Input trigger: Sharp downward impulse dip followed by a brief recovery, indicating a sudden drop in values that quickly returns to normal. (Mean activating slope -0.54\u03c3, dominant period 25.6). Causal forecast effect: steers forecast DOWNWARD (\u0394level=-4.75\u03c3, \u0394slope=-6.64\u03c3)."
+    },
+    {
+      "fid": 3967,
+      "tag": "low_freq_seasonality",
+      "emp_dir": 12.297493040138352,
+      "explanation": "Input trigger: Sharp downward step-change followed by a brief upward impulse spike. (Mean activating slope -0.21\u03c3, dominant period 25.6). Causal forecast effect: steers forecast UPWARD (\u0394level=+10.89\u03c3, \u0394slope=+2.81\u03c3)."
+    }
+  ]
+}

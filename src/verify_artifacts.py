@@ -51,6 +51,7 @@ def main() -> None:
         "figures/fig3_shortcut_audit_and_buckets.png",
         "figures/fig4_latent_generalization_interventions.png",
         "figures/fig5_dual_domain_scorecard_heatmap.png",
+        "figures/fig6_readwrite_dissociation_ablation.png",
     ]:
         if not os.path.exists(fig) or os.path.getsize(fig) < 5000:
             errors.append(f"Missing or empty figure: {fig}")

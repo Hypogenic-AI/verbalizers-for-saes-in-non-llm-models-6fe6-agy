@@ -1,0 +1,10 @@
+{
+  "job_id": "2357608",
+  "status": "completed",
+  "slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "script": "scripts/exp_readwrite.sbatch",
+  "description": "Follow-up ablation testing explicit Dual Read-Write Hybrid Verbalizer on Chronos-T5",
+  "submitted_at_utc": "2026-12-04T03:25:02Z",
+  "recorded_at_utc": "2026-12-04T13:13:30Z"
+}

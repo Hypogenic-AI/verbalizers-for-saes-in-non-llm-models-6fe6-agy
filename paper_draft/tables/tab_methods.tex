@@ -1,0 +1,28 @@
+\begin{table}[t]
+    \centering
+    \caption{Summary of all verbalizer methods and evaluation controls compared on identical $80$ held-out test features per domain. All generative verbalizers share a single \qwenver backbone with greedy decoding (\texttt{do\_sample=False}).}
+    \label{tab:methods}
+    \renewcommand{\arraystretch}{1.15}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}llllc@{}}
+        \toprule
+        \textbf{Method ID} & \textbf{Paradigm} & \textbf{Inference Input} & \textbf{Mechanism} & \textbf{Retrieval?} \\
+        \midrule
+        \bshuffled & Control & Random derangement of \dhybrid outputs & Lower-bound permutation control & N/A \\
+        \brule & Shortcut Audit & Window structural metadata only (no text) & 5-fold CV logistic regression & N/A \\
+        \braw & Baseline (D1a) & Top-5 raw 32-pt waveforms / 31-aa substrings & Zero-shot prompting & Yes \\
+        \bknn & Latent Baseline & Unit decoder vector $\wdec^{(f)}$ & Nearest train cosine lookup & No \\
+        \midrule
+        \dstructzero & Behavioral (D1b) & Top-5 structured stats/FFT or motif/hydropathy & Zero-shot prompting & Yes \\
+        \dstructicl & Behavioral (D1c) & Structured top-5 + 3 negatives + 4--5 ICL shots & Contrastive few-shot ICL & Yes \\
+        \midrule
+        \dlatdec & Latent (D2a) & Decoder vector $\wdec^{(f)}$ only & 2-layer MLP $\to$ L1 `\texttt{?}' + LoRA & \textbf{No} \\
+        \dlatboth & Latent (D2b) & Concatenated $[\wdec^{(f)}, \hbaract^{(f)}]$ & 2-layer MLP $\to$ L1 `\texttt{?}' + LoRA & \textbf{No} \\
+        \midrule
+        \dsteer & Causal (D3a) & Causal steering shift signature + 3 format shots & Steering-only prompting & Steering \\
+        \dhybrid & Hybrid (D3b) & Structured top-5 + 3 negatives + steering + ICL & Standard 1-sentence hybrid & Yes+Steer \\
+        \ddual & Dual Hybrid (D3c) & Same evidence as \dhybrid (\chronos ablation) & Explicit 2-sentence Read--Write & Yes+Steer \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}

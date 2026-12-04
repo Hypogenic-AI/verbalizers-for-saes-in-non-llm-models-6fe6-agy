@@ -132,7 +132,17 @@ def compute_domain_analysis(domain: str) -> Dict[str, Any]:
             mean, lo, hi = bootstrap_ci(arr)
             ci_table[m][k] = {"mean": mean, "ci_lo": lo, "ci_hi": hi}
         # Also carry aggregate metrics
-        for k_agg in ["det_bal_acc", "det_auroc", "disc_acc", "collision_rate_85", "collision_adj_det", "single_concept_acc"]:
+        for k_agg in [
+            "det_bal_acc",
+            "det_auroc",
+            "disc_acc",
+            "collision_rate_85",
+            "collision_rate_90",
+            "mean_max_nn_sim",
+            "unique_exact_ratio",
+            "collision_adj_det",
+            "single_concept_acc",
+        ]:
             if k_agg in summary[m]:
                 ci_table[m][k_agg] = summary[m][k_agg]
 
@@ -290,8 +300,8 @@ def make_figures(chronos_an: Dict[str, Any], protein_an: Dict[str, Any]) -> None
     y_labels = [METHOD_LABELS[m] for m in METHOD_ORDER]
 
     for row_i, (dom_title, an) in enumerate([
-        ("Time Series: Chronos-T5-Small (Fitted TopK SAE, L5)", chronos_an),
-        ("Proteins: ESM-2-8M (Public InterPLM SAE, L4)", protein_an),
+        ("Time Series: Chronos-T5-Small\n(Fitted TopK SAE, Layer 5)", chronos_an),
+        ("Proteins: ESM-2-8M\n(Public InterPLM SAE, Layer 4)", protein_an),
     ]):
         for col_i, (mkey, title, has_ci) in enumerate(axes_specs):
             ax = axes[row_i, col_i]
@@ -320,40 +330,73 @@ def make_figures(chronos_an: Dict[str, Any], protein_an: Dict[str, Any]) -> None
     fig.savefig("figures/fig1_main_4axis_comparison.png", dpi=220, bbox_inches="tight")
     plt.close(fig)
 
-    # ---- FIGURE 2: Descriptive Collision vs. Detection Trade-off (McCann, 2026) ----
-    fig, axes = plt.subplots(1, 2, figsize=(13.5, 5.4))
-    for ax, (dom_title, an) in zip(axes, [
-        ("Chronos-T5 (Time Series)", chronos_an),
-        ("ESM-2 InterPLM (Proteins)", protein_an),
+    # ---- FIGURE 2: Specificity (NN Discrimination) vs. Random-Offset Detection Trade-off ----
+    fig, axes = plt.subplots(1, 2, figsize=(14.2, 5.6))
+    # Carefully chosen non-overlapping label offsets per domain/method
+    offsets_ts = {
+        "B0_Shuffled": (8, -14),
+        "B2_Raw_ZeroShot": (8, -6),
+        "B3_kNN_Decoder": (-12, -20),
+        "D1_Struct_ZeroShot": (8, 4),
+        "D1_Struct_FewShot_ICL": (-110, 6),
+        "D2_Latent_DecoderOnly": (-95, 10),
+        "D2_Latent_DecoderPlusAct": (8, -14),
+        "D3_Steering_Only": (8, -4),
+        "D3_Hybrid_Steering_ICL": (-115, -18),
+    }
+    offsets_pr = {
+        "B0_Shuffled": (8, -4),
+        "B2_Raw_ZeroShot": (8, -14),
+        "B3_kNN_Decoder": (-65, -20),
+        "D1_Struct_ZeroShot": (-95, 6),
+        "D1_Struct_FewShot_ICL": (8, -2),
+        "D2_Latent_DecoderOnly": (-80, 10),
+        "D2_Latent_DecoderPlusAct": (-10, -24),
+        "D3_Steering_Only": (8, -12),
+        "D3_Hybrid_Steering_ICL": (-115, 8),
+    }
+    for ax, (dom_title, an, off_map) in zip(axes, [
+        ("Chronos-T5 (Time Series)", chronos_an, offsets_ts),
+        ("ESM-2 InterPLM (Proteins)", protein_an, offsets_pr),
     ]):
         for m in METHOD_ORDER:
-            x = an["ci_table"][m]["collision_rate_85"]
-            y = an["ci_table"][m]["det_bal_acc"]
-            disc = an["ci_table"][m]["disc_acc"]
-            ax.scatter(x, y, s=160 + 220 * max(0, disc - 0.4), color=METHOD_COLORS[m], edgecolors="black", linewidth=1.0, zorder=4)
+            x = an["ci_table"][m]["det_bal_acc"]
+            y = an["ci_table"][m]["disc_acc"]
+            uniq = an["ci_table"][m].get("unique_exact_ratio", 1.0)
+            c90 = an["ci_table"][m].get("collision_rate_90", 0.9)
+            size = 130 + 260 * (1.0 - 0.65 * c90) * (0.5 + 0.5 * uniq)
+            ax.scatter(x, y, s=size, color=METHOD_COLORS[m], edgecolors="black", linewidth=1.0, zorder=4)
+            dx, dy = off_map.get(m, (6, 4))
             ax.annotate(
-                METHOD_LABELS[m].replace(": ", "\n"),
+                METHOD_LABELS[m],
                 (x, y),
-                xytext=(6, 4),
+                xytext=(dx, dy),
                 textcoords="offset points",
-                fontsize=8.0,
-                fontweight="semibold",
+                fontsize=8.2,
+                fontweight="bold",
+                arrowprops=dict(arrowstyle="-", color="#666666", lw=0.6, alpha=0.75) if abs(dx) > 20 or abs(dy) > 15 else None,
             )
+        ax.axvline(0.5, color="#cc3333", linestyle="--", alpha=0.6, linewidth=1.0, label="Chance (0.50)")
         ax.axhline(0.5, color="#cc3333", linestyle="--", alpha=0.6, linewidth=1.0)
-        ax.set_xlabel("Descriptive Collision Rate (Cos > 0.85, lower is better)", fontsize=10.5)
-        ax.set_ylabel("Random-Offset Detection Balanced Accuracy", fontsize=10.5)
+        ax.set_xlabel("Random-Offset Detection Balanced Accuracy (higher is better)", fontsize=10.5)
+        ax.set_ylabel("Nearest-Neighbor Discrimination Accuracy (higher is better)", fontsize=10.5)
         ax.set_title(dom_title, fontsize=11.5, fontweight="bold")
-        ax.set_xlim(-0.05, 1.08)
-        ax.set_ylim(0.42, 1.02)
-    fig.suptitle("Specificity vs. Detection Quality: Descriptive Collision Audit (Marker Size = Neighbor Discrimination Acc.)", fontsize=12.5, fontweight="bold")
+        if "Chronos" in dom_title:
+            ax.set_xlim(0.43, 0.82)
+            ax.set_ylim(0.45, 0.81)
+        else:
+            ax.set_xlim(0.44, 0.67)
+            ax.set_ylim(0.41, 0.69)
+        ax.grid(True, alpha=0.35)
+    fig.suptitle("Detection Fidelity vs. Nearest-Neighbor Specificity (McCann, 2026; Larger Markers = Lower Collision / Higher Uniqueness)", fontsize=12.3, fontweight="bold")
     plt.tight_layout(rect=[0, 0, 1, 0.94])
     fig.savefig("figures/fig2_collision_vs_detection.png", dpi=220, bbox_inches="tight")
     plt.close(fig)
 
     # ---- FIGURE 3: Chen (2026) Shortcut Audit + Chronos Feature Bucket Breakdown ----
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.0, 5.2))
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.4, 5.2))
     # Panel A: Shortcut audit
-    cats = ["Random-Offset\nExplain-Free Rule", "Naive Peak-Centered\n(No Highlight) Rule", "Naive Peak-Centered\n+ Highlight Rule", "B0 Shuffled\n(Random-Offset)", "D3 Hybrid\n(Random-Offset)"]
+    cats = ["Random-Offset\nExplain-Free", "Peak-Centered\n(No Highlight)", "Peak-Centered\n+ Highlight", "B0 Shuffled\n(Rand-Offset)", "D3 Hybrid\n(Rand-Offset)"]
     ts_vals = [
         chronos_an["shortcut_audit"]["random_offset_explain_free"]["balanced_accuracy"],
         chronos_an["shortcut_audit"]["naive_peak_centered_only_explain_free"]["balanced_accuracy"],
@@ -488,7 +531,81 @@ def make_figures(chronos_an: Dict[str, Any], protein_an: Dict[str, Any]) -> None
     plt.tight_layout(rect=[0, 0, 1, 0.94])
     fig.savefig("figures/fig5_dual_domain_scorecard_heatmap.png", dpi=220, bbox_inches="tight")
     plt.close(fig)
-    print("Saved 5 publication figures to figures/")
+
+    # ---- FIGURE 6: Read-vs-Write Dissociation & Dual Read-Write Ablation (Chronos-T5) ----
+    rw = chronos_an.get("rw_ablation")
+    if rw is not None:
+        import re
+        with open("results/chronos/feature_profiles.json") as f_cp:
+            c_test = json.load(f_cp)["profiles"]["test"]
+        in_slopes, emp_shifts, is_opp = [], [], []
+        for p in c_test:
+            slopes = []
+            for s_txt in p["top5_struct"]:
+                m_sl = re.search(r"slope=([+-]?\d+\.\d+)", s_txt)
+                if m_sl:
+                    slopes.append(float(m_sl.group(1)))
+            mean_sl = float(np.mean(slopes)) if slopes else 0.0
+            st = p["steering"]
+            emp_d = float(st["d_level"] + 0.5 * st["d_slope"])
+            in_slopes.append(mean_sl)
+            emp_shifts.append(emp_d)
+            tag = p["primary_tag"]
+            in_dir = 1 if any(k in tag for k in ["upward", "positive", "accelerating"]) else (-1 if any(k in tag for k in ["downward", "negative"]) else 0)
+            if in_dir != 0 and abs(emp_d) > 0.25:
+                is_opp.append("Opposite (Mean-Reverting)" if (in_dir > 0) != (emp_d > 0) else "Aligned (Extrapolative)")
+            else:
+                is_opp.append("Non-Directional / Neutral")
+
+        fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14.4, 5.3))
+        palette = {
+            "Aligned (Extrapolative)": "#1b9e77",
+            "Opposite (Mean-Reverting)": "#d95f02",
+            "Non-Directional / Neutral": "#8da0cb",
+        }
+        for grp in ["Non-Directional / Neutral", "Aligned (Extrapolative)", "Opposite (Mean-Reverting)"]:
+            xs = [in_slopes[i] for i in range(len(in_slopes)) if is_opp[i] == grp]
+            ys = [emp_shifts[i] for i in range(len(emp_shifts)) if is_opp[i] == grp]
+            ax1.scatter(xs, ys, label=f"{grp} (n={len(xs)})", color=palette[grp], s=68, edgecolors="black", linewidth=0.6, alpha=0.88, zorder=4)
+        ax1.axhline(0, color="#444444", linestyle="--", linewidth=0.9)
+        ax1.axvline(0, color="#444444", linestyle="--", linewidth=0.9)
+        ax1.set_yscale("symlog", linthresh=1.0)
+        ax1.set_xlabel("Input Trigger Mean Slope (σ, Top-5 Activating Windows)", fontsize=10.5)
+        ax1.set_ylabel("Causal Forecast Shift: Δlevel + 0.5·Δslope (σ, symlog)", fontsize=10.5)
+        ax1.set_title("A. Chronos-T5 Read-vs-Write Dissociation (37.1% Opposite-Sign)", fontsize=11.2, fontweight="bold")
+        ax1.legend(fontsize=8.8, loc="upper left")
+        ax1.grid(True, alpha=0.35)
+
+        # Panel B: Ablation comparison across 4 metrics
+        ab_methods = [
+            ("D1: Struct\nFew-Shot ICL", chronos_an["ci_table"]["D1_Struct_FewShot_ICL"]["gt_judge_agreement"]["mean"], chronos_an["ci_table"]["D1_Struct_FewShot_ICL"]["det_auroc"], chronos_an["ci_table"]["D1_Struct_FewShot_ICL"]["disc_acc"], chronos_an["ci_table"]["D1_Struct_FewShot_ICL"]["causal_fidelity"]["mean"], "#1b9e77"),
+            ("D3: Steering\nOnly", chronos_an["ci_table"]["D3_Steering_Only"]["gt_judge_agreement"]["mean"], chronos_an["ci_table"]["D3_Steering_Only"]["det_auroc"], chronos_an["ci_table"]["D3_Steering_Only"]["disc_acc"], chronos_an["ci_table"]["D3_Steering_Only"]["causal_fidelity"]["mean"], "#e78ac3"),
+            ("D3: Standard\nHybrid (1-sent)", chronos_an["ci_table"]["D3_Hybrid_Steering_ICL"]["gt_judge_agreement"]["mean"], chronos_an["ci_table"]["D3_Hybrid_Steering_ICL"]["det_auroc"], chronos_an["ci_table"]["D3_Hybrid_Steering_ICL"]["disc_acc"], chronos_an["ci_table"]["D3_Hybrid_Steering_ICL"]["causal_fidelity"]["mean"], "#7570b3"),
+            ("D3: Dual Read-\nWrite (2-sent)", rw["gt_judge_agreement"], rw["det_auroc"], rw["disc_acc"], rw["causal_fidelity_score"], "#e6ab02"),
+        ]
+        m_names = ["GT Judge", "Det AUROC", "NN Disc Acc", "Causal Fidelity"]
+        x6 = np.arange(len(m_names))
+        w6 = 0.19
+        for idx_a, (lbl, v1, v2, v3, v4, col) in enumerate(ab_methods):
+            vals = [v1, v2, v3, v4]
+            bars = ax2.bar(x6 + (idx_a - 1.5) * w6, vals, w6, label=lbl.replace("\n", " "), color=col, edgecolor="black", linewidth=0.6)
+            for bar, v in zip(bars, vals):
+                ax2.text(bar.get_x() + bar.get_width() / 2, v + 0.015, f"{v:.2f}", ha="center", va="bottom", fontsize=7.8, fontweight="bold")
+        ax2.axhline(0.5, color="#cc3333", linestyle="--", linewidth=0.9, alpha=0.6)
+        ax2.set_xticks(x6)
+        ax2.set_xticklabels(m_names, fontsize=10)
+        ax2.set_ylim(0.0, 1.02)
+        ax2.set_ylabel("Score (Higher is Better)", fontsize=10.5)
+        ax2.set_title("B. Resolving the Trade-Off via Explicit Dual Read-Write Verbalization", fontsize=11.2, fontweight="bold")
+        ax2.legend(fontsize=8.3, loc="upper left", ncol=2)
+        ax2.grid(axis="y", alpha=0.35)
+
+        plt.tight_layout()
+        fig.savefig("figures/fig6_readwrite_dissociation_ablation.png", dpi=220, bbox_inches="tight")
+        plt.close(fig)
+        print("Saved 6 publication figures to figures/")
+    else:
+        print("Saved 5 publication figures to figures/")
 
 
 def main() -> None:

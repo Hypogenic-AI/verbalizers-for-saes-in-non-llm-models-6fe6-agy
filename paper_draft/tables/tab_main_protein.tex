@@ -1,0 +1,28 @@
+\begin{table}[t]
+    \centering
+    \caption{Protein benchmark on \esmtwosmall + public \interplm Layer-4 SAE ($n{=}80$ held-out features). Best results in \textbf{bold}; second-best \underline{underlined}. Unlike time series, few-shot ICL (\dstructicl) triggers severe ontology hallucination ($0.324$ GT Judge vs.\ $0.517$ for \dstructzero), while \minilm GT cosine is gamed by boilerplate templates (scoring \bshuffled at $0.615$). Adding $\hbaract$ to D2 raises GT Judge by $+0.169$ ($p < 0.0001$).}
+    \label{tab:protein_main}
+    \renewcommand{\arraystretch}{1.15}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lcccccccc@{}}
+        \toprule
+        & \multicolumn{2}{c}{\textbf{Axis 1: GT Alignment}} & \multicolumn{2}{c}{\textbf{Axis 2: Rand-Offset Det.}} & \multicolumn{2}{c}{\textbf{Axis 3: Disc. \& Coll.}} & \textbf{Axis 4} & \textbf{Cost} \\
+        \cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-8} \cmidrule(lr){9-9}
+        \textbf{Method} & GT Cos & GT Judge & BalAcc & AUROC & NN Disc & C@90/Uniq & Causal Fid. & Infer (s) \\
+        \midrule
+        \bshuffled (Ctrl) & 0.615 {\scriptsize[0.60, 0.63]} & 0.367 {\scriptsize[0.34, 0.39]} & 0.479 & 0.500 & 0.512 & 1.00 / 1.00 & 0.552 {\scriptsize[0.51, 0.59]} & 0.0 \\
+        \braw & 0.359 {\scriptsize[0.35, 0.37]} & 0.498 {\scriptsize[0.49, 0.50]} & 0.586 & 0.596 & 0.487 & 0.69 / 1.00 & 0.490 {\scriptsize[0.44, 0.54]} & 32.6 \\
+        \bknn & \textbf{0.705} {\scriptsize[0.66, 0.76]} & \underline{0.508} {\scriptsize[0.43, 0.58]} & 0.542 & 0.539 & 0.475 & \underline{0.66} / 0.81 & 0.533 {\scriptsize[0.49, 0.57]} & 0.01 \\
+        \midrule
+        \dstructzero & 0.372 {\scriptsize[0.36, 0.38]} & \textbf{0.517} {\scriptsize[0.51, 0.53]} & \underline{0.588} & \textbf{0.667} & \textbf{0.637} & \textbf{0.56} / 1.00 & 0.500 {\scriptsize[0.46, 0.53]} & 43.0 \\
+        \dstructicl & 0.597 {\scriptsize[0.58, 0.61]} & 0.324 {\scriptsize[0.29, 0.36]} & 0.579 & 0.594 & 0.487 & 0.99 / 1.00 & 0.545 {\scriptsize[0.50, 0.59]} & 165.8 \\
+        \midrule
+        \dlatdec & 0.567 {\scriptsize[0.54, 0.60]} & 0.303 {\scriptsize[0.25, 0.36]} & 0.518 & 0.519 & 0.550 & 0.98 / 0.43 & 0.463 {\scriptsize[0.43, 0.50]} & \underline{20.5} \\
+        \dlatboth & \underline{0.682} {\scriptsize[0.64, 0.73]} & 0.472 {\scriptsize[0.40, 0.54]} & 0.521 & 0.531 & 0.463 & 0.85 / 0.61 & 0.514 {\scriptsize[0.48, 0.55]} & \textbf{19.8} \\
+        \midrule
+        \dsteer & 0.531 {\scriptsize[0.50, 0.56]} & 0.345 {\scriptsize[0.31, 0.38]} & 0.540 & 0.525 & 0.463 & 0.69 / 1.00 & \textbf{0.826} {\scriptsize[0.80, 0.85]} & 44.8 \\
+        \dhybrid & 0.611 {\scriptsize[0.59, 0.63]} & 0.402 {\scriptsize[0.38, 0.42]} & \textbf{0.610} & \underline{0.655} & \underline{0.562} & 1.00 / 1.00 & \underline{0.577} {\scriptsize[0.53, 0.62]} & 175.2 \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}

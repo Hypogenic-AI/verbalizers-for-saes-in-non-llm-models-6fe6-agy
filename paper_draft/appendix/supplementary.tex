@@ -1,0 +1,82 @@
+\section{Supplementary Analysis and Reproducibility Details}
+\label{app:supp}
+
+\subsection{Comprehensive Cross-Domain Scorecard}
+\label{app:scorecard}
+
+\Figref{fig:scorecard_heatmap} presents the complete multi-axis scorecard across all nine core methods and both non-LLM domains (\chronossmall and \esmtwosmall + \interplm), illustrating the stark contrast between embedding-cosine similarity (\texttt{GT Cosine}) and semantic/behavioral/causal axes, as well as the complementary strengths of D1, D2, and D3.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig5_dual_domain_scorecard_heatmap.png}
+    \caption{Comprehensive multi-axis scorecard heatmap across \chronossmall (left) and \esmtwosmall + \interplm (right). Higher values are better for all columns (Non-Coll.\ denotes $1 - \text{Coll@0.85}$). Note the discrepancy on proteins where \bshuffled and \dstructicl score high on \texttt{GT Cosine} ($0.61$ and $0.60$) via boilerplate template overlap while failing \texttt{GT Judge} ($0.37$ and $0.32$).}
+    \label{fig:scorecard_heatmap}
+\end{figure}
+
+\subsection{Qualitative Error Taxonomy}
+\label{app:error_taxonomy}
+
+\Tabref{tab:error_examples} documents verbatim outputs from held-out test features illustrating the four recurring failure modes identified in our analysis: (A) style-induced functional hallucination under protein few-shot ICL, contrasted with \dlatboth's ability to recover evolutionary family identity directly from \esmtwo's latent representation; (B) Read--Write polarity conflict on \chronos resolved by \ddual; (C) latent mode collapse and non-negative cone asymmetry under D2 sign negation; and (D) metric blindness of dense embedding cosine similarity.
+
+\begin{table}[t]
+    \centering
+    \caption{Concrete error taxonomy with verbatim held-out test examples across \esmtwosmall (proteins) and \chronossmall (time series).}
+    \label{tab:error_examples}
+    \renewcommand{\arraystretch}{1.22}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{9.0cm}@{}}
+        \toprule
+        \textbf{Failure Mode} & \textbf{Feature / Reference} & \textbf{Verbatim Verbalizer Outputs and Diagnostic Outcome} \\
+        \midrule
+        \textbf{A. Style-Induced Functional Hallucination} (Protein \dstructicl) &
+        Protein Feat.\ 4268 \newline \emph{GT:} Odorant receptor (GPCR 1 family) &
+        \textbf{\dstructzero (GT Judge 0.50):} ``This SAE feature detects internal sequences rich in hydrophobic residues and positively charged arginines (R), with a preference for tryptophan (W) and tyrosine (Y) nearby...'' \newline
+        \textbf{\dstructicl (GT Judge 0.02):} ``Shared Swiss-Prot biological terms: kinase, catalytic, phosphorylation, binding, ATP. Representative function: Involved in protein serine/threonine kinase activity...'' \emph{(hallucinated family)} \newline
+        \textbf{\dlatboth (GT Judge 0.75):} ``Shared Swiss-Prot biological terms: coupled, g-protein, receptor, odorant. Representative function: Odorant receptor. Belongs to the G-protein coupled receptor 1 family.'' \emph{(recovered from latent space)} \\
+        \midrule
+        \textbf{B. Read--Write Polarity Conflict} (\chronos \dhybrid) &
+        Chronos Feat.\ 2490 \newline \emph{Input:} Upward linear trend ($+3.22\sigma$) \newline \emph{Steer:} $\Delta\text{level}{=}-1.32\sigma$, $\Delta\text{slope}{=}-0.46\sigma$ &
+        \textbf{\dhybrid (1-sentence):} Describes only the upward input trend, omitting the opposite-signed downward causal forecast shift (fails Axis 4). \newline
+        \textbf{\ddual (2-sentence):} ``Input trigger: Steady positive linear trend with minor curvature, characterized by consistent upward movement and slight deviation from linearity. (Mean activating slope $+3.22\sigma$, dominant period $3.5$). Causal forecast effect: shifts forecast DOWNWARD ($\Delta\text{level}{=}-1.32\sigma$, $\Delta\text{slope}{=}-0.46\sigma$).'' \\
+        \midrule
+        \textbf{C. Latent Mode Collapse \& Cone Asymmetry} (D2) &
+        Chronos \& Protein D2 ($N_{\text{tr}}{=}480$); Sign reversal $-\wdec^{(a)}$ ($n{=}23$) &
+        \textbf{\dlatdec:} Only $34/80$ ($42.5\%$) unique strings on both domains; adding $\hbaract$ raises uniqueness to $50.0\%$ (\chronos) and $61.3\%$ (proteins). Under $-\wdec^{(a)}$, $0.0\%$ remain original and only $8.7\%$ ($2/23$) flip to the opposite concept (\eg $-\text{downward trend} \to \text{upward trend}$); $21/23$ collapse onto neutral oscillatory or white-noise attractors outside the ReLU/TopK cone. \\
+        \midrule
+        \textbf{D. Embedding-Cosine Template Gaming} (Protein Eval) &
+        All 80 Protein Test Features &
+        \textbf{\bshuffled:} Scores $0.615$ \minilm cosine (vs.\ $0.372$ for faithful \dstructzero) purely because shuffled Swiss-Prot targets share boilerplate phrasing (\texttt{"Shared Swiss-Prot biological terms..."}), confirming that embedding similarity alone cannot rank non-LLM verbalizers. \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}
+
+\subsection{Compute Environment and Reproducibility Ledger}
+\label{app:compute}
+
+All experiments executed strictly offline on a single-GPU-per-job Slurm cluster (\texttt{NVIDIA A40 46GB} and \texttt{NVIDIA A100 80GB} nodes, Python 3.12, PyTorch $\ge 2.14.1$, Transformers $\ge 5.20.2$, PEFT $\ge 0.21.3$, SciPy $\ge 1.15.3$, scikit-learn $\ge 1.7.2$, fixed seed $42$) with zero external API spend (\$0.00). \Tabref{tab:slurm_ledger} summarizes the complete compute budget of all main experimental stages (total wall-clock GPU time $\approx 1.3$ GPU-hours).
+
+\begin{table}[ht]
+    \centering
+    \caption{Compute and runtime ledger for all completed experimental stages (zero external LLM API calls; 100\% local open-weight reproducibility).}
+    \label{tab:slurm_ledger}
+    \renewcommand{\arraystretch}{1.15}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{@{}lllc@{}}
+        \toprule
+        \textbf{Stage} & \textbf{Experimental Workload} & \textbf{Hardware} & \textbf{Wall Time} \\
+        \midrule
+        Stage A1 & \chronossmall TopK SAE (L3/L5) eval, feature profiling \& forecast steering & 1$\times$ NVIDIA A40 46GB & 00:01:17 \\
+        Stage A2 & \esmtwosmall + \interplm L4 SAE profiling (5k proteins) \& logit steering & 1$\times$ NVIDIA A100 80GB & 00:00:39 \\
+        Stage B1-TS & \chronos prompt verbalizers (B0, B2, B3, D1 0/few-shot, D3 steer/hybrid) & 1$\times$ NVIDIA A40 46GB & 00:08:27 \\
+        Stage B1-Prot & Protein prompt verbalizers (B0, B2, B3, D1 0/few-shot, D3 steer/hybrid) & 1$\times$ NVIDIA A40 46GB & 00:08:28 \\
+        Stage B2-TS & \chronos D2 latent training/inference ($\wdec$, $\wdec{+}\hbaract$) + algebraic suite & 1$\times$ NVIDIA A40 46GB & 00:08:28 \\
+        Stage B2-Prot & Protein D2 latent training/inference ($\wdec$, $\wdec{+}\hbaract$) & 1$\times$ NVIDIA A40 46GB & 00:13:30 \\
+        Stage C1-TS & \chronos 4-axis shortcut-proof evaluation (\qwenjudge + \minilm) & 1$\times$ NVIDIA A100 80GB & 00:08:07 \\
+        Stage C2-Prot & Protein 4-axis shortcut-proof evaluation (\qwenjudge + \minilm) & 1$\times$ NVIDIA A40 46GB & 00:17:17 \\
+        Ablation & \chronos \ddual generation + 4-axis evaluation & 1$\times$ NVIDIA A40 46GB & 00:13:50 \\
+        Stage D & Bootstrap CIs ($B{=}2{,}000$), permutation tests ($5{,}000$), figure generation & CPU & 00:00:45 \\
+        \bottomrule
+    \end{tabular}%
+    }
+\end{table}

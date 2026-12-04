@@ -1,0 +1,60 @@
+%%%%% PROJECT-SPECIFIC MACROS %%%%%
+% Define project-specific terms with \textsc and \xspace for consistency.
+% Import with: \input{commands/macros}
+
+\usepackage{xspace}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% MODEL & BACKBONE NAMES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\chronos}{\textsc{Chronos-T5}\xspace}
+\newcommand{\chronossmall}{\textsc{Chronos-T5-Small}\xspace}
+\newcommand{\esmtwo}{\textsc{ESM-2}\xspace}
+\newcommand{\esmtwosmall}{\textsc{ESM-2-8M}\xspace}
+\newcommand{\interplm}{\textsc{InterPLM}\xspace}
+\newcommand{\qwenver}{\textsc{Qwen2.5-7B-Instruct}\xspace}
+\newcommand{\qwenjudge}{\textsc{Qwen3-14B}\xspace}
+\newcommand{\minilm}{\textsc{MiniLM-L6-v2}\xspace}
+\newcommand{\saeverb}{\textsc{SAEVerbalizer}\xspace}
+\newcommand{\delphi}{\textsc{Delphi}\xspace}
+\newcommand{\dao}{\textsc{DAO}\xspace}
+\newcommand{\latentqa}{\textsc{LatentQA}\xspace}
+\newcommand{\tsae}{\textsc{TSAE}\xspace}
+\newcommand{\timesae}{\textsc{TimeSAE}\xspace}
+\newcommand{\avpo}{\textsc{AVPO}\xspace}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% DATASET NAMES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\ett}{\textsc{ETT}\xspace}
+\newcommand{\tsexam}{\textsc{TimeSeriesExam1}\xspace}
+\newcommand{\swissprot}{\textsc{SwissProtCLAP}\xspace}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% VERBALIZER METHOD & BASELINE NAMES
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\bshuffled}{\textsc{B0-Shuffled}\xspace}
+\newcommand{\brule}{\textsc{B1-ExplainFree}\xspace}
+\newcommand{\braw}{\textsc{B2-Raw-0Shot}\xspace}
+\newcommand{\bknn}{\textsc{B3-$k$NN-Dec}\xspace}
+\newcommand{\dstructzero}{\textsc{D1-Struct-0Shot}\xspace}
+\newcommand{\dstructicl}{\textsc{D1-Struct-ICL}\xspace}
+\newcommand{\dlatdec}{\textsc{D2-Latent}(\textnormal{$\wdec$})\xspace}
+\newcommand{\dlatboth}{\textsc{D2-Latent}(\textnormal{$\wdec{+}\hbaract$})\xspace}
+\newcommand{\dsteer}{\textsc{D3-Steer-Only}\xspace}
+\newcommand{\dhybrid}{\textsc{D3-Hybrid-ICL}\xspace}
+\newcommand{\ddual}{\textsc{D3-Dual-RW}\xspace}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% COMMON ABBREVIATIONS
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\newcommand{\ie}{i.e.,\xspace}
+\newcommand{\eg}{e.g.,\xspace}
+\newcommand{\cf}{cf.\xspace}
+\newcommand{\wrt}{w.r.t.\xspace}
+\newcommand{\wdec}{\vw_{\text{dec}}}
+\newcommand{\hbaract}{\bar{\vh}}

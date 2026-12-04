@@ -1,0 +1,92 @@
+\section{Results}
+\label{sec:results}
+
+We present our main 4-axis benchmark across both non-LLM domains (\secref{sec:main_results}), analyze cross-modal latent generalization and algebraic interventions (\secref{sec:latent_results}), uncover and resolve the Read--Write Dissociation (\secref{sec:readwrite}), and report our structural shortcut and descriptive collision audits (\secref{sec:shortcut_results}). A full cross-domain heatmap scorecard appears in Appendix~\figref{fig:scorecard_heatmap}.
+
+\subsection{Main 4-Axis Benchmark: Modality Gap and Few-Shot Hallucination Dichotomy}
+\label{sec:main_results}
+
+\Figref{fig:main_4axis} and \tabref{tab:chronos_main}--\ref{tab:stat_tests} compare all verbalizer paradigms and controls on the $80$ held-out test features of \chronossmall and \esmtwosmall.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig1_main_4axis_comparison.png}
+    \caption{Main 4-axis shortcut-proof evaluation across \chronossmall (top) and \esmtwosmall + \interplm (bottom), showing means and $95\%$ bootstrap CIs over $n{=}80$ held-out test features per domain. Red dashed lines indicate chance ($0.50$). Structured behavioral prompting leads detection and discrimination on both domains, yet few-shot ICL helps time series while hurting protein GT semantic agreement. Cross-modal latent projection with $[\wdec, \hbaract]$ beats shuffled controls without inference-time retrieval, and causal steering alone dominates Axis 4.}
+    \label{fig:main_4axis}
+\end{figure}
+
+\input{tables/tab_main_chronos}
+\input{tables/tab_main_protein}
+\input{tables/tab_stat_tests}
+
+\para{Structured descriptors bridge the raw modality gap.}
+Feeding raw numerical sequences (\braw) to \qwenver yields near-chance random-offset detection on \chronos ($0.509$ BalAcc, $0.512$ AUROC) and weak single-concept accuracy ($0.333$). Converting waveforms into structured statistical and spectral descriptors (\dstructzero) immediately improves detection balanced accuracy to $0.647$ ($0.723$ AUROC) and nearest-neighbor discrimination from $0.600$ to $0.675$. On proteins, structured physicochemical and motif profiles (\dstructzero) likewise raise detection AUROC from $0.596$ (\braw) to $0.667$ and nearest-neighbor discrimination from $0.487$ to $0.637$, while achieving the highest overall GT Judge semantic agreement ($0.517$).
+
+\para{Few-shot ICL exhibits a sharp domain-specific hallucination dichotomy.}
+Adding contrastive negatives and train-split exemplars (\dstructicl) produces opposite effects across the two domains. On \chronos, where temporal concepts (trends, frequencies, spikes, shifts) are directly deducible from input dynamics, \dstructicl delivers the strongest behavioral performance across the board: $+0.253$ detection balanced accuracy over \braw ($0.762$ vs.\ $0.509$, AUROC $0.833$, $d = +1.10$, $p_{\text{Holm}} < 0.0001$), $+0.119$ GT Judge ($0.585$ vs.\ $0.466$, $d = +0.58$, $p_{\text{Holm}} < 0.0001$), and $+0.156$ discrimination probability ($0.750$ Acc, $p_{\text{Holm}} = 0.0032$). On proteins, however, train-split few-shot targets reference curated Swiss-Prot enzyme and receptor families that cannot be uniquely inferred from short 31-aa sequence windows. Consequently, \dstructicl triggers severe \emph{style-induced functional hallucination}: \qwenver mimics the Swiss-Prot phrasing by inventing plausible-sounding but incorrect protein families (\eg labeling an odorant receptor feature as a serine/threonine kinase; see Appendix~\tabref{tab:error_examples}), slashing GT Judge agreement from $0.517$ (\dstructzero) to $0.324$ ($d = -1.18$, $p_{\text{Holm}} < 0.0001$) and dropping neighbor discrimination from $0.637$ to $0.487$. Adding causal logit shifts (\dhybrid) partially mitigates this hallucination, recovering $+0.078$ GT Judge ($0.402$, $d = +0.43$, $p_{\text{Holm}} < 0.0001$) and achieving the top protein detection balanced accuracy ($0.610$).
+
+\para{Embedding cosine similarity is systematically gamed by template copying.}
+Comparing columns 1 and 2 of \tabref{tab:protein_main} exposes a striking evaluation pitfall: on proteins, \minilm cosine similarity scores the \emph{random permutation control} \bshuffled at $0.615$ and hallucinated \dstructicl at $0.597$---both far above the faithful \dstructzero ($0.372$). Because \bshuffled and \dstructicl share boilerplate Swiss-Prot phrasing (\texttt{"Shared Swiss-Prot biological terms..."}), dense embedding similarity rewards surface style rather than factual alignment, underscoring why independent semantic judging and behavioral/causal verification are mandatory.
+
+\subsection{Cross-Modal Latent Verbalization and Algebraic Probes}
+\label{sec:latent_results}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig4_latent_generalization_interventions.png}
+    \caption{Direction 2 cross-modal latent generalization and algebraic probes. \figleft: Stratifying the $80$ held-out features at median nearest-training decoder cosine similarity ($0.314$ \chronos; $0.273$ proteins) shows that closed-set \bknn collapses on hard unseen protein features ($0.680 \to 0.336$), whereas \dlatboth remains flat ($0.480 \to 0.465$), outperforming \bknn by $+0.129$. \figright: Algebraic interventions on \chronos \dlatdec show partial compositional addition ($56.7\%$ mention either concept, $6.7\%$ both) but weak linear sign reversal ($8.7\%$ flip to opposite).}
+    \label{fig:latent_gen}
+\end{figure}
+
+\para{Zero-retrieval latent verbalization works---and pairing $\wdec$ with $\hbaract$ is decisive on proteins.}
+Without retrieving a single corpus example at test time, our cross-modal projector + downstream LoRA models run $12\times$ faster than few-shot ICL on \chronos ($10.0$--$10.1\text{s}$ vs.\ $121.0\text{s}$ for $80$ features) and $8\times$ faster on proteins ($19.8$--$20.5\text{s}$ vs.\ $165.8\text{s}$). On \chronos, \dlatdec beats \bshuffled by $+0.167$ GT Judge ($0.528$ vs.\ $0.361$, $d = +0.42$, $p_{\text{Holm}} < 0.0001$), and concatenating the activation-weighted mean state (\dlatboth) pushes GT Judge to $0.554$ and achieves the \textbf{highest single-concept accuracy of any method ($0.562$ vs.\ $0.396$ for \dstructicl)}. On proteins, $\wdec$ alone struggles ($0.303$ GT Judge), but adding $\hbaract$ yields a dramatic $+0.169$ jump to $0.472$ ($d = +0.56$, $p_{\text{Holm}} < 0.0001$) and reduces mode collapse (unique string ratio rises from $0.425$ to $0.613$). Remarkably, inspecting individual test features reveals that \dlatboth recovers evolutionary protein families directly from \esmtwo's latent representation---such as correctly identifying Feature 4268 as a G-protein coupled odorant receptor (GT Judge $0.75$) where 31-aa behavioral sequence stats fail.
+
+\para{Hard vs.\ near OOD generalization separates learned projection from $k$-NN lookup.}
+To verify that D2 does not merely memorize training features, we stratify each domain's $80$ test features at the median nearest-training decoder cosine similarity ($0.314$ \chronos; $0.273$ proteins; \figref{fig:latent_gen} \figleft). On proteins, closed-set \bknn drops precipitously from $0.680$ (near) to $0.336$ (hard, $\Delta = -0.344$), whereas \dlatboth remains remarkably stable across the OOD boundary ($0.480$ near vs.\ $0.465$ hard), beating \bknn by $+0.129$ on hard unseen features. On \chronos, \dlatboth beats \bknn on near features ($0.638$ vs.\ $0.570$) and matches it on hard features ($0.470$ vs.\ $0.478$).
+
+\para{Algebraic probes expose non-negative SAE cone asymmetry.}
+\Figref{fig:latent_gen} \figright{} evaluates whether \chronos \dlatdec respects linear vector arithmetic. Under joint compositional addition $\text{norm}(\wdec^{(a)} + \wdec^{(b)})$ ($n = 30$ distinct concept pairs), $56.7\%$ of outputs identify at least one constituent concept, but only $6.7\%$ ($2/30$) jointly compose both concepts. Under direction sign reversal $-\wdec^{(a)}$ ($n = 23$ directional features), $0.0\%$ remain the original concept, yet only $8.7\%$ ($2/23$) flip cleanly to the opposite polarity (\eg negating a downward trend yields an upward trend); instead, $21/23$ negated vectors leave the non-negative ReLU/TopK decoder cone and collapse onto neutral oscillatory or white-noise attractors.
+
+\subsection{Mechanistic Discovery: Read--Write Dissociation and Dual Read--Write Ablation}
+\label{sec:readwrite}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig6_readwrite_dissociation_ablation.png}
+    \caption{Discovery and resolution of the \chronos Read--Write Dissociation. \figleft: Plotting empirical causal forecast shift ($\Delta\text{level} + 0.5\,\Delta\text{slope}$) against activating input slope across test features reveals that $37.1\%$ ($13/35$) of directional features steer forecasts in the \emph{opposite} direction of their input trigger (orange points, acting as mean-reversion/saturation brakes). \figright: Separating output into explicit two-sentence \texttt{"Input trigger: ... Causal forecast effect: ..."} format (\ddual) nearly doubles causal fidelity ($0.435 \to 0.840$, $98.5\%$ directional accuracy) and achieves the highest nearest-neighbor discrimination ($0.775$) while preserving top GT Judge agreement ($0.582$).}
+    \label{fig:readwrite}
+\end{figure}
+
+Across both domains, steering-only prompting (\dsteer) achieves vastly superior Axis-4 causal fidelity ($0.770$ on \chronos, $d = +0.65$; $0.826$ on proteins, $d = +1.37$; both $p_{\text{Holm}} < 0.0001$ vs.\ \bshuffled), confirming that causal interventions carry mechanistic information absent from input-only summaries ($0.406$--$0.545$). Yet a puzzling failure appeared on \chronos: standard one-sentence hybrid prompting (\dhybrid) received the exact same quantitative steering deltas in its prompt, yet scored only $0.435$ on causal fidelity---no better than chance ($0.463$ \bshuffled).
+
+\para{Why did standard hybrid prompting fail causally?}
+Examining all $35$ directional \chronos test features ($|\Delta\text{level} + 0.5\,\Delta\text{slope}| > 0.25\sigma$; \figref{fig:readwrite} \figleft) uncovers a striking mechanistic property of forecasting SAEs: \textbf{$37.1\%$ ($13/35$) of directional features have causal forecast effects opposite in sign to their activating input triggers.} For instance, Feature 2490 activates cleanly on \texttt{upward\_linear\_trend} (mean activating slope $+3.22\sigma$), yet $+\alpha$ steering pushes the Chronos forecast \emph{downward} ($\Delta\text{level} = -1.32\sigma, \Delta\text{slope} = -0.46\sigma$), functioning as a mean-reversion or saturation brake; Feature 416 similarly activates on an upward trend ($+2.38\sigma$) while steering forecasts sharply downward ($\Delta\text{level} = -17.33\sigma$). Forced into a single-sentence summary, \qwenver resolves the apparent contradiction by reporting only the input trigger ("Read") and silently dropping the opposite-signed forecast effect ("Write").
+
+\para{Resolving Read--Write Dissociation via explicit dual verbalization.}
+To test this diagnosis directly, we ran a targeted follow-up ablation (\ddual) keeping the exact same prompt evidence and backbone as \dhybrid, but requiring two explicitly labeled sentences: \texttt{"Input trigger: ... Causal forecast effect: ..."}. As \figref{fig:readwrite} \figright{} and \tabref{tab:chronos_main} show, this single structural change resolves the trade-off: Causal Steering Fidelity surges from $0.435$ to \textbf{$0.840$} ($98.5\%$ directional accuracy, signed Pearson $r = +0.384$), Nearest-Neighbor Discrimination climbs to the \textbf{overall \chronos benchmark high of $0.775$}, GT Judge agreement remains at the top ($0.582$), and random-offset detection stays strong ($0.733$ AUROC, $0.644$ BalAcc).
+
+\subsection{Shortcut Audit, Collision--Specificity Frontier, and Feature Buckets}
+\label{sec:shortcut_results}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig3_shortcut_audit_and_buckets.png}
+    \caption{\figleft: Structural shortcut audit~\cite{chen2026shortcuts} across $320$ \chronos and $317$ protein evaluation windows. Naive peak-centered + highlighted windows allow an explanation-free logistic rule (\brule) to score $0.94$ (\chronos) and $1.00$ (proteins), and peak-centering alone still leaks $0.87$ on proteins; random-offset windows collapse both \brule and \bshuffled to near-chance ($0.48$--$0.56$). \figright: \chronos GT Judge agreement broken down by feature bucket, showing \dlatdec leading synthetic composites ($0.753$) and \dhybrid leading unlabeled real-world \ett features ($0.623$).}
+    \label{fig:shortcut_buckets}
+\end{figure}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fig2_collision_vs_detection.png}
+    \caption{Detection fidelity vs.\ position-debiased nearest-neighbor discrimination~\cite{mccann2026collision} (marker area scales with uniqueness / lower collision). On \chronos~\figleft{}, \dstructicl and \dhybrid dominate the upper-right frontier while \bknn sits at chance discrimination ($0.500$). On proteins~\figright{}, \dstructzero occupies the clear Pareto frontier ($0.637$ Disc, $0.56$ Coll@0.90), while hallucinating \dstructicl collapses to chance ($0.487$ Disc, $0.99$ Coll@0.90).}
+    \label{fig:collision_det}
+\end{figure}
+
+\para{Structural shortcut audit confirms severe leakage in naive windows.}
+\Figref{fig:shortcut_buckets} \figleft{} reproduces and quantifies the shortcut vulnerability of \citet{chen2026shortcuts} in both non-LLM domains. On naive peak-centered and highlighted evaluation windows, a 4-feature logistic regression (\brule) that \emph{never reads a single word of the explanation} achieves $0.938$ balanced accuracy on \chronos and $1.000$ on proteins. Crucially, even after \emph{completely removing activation highlighting}, peak-centering alone still leaks $0.873$ balanced accuracy ($0.943$ AUROC) on proteins (and $0.578$ / $0.639$ AUROC on \chronos), because peak locations in active segments cluster tightly near the window center whereas inactive segments do not. Our random-offset natural-window protocol eliminates this structural leakage, collapsing \brule to $0.562$ ($0.556$ AUROC) on \chronos and $0.517$ ($0.545$ AUROC) on proteins, and driving \bshuffled to $0.544$ (\chronos) and $0.479$ (proteins), while preserving clear separation across verbalizer quality tiers.
+
+\para{Collision--specificity trade-off.}
+Nearly all concise LLM verbalizers trigger high \texttt{Coll@0.85} ($90$--$100\%$) in \minilm embedding space due to shared scientific framing phrases. At the stricter \texttt{Coll@0.90} threshold and under position-debiased Nearest-Neighbor Discrimination (\figref{fig:collision_det}), meaningful specificity differences emerge: on proteins, \dstructzero leads both discrimination ($0.637$) and low collision (\texttt{Coll@0.90} $= 0.56$), whereas \dstructicl collapses to $0.487$ discrimination and $0.99$ collision. On \chronos, \dstructicl ($0.750$) and \ddual ($0.775$) clearly distinguish nearest-neighbor SAE features, whereas \bknn sits at chance ($0.500$) because neighboring test features retrieve the same training prototype.
+
+\para{Feature bucket breakdown and external OOD consistency.}
+Stratifying \chronos performance by feature bucket (\figref{fig:shortcut_buckets} \figright) shows that on synthetic composite features ($n = 16$), \dlatdec achieves the highest GT Judge score ($0.753$, edging out \dhybrid at $0.735$ and \dstructicl at $0.707$), while \dstructicl and \dhybrid both hit $0.875$ detection balanced accuracy. On unlabeled real-world \ett features ($n = 16$), \dhybrid leads GT Judge ($0.623$ vs.\ $0.606$ \dstructicl and $0.459$ \braw), while \dsteer attains $0.875$ causal fidelity. Finally, on external OOD \tsexam items ($n = 54$ matched features), zero-shot structured prompting (\dstructzero) achieves the highest category-keyword consistency ($87.0\%$, $47/54$), followed by \braw ($74.1\%$) and \dlatboth ($70.4\%$), whereas templated \dstructicl drops to $51.9\%$ due to narrower training-format vocabulary.

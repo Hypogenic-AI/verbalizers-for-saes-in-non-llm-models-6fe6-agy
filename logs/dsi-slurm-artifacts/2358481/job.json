@@ -1,0 +1,10 @@
+{
+  "job_id": "2358481",
+  "status": "completed",
+  "slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "script": "scripts/stage_d.sbatch",
+  "description": "Stage D statistical analysis and publication figures",
+  "submitted_at_utc": "2026-12-04T13:14:15Z",
+  "recorded_at_utc": "2026-12-04T13:16:20Z"
+}
