@@ -1,0 +1,10 @@
+{
+  "job_id": "2357570",
+  "status": "cancelled",
+  "slurm_state": "CANCELLED by 19708",
+  "exit_code": "0:0",
+  "script": "scripts/smoke.sbatch",
+  "description": "Offline smoke test GPU, Chronos-T5, ESM-2, InterPLM SAE, Qwen2.5-7B, Qwen3-14B",
+  "submitted_at_utc": "2026-12-04T02:48:07Z",
+  "recorded_at_utc": "2026-12-04T02:51:32Z"
+}

@@ -1,0 +1,29 @@
+{
+  "success": false,
+  "stages": {
+    "resource_finder": {
+      "success": true,
+      "completion_marker": "/net/spaces/scratch/chenhao/NeuriCo/workspaces/verbalizers-for-saes-in-non-llm-models-6fe6-agy/.resource_finder_complete",
+      "outputs": {
+        "literature_review": "/net/spaces/scratch/chenhao/NeuriCo/workspaces/verbalizers-for-saes-in-non-llm-models-6fe6-agy/literature_review.md",
+        "resources_catalog": "/net/spaces/scratch/chenhao/NeuriCo/workspaces/verbalizers-for-saes-in-non-llm-models-6fe6-agy/resources.md",
+        "papers_dir": "/net/spaces/scratch/chenhao/NeuriCo/workspaces/verbalizers-for-saes-in-non-llm-models-6fe6-agy/papers",
+        "datasets_dir": "/net/spaces/scratch/chenhao/NeuriCo/workspaces/verbalizers-for-saes-in-non-llm-models-6fe6-agy/datasets",
+        "code_dir": "/net/spaces/scratch/chenhao/NeuriCo/workspaces/verbalizers-for-saes-in-non-llm-models-6fe6-agy/code"
+      },
+      "log_file": "/net/spaces/scratch/chenhao/NeuriCo/workspaces/verbalizers-for-saes-in-non-llm-models-6fe6-agy/logs/resource_finder_agy.log",
+      "transcript_file": "/net/spaces/scratch/chenhao/NeuriCo/workspaces/verbalizers-for-saes-in-non-llm-models-6fe6-agy/logs/resource_finder_agy_transcript.jsonl",
+      "elapsed_time": 1420.6073153018951,
+      "background_processes_terminated": false
+    },
+    "experiment_runner": {
+      "success": false,
+      "return_code": 1,
+      "elapsed_time": 3601.9050076007843,
+      "log_file": "/net/spaces/scratch/chenhao/NeuriCo/workspaces/verbalizers-for-saes-in-non-llm-models-6fe6-agy/logs/execution_agy.log",
+      "transcript_file": "/net/spaces/scratch/chenhao/NeuriCo/workspaces/verbalizers-for-saes-in-non-llm-models-6fe6-agy/logs/execution_agy_transcript.jsonl",
+      "background_processes_terminated": false
+    }
+  },
+  "work_dir": "/net/spaces/scratch/chenhao/NeuriCo/workspaces/verbalizers-for-saes-in-non-llm-models-6fe6-agy"
+}

@@ -1,0 +1,10 @@
+{
+  "job_id": "2357573",
+  "status": "failed",
+  "slurm_state": "FAILED",
+  "exit_code": "1:0",
+  "script": "scripts/stage_b_latent_protein.sbatch",
+  "description": "Stage B2-Protein Cross-Modal Latent SAE Verbalizer (D2 DecoderOnly + DecoderPlusAct)",
+  "submitted_at_utc": "2026-12-04T02:54:36Z",
+  "recorded_at_utc": "2026-12-04T02:56:41Z"
+}

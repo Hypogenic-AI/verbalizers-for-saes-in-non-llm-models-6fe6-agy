@@ -1,0 +1,10 @@
+{
+  "job_id": "2357584",
+  "status": "completed",
+  "slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "script": "scripts/stage_b_prompt_chronos.sbatch",
+  "description": "Stage B1-Chronos Prompt & k-NN Verbalizers",
+  "submitted_at_utc": "2026-12-04T03:03:36Z",
+  "recorded_at_utc": "2026-12-04T03:12:03Z"
+}

@@ -1,0 +1,132 @@
+[
+  {
+    "question": "Are the given two time series likely to have the same underlying distribution?",
+    "options": [
+      "No, they have different underlying distribution",
+      "Yes, they have the same underlying distribution: Gaussian White Noise"
+    ],
+    "answer": "No, they have different underlying distribution",
+    "question_type": "binary",
+    "ts1": [
+      -0.25600499364226115,
+      6.297941965533204,
+      -3.0709889706694233,
+      0.5323993198594481,
+      1.983583759486028,
+      -1.487425219386798,
+      -3.862941521426314,
+      4.243456568419734,
+      -4.142634081527255,
+      0.5209424853266937,
+      "... (len=1024)"
+    ],
+    "ts2": [
+      0.06676786729532536,
+      -0.041746051785428256,
+      -0.061572342877363365,
+      0.18958762729820627,
+      0.0861993971411805,
+      0.04755011106527154,
+      0.08342894603032712,
+      0.0808665311273328,
+      0.19130753787374624,
+      0.05498372407092625,
+      "... (len=1024)"
+    ],
+    "tid": 91,
+    "difficulty": "hard",
+    "format_hint": "Please answer the question and provide the correct option letter, e.g., A), B), C), D), and option content at the end of your answer. All information need to answer the question is given. If you are unsure, please provide your best guess.",
+    "relevant_concepts": [
+      "Gaussian White Noise",
+      "Red Noise"
+    ],
+    "question_hint": "You should focus on the underlying distribution of the time series. You can start from analyzing whether both time series are stationary. Then, you can check if they have the same mean and degree of variation from mean.",
+    "category": "Similarity Analysis",
+    "subcategory": "Distributional",
+    "id": 1,
+    "ts": null
+  },
+  {
+    "question": "The given time series has sine wave pattern. How does its amplitude change from the beginning to the end?",
+    "options": [
+      "Increase",
+      "Remain the same",
+      "Decrease"
+    ],
+    "answer": "Decrease",
+    "question_type": "multiple-choice",
+    "ts1": null,
+    "ts2": null,
+    "tid": 17,
+    "difficulty": "hard",
+    "format_hint": "Please answer the question and provide the correct option letter, e.g., A), B), C), D), and option content at the end of your answer. All information need to answer the question is given. If you are unsure, please provide your best guess.",
+    "relevant_concepts": [
+      "Sine Wave",
+      "Amplitude"
+    ],
+    "question_hint": "Base on the definition of amplitude, check if the distance between the peak and the baseline changes.",
+    "category": "Pattern Recognition",
+    "subcategory": "Cycle Recognition",
+    "id": 2,
+    "ts": [
+      0.03720862054850834,
+      2.223563634575387,
+      4.467204580443838,
+      6.2487968049848375,
+      7.529087316305807,
+      7.831842977592588,
+      7.846981940016687,
+      7.203711389930621,
+      6.002787829536428,
+      4.031768105483494,
+      "... (len=1024)"
+    ]
+  },
+  {
+    "question": "Does the given two time series have similar pattern?",
+    "options": [
+      "Yes, they have similar seasonal pattern",
+      "No, they have different seasonable pattern"
+    ],
+    "answer": "Yes, they have similar seasonal pattern",
+    "question_type": "binary",
+    "ts1": [
+      0.0,
+      0.25756496850317445,
+      0.5108869932840282,
+      0.7557930258840855,
+      0.9882486569672566,
+      1.2044245763352086,
+      1.4007596542841259,
+      1.5740196051450523,
+      1.7213502666260159,
+      1.840324617269599,
+      "... (len=1024)"
+    ],
+    "ts2": [
+      0.0,
+      0.5171902480637262,
+      0.989155050362667,
+      1.3746236778968663,
+      1.639889016942041,
+      1.7617550709588545,
+      1.7295653230521415,
+      1.5461345898267924,
+      1.227502881140177,
+      0.8015327893634723,
+      "... (len=1024)"
+    ],
+    "tid": 78,
+    "difficulty": "easy",
+    "format_hint": "Please answer the question and provide the correct option letter, e.g., A), B), C), D), and option content at the end of your answer. All information need to answer the question is given. If you are unsure, please provide your best guess.",
+    "relevant_concepts": [
+      "Sine Wave",
+      "Square Wave"
+    ],
+    "question_hint": "Pattern refers to the general shape of the time series. In this case, you see both time series have cyclic patterns. Do their behaviors at peak and trough look similar?",
+    "category": "Similarity Analysis",
+    "subcategory": "Shape",
+    "id": 3,
+    "ts": null
+  }
+]

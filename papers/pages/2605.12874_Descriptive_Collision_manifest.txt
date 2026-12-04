@@ -1,0 +1,8 @@
+PDF: papers/2605.12874_Descriptive_Collision.pdf
+Total pages: 11
+Pages per chunk: 4
+
+Chunks:
+  2605.12874_Descriptive_Collision_chunk_001.pdf: pages 1-4
+  2605.12874_Descriptive_Collision_chunk_002.pdf: pages 5-8
+  2605.12874_Descriptive_Collision_chunk_003.pdf: pages 9-11

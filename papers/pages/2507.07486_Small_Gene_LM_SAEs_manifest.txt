@@ -1,0 +1,6 @@
+PDF: papers/2507.07486_Small_Gene_LM_SAEs.pdf
+Total pages: 3
+Pages per chunk: 4
+
+Chunks:
+  2507.07486_Small_Gene_LM_SAEs_chunk_001.pdf: pages 1-3

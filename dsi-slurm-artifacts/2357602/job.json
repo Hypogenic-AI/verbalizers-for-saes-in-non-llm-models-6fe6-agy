@@ -1,0 +1,10 @@
+{
+  "job_id": "2357602",
+  "status": "completed",
+  "slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "script": "scripts/stage_c_eval_protein.sbatch",
+  "description": "Stage C2-Protein 4-Axis Shortcut-Proof Evaluation (excluding slow j001-ds)",
+  "submitted_at_utc": "2026-12-04T03:15:01Z",
+  "recorded_at_utc": "2026-12-04T03:32:50Z"
+}

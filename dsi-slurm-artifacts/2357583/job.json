@@ -1,0 +1,10 @@
+{
+  "job_id": "2357583",
+  "status": "completed",
+  "slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "script": "scripts/stage_a_chronos.sbatch",
+  "description": "Stage A1 Chronos-T5 profiling and causal steering (fast vectorized)",
+  "submitted_at_utc": "2026-12-04T03:01:39Z",
+  "recorded_at_utc": "2026-12-04T03:03:24Z"
+}

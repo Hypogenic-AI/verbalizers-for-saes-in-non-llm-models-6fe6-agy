@@ -1,0 +1,10 @@
+{
+  "job_id": "2357595",
+  "status": "cancelled",
+  "slurm_state": "CANCELLED by 19708",
+  "exit_code": "0:0",
+  "script": "scripts/stage_c_eval_protein.sbatch",
+  "description": "Stage C2-Protein 4-Axis Shortcut-Proof Evaluation (Qwen3-14B + MiniLM)",
+  "submitted_at_utc": "2026-12-04T03:12:15Z",
+  "recorded_at_utc": "2026-12-04T03:15:20Z"
+}

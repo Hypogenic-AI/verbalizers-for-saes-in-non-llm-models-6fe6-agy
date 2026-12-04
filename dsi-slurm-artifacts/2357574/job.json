@@ -1,0 +1,10 @@
+{
+  "job_id": "2357574",
+  "status": "failed",
+  "slurm_state": "FAILED",
+  "exit_code": "1:0",
+  "script": "scripts/stage_a_chronos.sbatch",
+  "description": "Stage A1 Chronos-T5 feature profiling and causal steering (reusing trained TopK SAEs)",
+  "submitted_at_utc": "2026-12-04T02:55:58Z",
+  "recorded_at_utc": "2026-12-04T03:00:44Z"
+}

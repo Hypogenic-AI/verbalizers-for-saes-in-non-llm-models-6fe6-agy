@@ -1,0 +1,563 @@
+{
+  "domain": "chronos",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "D2_Latent_DecoderOnly": {
+    "variant": "D2_Latent_DecoderOnly",
+    "train_seconds": 135.73924350738525,
+    "infer_seconds": 9.973766565322876,
+    "loss_history": [
+      1.7912181884050369,
+      0.27568378249804176,
+      0.24503180583318074,
+      0.22033639401197433,
+      0.20792971899112064,
+      0.1943995346625646,
+      0.17335756694277127,
+      0.15781446546316147,
+      0.14563078135252,
+      0.13570151900251706
+    ],
+    "explanations": {
+      "2679": "Nonlinear convex accelerating upward curve whose rate of increase grows steeper toward the end. (Mean activating slope +3.09\u03c3, dominant period 128.0).",
+      "2490": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "1472": "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.40\u03c3, dominant period 10.8).",
+      "3698": "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.40\u03c3, dominant period 10.9).",
+      "551": "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.42\u03c3, dominant period 10.8).",
+      "416": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope +0.13\u03c3, dominant period 14.0).",
+      "2494": "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.42\u03c3, dominant period 10.8).",
+      "4013": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "148": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "3967": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 7.1).",
+      "47": "Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). (Mean activating slope +0.14\u03c3, dominant period 29.4).",
+      "1313": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 6.7).",
+      "3190": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 6.7).",
+      "3867": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 6.7).",
+      "498": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 7.1).",
+      "1584": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "3": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 6.7).",
+      "1418": "Abrupt negative step-change (downward level shift) where the baseline drops permanently lower. (Mean activating slope -2.87\u03c3, dominant period 102.4).",
+      "415": "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.40\u03c3, dominant period 19.9).",
+      "3501": "Abrupt positive step-change (upward level shift) where the baseline jumps permanently higher. (Mean activating slope +0.49\u03c3, dominant period 76.8).",
+      "3656": "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.40\u03c3, dominant period 10.8).",
+      "3807": "Abrupt positive step-change (upward level shift) where the baseline jumps permanently higher. (Mean activating slope +0.49\u03c3, dominant period 89.6).",
+      "12": "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.42\u03c3, dominant period 10.8).",
+      "1515": "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope -0.19\u03c3, dominant period 34.4).",
+      "897": "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope -0.19\u03c3, dominant period 3.5).",
+      "3520": "Localized burst of high volatility where variance and fluctuation amplitude surge sharply in one segment. (Mean activating slope +0.41\u03c3, dominant period 35.6).",
+      "3508": "Composite pattern combining downward linear trend and low freq seasonality: Steady downward linear trend where the series decreases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps).",
+      "1757": "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope -0.18\u03c3, dominant period 3.6).",
+      "1898": "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope +0.00\u03c3, dominant period 29.6).",
+      "80": "Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). (Mean activating slope +0.14\u03c3, dominant period 29.4).",
+      "1401": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "2692": "Localized burst of high volatility where variance and fluctuation amplitude surge sharply in one segment. (Mean activating slope +0.49\u03c3, dominant period 35.6).",
+      "3418": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope -0.09\u03c3, dominant period 14.3).",
+      "3809": "Abrupt positive step-change (upward level shift) where the baseline jumps permanently higher. (Mean activating slope +0.49\u03c3, dominant period 76.8).",
+      "1121": "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope -0.19\u03c3, dominant period 3.7).",
+      "3937": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope +0.06\u03c3, dominant period 13.4).",
+      "2288": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "1033": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "1219": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope +0.13\u03c3, dominant period 14.6).",
+      "2753": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope -0.14\u03c3, dominant period 11.9).",
+      "3902": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope -0.14\u03c3, dominant period 11.7).",
+      "2795": "Nonlinear convex accelerating upward curve whose rate of increase grows steeper toward the end. (Mean activating slope +3.04\u03c3, dominant period 128.0).",
+      "1905": "Nonlinear convex accelerating upward curve whose rate of increase grows steeper toward the end. (Mean activating slope +3.09\u03c3, dominant period 128.0).",
+      "3569": "Stationary flat random white noise with near-zero autocorrelation, no trend, and no dominant cycle. (Mean activating slope +0.06\u03c3, dominant period 4.7).",
+      "3975": "Stationary flat random white noise with near-zero autocorrelation, no trend, and no dominant cycle. (Mean activating slope -0.04\u03c3, dominant period 3.7).",
+      "850": "Stationary flat random white noise with near-zero autocorrelation, no trend, and no dominant cycle. (Mean activating slope +0.06\u03c3, dominant period 4.7).",
+      "108": "Stationary flat random white noise with near-zero autocorrelation, no trend, and no dominant cycle. (Mean activating slope +0.06\u03c3, dominant period 4.7).",
+      "3457": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope +0.06\u03c3, dominant period 13.4).",
+      "3377": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "505": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "2307": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope +0.13\u03c3, dominant period 14.6).",
+      "832": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "3624": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "3310": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "3481": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 6.7).",
+      "2355": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "3145": "Composite pattern combining low freq seasonality and positive spike anomaly: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). Also exhibits: Isolated sharp upward impulse spike anomaly briefly jumping far above the baseline before returning.",
+      "936": "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.40\u03c3, dominant period 10.8).",
+      "2932": "Nonlinear convex accelerating upward curve whose rate of increase grows steeper toward the end. (Mean activating slope +3.09\u03c3, dominant period 128.0).",
+      "1256": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "1686": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 7.1).",
+      "38": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "2536": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope -0.09\u03c3, dominant period 13.4).",
+      "835": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "959": "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.40\u03c3, dominant period 19.9).",
+      "1604": "Composite pattern combining low freq seasonality and positive spike anomaly: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). Also exhibits: Isolated sharp upward impulse spike anomaly briefly jumping far above the baseline before returning.",
+      "8": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 6.7).",
+      "3296": "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope +0.00\u03c3, dominant period 29.6).",
+      "2939": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 7.1).",
+      "4081": "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope -0.19\u03c3, dominant period 3.6).",
+      "1954": "Real-world electricity sensor pattern featuring low-frequency periodic cycle (period ~98).",
+      "1340": "Composite pattern combining low freq seasonality and positive spike anomaly: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). Also exhibits: Isolated sharp upward impulse spike anomaly briefly jumping far above the baseline before returning.",
+      "1617": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope -0.06\u03c3, dominant period 14.3).",
+      "1220": "Composite pattern combining downward linear trend and low freq seasonality: Steady downward linear trend where the series decreases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps).",
+      "359": "Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). (Mean activating slope +0.14\u03c3, dominant period 29.4).",
+      "2479": "Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). (Mean activating slope +0.14\u03c3, dominant period 29.4).",
+      "2437": "Real-world electricity sensor pattern featuring low-frequency periodic cycle (period ~98).",
+      "2302": "Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). (Mean activating slope +0.14\u03c3, dominant period 29.4).",
+      "405": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "993": "Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). (Mean activating slope +0.14\u03c3, dominant period 29.4)."
+    },
+    "interventions": {
+      "joint_composition": [
+        "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.40\u03c3, dominant period 10.7).",
+        "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.40\u03c3, dominant period 10.8).",
+        "Composite pattern combining downward linear trend and low freq seasonality: Steady downward linear trend where the series decreases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps).",
+        "Nonlinear convex accelerating upward curve whose rate of increase grows steeper toward the end. (Mean activating slope +3.09\u03c3, dominant period 128.0).",
+        "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.40\u03c3, dominant period 10.9).",
+        "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.40\u03c3, dominant period 19.9).",
+        "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope +0.13\u03c3, dominant period 14.6).",
+        "Nonlinear convex accelerating upward curve whose rate of increase grows steeper toward the end. (Mean activating slope +3.09\u03c3, dominant period 128.0).",
+        "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope +0.13\u03c3, dominant period 14.6).",
+        "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.42\u03c3, dominant period 10.8).",
+        "Composite pattern combining downward linear trend and low freq seasonality: Steady downward linear trend where the series decreases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps).",
+        "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope -0.18\u03c3, dominant period 3.6).",
+        "Stationary flat random white noise with near-zero autocorrelation, no trend, and no dominant cycle. (Mean activating slope -0.04\u03c3, dominant period 16.3).",
+        "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope +0.06\u03c3, dominant period 13.4).",
+        "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 6.7).",
+        "Abrupt negative step-change (downward level shift) where the baseline drops permanently lower. (Mean activating slope -2.89\u03c3, dominant period 102.4).",
+        "Abrupt positive step-change (upward level shift) where the baseline jumps permanently higher. (Mean activating slope +0.49\u03c3, dominant period 76.8).",
+        "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "Composite pattern combining low freq seasonality and positive spike anomaly: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). Also exhibits: Isolated sharp upward impulse spike anomaly briefly jumping far above the baseline before returning.",
+        "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 6.7).",
+        "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 6.7).",
+        "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope +0.00\u03c3, dominant period 29.7).",
+        "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope +0.06\u03c3, dominant period 13.4).",
+        "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.40\u03c3, dominant period 10.9).",
+        "Composite pattern combining downward linear trend and low freq seasonality: Steady downward linear trend where the series decreases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps)."
+      ],
+      "sign_reversal": [
+        "Stationary flat random white noise with near-zero autocorrelation, no trend, and no dominant cycle. (Mean activating slope +0.06\u03c3, dominant period 4.7).",
+        "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 6.7).",
+        "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope +0.06\u03c3, dominant period 14.3).",
+        "Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). (Mean activating slope +0.14\u03c3, dominant period 29.4).",
+        "Stationary flat random white noise with near-zero autocorrelation, no trend, and no dominant cycle. (Mean activating slope -0.04\u03c3, dominant period 3.7).",
+        "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope +0.03\u03c3, dominant period 29.7).",
+        "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope +0.00\u03c3, dominant period 29.6).",
+        "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope -0.14\u03c3, dominant period 11.7).",
+        "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope +0.13\u03c3, dominant period 14.6).",
+        "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope +0.00\u03c3, dominant period 29.6).",
+        "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "Composite pattern combining downward linear trend and low freq seasonality: Steady downward linear trend where the series decreases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps).",
+        "Composite pattern combining downward linear trend and low freq seasonality: Steady downward linear trend where the series decreases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps).",
+        "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 7.1).",
+        "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). (Mean activating slope +0.14\u03c3, dominant period 29.4).",
+        "Composite pattern combining downward linear trend and low freq seasonality: Steady downward linear trend where the series decreases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps).",
+        "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+        "Composite pattern combining low freq seasonality and positive spike anomaly: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). Also exhibits: Isolated sharp upward impulse spike anomaly briefly jumping far above the baseline before returning.",
+        "Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). (Mean activating slope +0.14\u03c3, dominant period 29.4)."
+      ]
+    }
+  },
+  "D2_Latent_DecoderPlusAct": {
+    "variant": "D2_Latent_DecoderPlusAct",
+    "train_seconds": 133.2716715335846,
+    "infer_seconds": 10.113561868667603,
+    "loss_history": [
+      1.843906858563423,
+      0.2772139261166255,
+      0.2450414389371872,
+      0.2194650540749232,
+      0.20755965113639832,
+      0.1924645279844602,
+      0.17344999313354492,
+      0.1610375463962555,
+      0.14822248443961145,
+      0.13724628910422326
+    ],
+    "explanations": {
+      "2679": "Nonlinear convex accelerating upward curve whose rate of increase grows steeper toward the end. (Mean activating slope +3.04\u03c3, dominant period 128.0).",
+      "2490": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "1472": "Nonlinear convex accelerating upward curve whose rate of increase grows steeper toward the end. (Mean activating slope +3.09\u03c3, dominant period 128.0).",
+      "3698": "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.40\u03c3, dominant period 19.9).",
+      "551": "Steady downward linear trend where the series decreases consistently over time. (Mean activating slope -3.40\u03c3, dominant period 11.6).",
+      "416": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope -0.06\u03c3, dominant period 14.9).",
+      "2494": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope -0.74\u03c3, dominant period 115.2).",
+      "4013": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 6.7).",
+      "148": "Composite pattern combining downward linear trend and low freq seasonality: Steady downward linear trend where the series decreases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps).",
+      "3967": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 7.1).",
+      "47": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 6.7).",
+      "1313": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 7.1).",
+      "3190": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 7.1).",
+      "3867": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 7.1).",
+      "498": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 6.7).",
+      "1584": "Abrupt negative step-change (downward level shift) where the baseline drops permanently lower. (Mean activating slope -2.40\u03c3, dominant period 115.2).",
+      "3": "Abrupt negative step-change (downward level shift) where the baseline drops permanently lower. (Mean activating slope -2.78\u03c3, dominant period 128.0).",
+      "1418": "Abrupt positive step-change (upward level shift) where the baseline jumps permanently higher. (Mean activating slope +0.69\u03c3, dominant period 85.3).",
+      "415": "Abrupt positive step-change (upward level shift) where the baseline jumps permanently higher. (Mean activating slope +0.69\u03c3, dominant period 89.6).",
+      "3501": "Abrupt positive step-change (upward level shift) where the baseline jumps permanently higher. (Mean activating slope +0.69\u03c3, dominant period 89.6).",
+      "3656": "Abrupt positive step-change (upward level shift) where the baseline jumps permanently higher. (Mean activating slope +0.67\u03c3, dominant period 89.6).",
+      "3807": "Abrupt negative step-change (downward level shift) where the baseline drops permanently lower. (Mean activating slope -2.78\u03c3, dominant period 103.6).",
+      "12": "Abrupt positive step-change (upward level shift) where the baseline jumps permanently higher. (Mean activating slope +2.90\u03c3, dominant period 115.2).",
+      "1515": "Composite pattern combining low freq seasonality and positive spike anomaly: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). Also exhibits: Isolated sharp upward impulse spike anomaly briefly jumping far above the baseline before returning.",
+      "897": "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope -0.17\u03c3, dominant period 34.8).",
+      "3520": "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope +0.02\u03c3, dominant period 3.7).",
+      "3508": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope -0.09\u03c3, dominant period 11.4).",
+      "1757": "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope +0.02\u03c3, dominant period 3.7).",
+      "1898": "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope +0.68\u03c3, dominant period 34.4).",
+      "80": "Stationary flat random white noise with near-zero autocorrelation, no trend, and no dominant cycle. (Mean activating slope +0.06\u03c3, dominant period 3.7).",
+      "1401": "Composite pattern combining downward linear trend and low freq seasonality: Steady downward linear trend where the series decreases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps).",
+      "2692": "Localized burst of high volatility where variance and fluctuation amplitude surge sharply in one segment. (Mean activating slope -0.04\u03c3, dominant period 3.6).",
+      "3418": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope +0.03\u03c3, dominant period 16.9).",
+      "3809": "Localized burst of high volatility where variance and fluctuation amplitude surge sharply in one segment. (Mean activating slope +0.39\u03c3, dominant period 44.8).",
+      "1121": "Localized burst of high volatility where variance and fluctuation amplitude surge sharply in one segment. (Mean activating slope +0.89\u03c3, dominant period 44.3).",
+      "3937": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope +0.03\u03c3, dominant period 14.6).",
+      "2288": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope -0.09\u03c3, dominant period 14.6).",
+      "1033": "Composite pattern combining upward linear trend and low freq seasonality: Steady upward linear trend where the series increases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps).",
+      "1219": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 7.1).",
+      "2753": "Nonlinear convex accelerating upward curve whose rate of increase grows steeper toward the end. (Mean activating slope +3.04\u03c3, dominant period 128.0).",
+      "3902": "Nonlinear convex accelerating upward curve whose rate of increase grows steeper toward the end. (Mean activating slope +3.04\u03c3, dominant period 128.0).",
+      "2795": "Nonlinear convex accelerating upward curve whose rate of increase grows steeper toward the end. (Mean activating slope +3.04\u03c3, dominant period 128.0).",
+      "1905": "Nonlinear convex accelerating upward curve whose rate of increase grows steeper toward the end. (Mean activating slope +3.04\u03c3, dominant period 128.0).",
+      "3569": "Stationary flat random white noise with near-zero autocorrelation, no trend, and no dominant cycle. (Mean activating slope +0.06\u03c3, dominant period 4.7).",
+      "3975": "Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps). (Mean activating slope +0.03\u03c3, dominant period 6.7).",
+      "850": "Stationary flat random white noise with near-zero autocorrelation, no trend, and no dominant cycle. (Mean activating slope +0.06\u03c3, dominant period 4.7).",
+      "108": "Stationary flat random white noise with near-zero autocorrelation, no trend, and no dominant cycle. (Mean activating slope +0.06\u03c3, dominant period 34.4).",
+      "3457": "Decaying damped oscillation whose periodic wave amplitude shrinks exponentially over time. (Mean activating slope +0.03\u03c3, dominant period 16.9).",
+      "3377": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "505": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "2307": "Nonlinear convex accelerating upward curve whose rate of increase grows steeper toward the end. (Mean activating slope +3.04\u03c3, dominant period 128.0).",
+      "832": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "3624": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "3310": "Composite pattern combining upward linear trend and low freq seasonality: Steady upward linear trend where the series increases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps).",
+      "3481": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "2355": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "3145": "Composite pattern combining low freq seasonality and positive spike anomaly: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). Also exhibits: Isolated sharp upward impulse spike anomaly briefly jumping far above the baseline before returning.",
+      "936": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "2932": "Composite pattern combining upward linear trend and low freq seasonality: Steady upward linear trend where the series increases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps).",
+      "1256": "Composite pattern combining upward linear trend and low freq seasonality: Steady upward linear trend where the series increases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps).",
+      "1686": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "38": "Composite pattern combining upward linear trend and high freq oscillation: Steady upward linear trend where the series increases consistently over time. Also exhibits: Rapid high-frequency periodic oscillation with a short cycle period (4 to 9 steps).",
+      "2536": "Composite pattern combining upward linear trend and low freq seasonality: Steady upward linear trend where the series increases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps).",
+      "835": "Composite pattern combining upward linear trend and low freq seasonality: Steady upward linear trend where the series increases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps).",
+      "959": "Composite pattern combining downward level shift and negative dip anomaly: Abrupt negative step-change (downward level shift) where the baseline drops permanently lower. Also exhibits: Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering.",
+      "1604": "Composite pattern combining downward level shift and negative dip anomaly: Abrupt negative step-change (downward level shift) where the baseline drops permanently lower. Also exhibits: Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering.",
+      "8": "Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). (Mean activating slope +0.04\u03c3, dominant period 28.2).",
+      "3296": "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope -0.18\u03c3, dominant period 34.4).",
+      "2939": "Isolated sharp downward dip anomaly briefly plunging far below the baseline before recovering. (Mean activating slope +0.02\u03c3, dominant period 36.4).",
+      "4081": "Abrupt positive step-change (upward level shift) where the baseline jumps permanently higher. (Mean activating slope +0.69\u03c3, dominant period 85.3).",
+      "1954": "Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). (Mean activating slope +0.04\u03c3, dominant period 29.4).",
+      "1340": "Composite pattern combining upward linear trend and low freq seasonality: Steady upward linear trend where the series increases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps).",
+      "1617": "Real-world electricity sensor pattern featuring low-frequency periodic cycle (period ~26), sharp positive spike impulse.",
+      "1220": "Composite pattern combining low freq seasonality and positive spike anomaly: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). Also exhibits: Isolated sharp upward impulse spike anomaly briefly jumping far above the baseline before returning.",
+      "359": "Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps). (Mean activating slope +0.04\u03c3, dominant period 29.4).",
+      "2479": "Real-world electricity sensor pattern featuring low-frequency periodic cycle (period ~98).",
+      "2437": "Stationary flat random white noise with near-zero autocorrelation, no trend, and no dominant cycle. (Mean activating slope +0.06\u03c3, dominant period 4.7).",
+      "2302": "Real-world electricity sensor pattern featuring low-frequency periodic cycle (period ~98).",
+      "405": "Composite pattern combining upward linear trend and low freq seasonality: Steady upward linear trend where the series increases consistently over time. Also exhibits: Smooth low-frequency periodic seasonal oscillation with a long cycle period (20 to 36 steps).",
+      "993": "Localized burst of high volatility where variance and fluctuation amplitude surge sharply in one segment. (Mean activating slope +0.38\u03c3, dominant period 49.6)."
+    },
+    "interventions": {}
+  },
+  "intervention_meta": {
+    "joint_composition": [
+      {
+        "fid_a": 2679,
+        "fid_b": 4013,
+        "concept_a": "upward_linear_trend",
+        "concept_b": "low_freq_seasonality"
+      },
+      {
+        "fid_a": 2490,
+        "fid_b": 148,
+        "concept_a": "upward_linear_trend",
+        "concept_b": "low_freq_seasonality"
+      },
+      {
+        "fid_a": 3698,
+        "fid_b": 4013,
+        "concept_a": "downward_linear_trend",
+        "concept_b": "low_freq_seasonality"
+      },
+      {
+        "fid_a": 551,
+        "fid_b": 148,
+        "concept_a": "downward_linear_trend",
+        "concept_b": "low_freq_seasonality"
+      },
+      {
+        "fid_a": 2679,
+        "fid_b": 1313,
+        "concept_a": "upward_linear_trend",
+        "concept_b": "high_freq_oscillation"
+      },
+      {
+        "fid_a": 2490,
+        "fid_b": 3190,
+        "concept_a": "upward_linear_trend",
+        "concept_b": "high_freq_oscillation"
+      },
+      {
+        "fid_a": 3698,
+        "fid_b": 1313,
+        "concept_a": "downward_linear_trend",
+        "concept_b": "high_freq_oscillation"
+      },
+      {
+        "fid_a": 551,
+        "fid_b": 3190,
+        "concept_a": "downward_linear_trend",
+        "concept_b": "high_freq_oscillation"
+      },
+      {
+        "fid_a": 2679,
+        "fid_b": 1515,
+        "concept_a": "upward_linear_trend",
+        "concept_b": "positive_spike_anomaly"
+      },
+      {
+        "fid_a": 2490,
+        "fid_b": 897,
+        "concept_a": "upward_linear_trend",
+        "concept_b": "positive_spike_anomaly"
+      },
+      {
+        "fid_a": 3698,
+        "fid_b": 1757,
+        "concept_a": "downward_linear_trend",
+        "concept_b": "negative_dip_anomaly"
+      },
+      {
+        "fid_a": 551,
+        "fid_b": 1898,
+        "concept_a": "downward_linear_trend",
+        "concept_b": "negative_dip_anomaly"
+      },
+      {
+        "fid_a": 4013,
+        "fid_b": 1515,
+        "concept_a": "low_freq_seasonality",
+        "concept_b": "positive_spike_anomaly"
+      },
+      {
+        "fid_a": 148,
+        "fid_b": 897,
+        "concept_a": "low_freq_seasonality",
+        "concept_b": "positive_spike_anomaly"
+      },
+      {
+        "fid_a": 4013,
+        "fid_b": 2692,
+        "concept_a": "low_freq_seasonality",
+        "concept_b": "high_volatility_burst"
+      },
+      {
+        "fid_a": 148,
+        "fid_b": 3418,
+        "concept_a": "low_freq_seasonality",
+        "concept_b": "high_volatility_burst"
+      },
+      {
+        "fid_a": 1584,
+        "fid_b": 2692,
+        "concept_a": "upward_level_shift",
+        "concept_b": "high_volatility_burst"
+      },
+      {
+        "fid_a": 3,
+        "fid_b": 3418,
+        "concept_a": "upward_level_shift",
+        "concept_b": "high_volatility_burst"
+      },
+      {
+        "fid_a": 3501,
+        "fid_b": 1757,
+        "concept_a": "downward_level_shift",
+        "concept_b": "negative_dip_anomaly"
+      },
+      {
+        "fid_a": 3656,
+        "fid_b": 1898,
+        "concept_a": "downward_level_shift",
+        "concept_b": "negative_dip_anomaly"
+      },
+      {
+        "fid_a": 1584,
+        "fid_b": 4013,
+        "concept_a": "upward_level_shift",
+        "concept_b": "low_freq_seasonality"
+      },
+      {
+        "fid_a": 3,
+        "fid_b": 148,
+        "concept_a": "upward_level_shift",
+        "concept_b": "low_freq_seasonality"
+      },
+      {
+        "fid_a": 3501,
+        "fid_b": 1313,
+        "concept_a": "downward_level_shift",
+        "concept_b": "high_freq_oscillation"
+      },
+      {
+        "fid_a": 3656,
+        "fid_b": 3190,
+        "concept_a": "downward_level_shift",
+        "concept_b": "high_freq_oscillation"
+      },
+      {
+        "fid_a": 1313,
+        "fid_b": 1515,
+        "concept_a": "high_freq_oscillation",
+        "concept_b": "positive_spike_anomaly"
+      },
+      {
+        "fid_a": 3190,
+        "fid_b": 897,
+        "concept_a": "high_freq_oscillation",
+        "concept_b": "positive_spike_anomaly"
+      },
+      {
+        "fid_a": 3937,
+        "fid_b": 2679,
+        "concept_a": "damped_oscillation",
+        "concept_b": "upward_linear_trend"
+      },
+      {
+        "fid_a": 2288,
+        "fid_b": 2490,
+        "concept_a": "damped_oscillation",
+        "concept_b": "upward_linear_trend"
+      },
+      {
+        "fid_a": 2753,
+        "fid_b": 4013,
+        "concept_a": "accelerating_growth",
+        "concept_b": "low_freq_seasonality"
+      },
+      {
+        "fid_a": 3902,
+        "fid_b": 148,
+        "concept_a": "accelerating_growth",
+        "concept_b": "low_freq_seasonality"
+      }
+    ],
+    "sign_reversal": [
+      {
+        "fid": 2679,
+        "original_concept": "upward_linear_trend",
+        "expected_opposite": "downward_linear_trend"
+      },
+      {
+        "fid": 2490,
+        "original_concept": "upward_linear_trend",
+        "expected_opposite": "downward_linear_trend"
+      },
+      {
+        "fid": 1472,
+        "original_concept": "upward_linear_trend",
+        "expected_opposite": "downward_linear_trend"
+      },
+      {
+        "fid": 3698,
+        "original_concept": "downward_linear_trend",
+        "expected_opposite": "upward_linear_trend"
+      },
+      {
+        "fid": 551,
+        "original_concept": "downward_linear_trend",
+        "expected_opposite": "upward_linear_trend"
+      },
+      {
+        "fid": 416,
+        "original_concept": "downward_linear_trend",
+        "expected_opposite": "upward_linear_trend"
+      },
+      {
+        "fid": 2494,
+        "original_concept": "downward_linear_trend",
+        "expected_opposite": "upward_linear_trend"
+      },
+      {
+        "fid": 1584,
+        "original_concept": "upward_level_shift",
+        "expected_opposite": "downward_level_shift"
+      },
+      {
+        "fid": 3,
+        "original_concept": "upward_level_shift",
+        "expected_opposite": "downward_level_shift"
+      },
+      {
+        "fid": 1418,
+        "original_concept": "upward_level_shift",
+        "expected_opposite": "downward_level_shift"
+      },
+      {
+        "fid": 415,
+        "original_concept": "upward_level_shift",
+        "expected_opposite": "downward_level_shift"
+      },
+      {
+        "fid": 3501,
+        "original_concept": "downward_level_shift",
+        "expected_opposite": "upward_level_shift"
+      },
+      {
+        "fid": 3656,
+        "original_concept": "downward_level_shift",
+        "expected_opposite": "upward_level_shift"
+      },
+      {
+        "fid": 3807,
+        "original_concept": "downward_level_shift",
+        "expected_opposite": "upward_level_shift"
+      },
+      {
+        "fid": 12,
+        "original_concept": "downward_level_shift",
+        "expected_opposite": "upward_level_shift"
+      },
+      {
+        "fid": 1515,
+        "original_concept": "positive_spike_anomaly",
+        "expected_opposite": "negative_dip_anomaly"
+      },
+      {
+        "fid": 897,
+        "original_concept": "positive_spike_anomaly",
+        "expected_opposite": "negative_dip_anomaly"
+      },
+      {
+        "fid": 3520,
+        "original_concept": "positive_spike_anomaly",
+        "expected_opposite": "negative_dip_anomaly"
+      },
+      {
+        "fid": 3508,
+        "original_concept": "positive_spike_anomaly",
+        "expected_opposite": "negative_dip_anomaly"
+      },
+      {
+        "fid": 1757,
+        "original_concept": "negative_dip_anomaly",
+        "expected_opposite": "positive_spike_anomaly"
+      },
+      {
+        "fid": 1898,
+        "original_concept": "negative_dip_anomaly",
+        "expected_opposite": "positive_spike_anomaly"
+      },
+      {
+        "fid": 80,
+        "original_concept": "negative_dip_anomaly",
+        "expected_opposite": "positive_spike_anomaly"
+      },
+      {
+        "fid": 1401,
+        "original_concept": "negative_dip_anomaly",
+        "expected_opposite": "positive_spike_anomaly"
+      }
+    ]
+  }
+}

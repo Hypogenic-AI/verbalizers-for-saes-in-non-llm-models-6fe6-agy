@@ -1,0 +1,10 @@
+{
+  "job_id": "2357572",
+  "status": "completed",
+  "slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "script": "scripts/stage_a_protein.sbatch",
+  "description": "Stage A2 ESM-2 + InterPLM Layer 4 SAE profiling and causal logit steering",
+  "submitted_at_utc": "2026-12-04T02:50:22Z",
+  "recorded_at_utc": "2026-12-04T02:55:28Z"
+}

@@ -1,0 +1,27 @@
+[
+  {
+    "UniProt ID": "P0C9F0",
+    "Protein Sequence": "MVRLFYNPIKYLFYRRSCKKRLRKALKKLNFYHPPKECCQIYRLLENAPGGTYFITENMTNELIMIAKDPVDKKIKSVKLYLTGNYIKINQHYYINIYMYLMRYNQIYKYPLICFSKYSKIL",
+    "Functional Description": "Plays a role in virus cell tropism, and may be required for efficient virus replication in macrophages. Belongs to the asfivirus MGF 100 family."
+  },
+  {
+    "UniProt ID": "P0C9F1",
+    "Protein Sequence": "MVRLFHNPIKCLFYRGSRKTREKKLRKSLKKLNFYHPPGDCCQIYRLLENVPGGTYFITENMTNELIMIVKDSVDKKIKSVKLNFYGSYIKIHQHYYINIYMYLMRYTQIYKYPLICFNKYSYCNS",
+    "Functional Description": "Plays a role in virus cell tropism, and may be required for efficient virus replication in macrophages. Belongs to the asfivirus MGF 100 family."
+  },
+  {
+    "UniProt ID": "P0C9F2",
+    "Protein Sequence": "MVRLFRNPIKCIFYRRSRKIQEKKLRKSLKKLNFYHPPEDCCQIYRLLENVPGGTYFITENMTNDLIMVVKDSVDKKIKSIKLYLHGSYIKIHQHYYINIYMYLMRYTQIYKYPLICFNKYYNI",
+    "Functional Description": "Plays a role in virus cell tropism, and may be required for efficient virus replication in macrophages. Belongs to the asfivirus MGF 100 family."
+  },
+  {
+    "UniProt ID": "P0C9E9",
+    "Protein Sequence": "MVRLFRNPIKCIFYRRSRKIQEKKLRKSLKKLNFYHPPEDCCQIYRLLENVPGGTYFITENMTNDLIMVVKDSVDKKIKSIKLYLHGSYIKIHQHYYINIYMYLMRYTQIYKYPLICFNKYYNI",
+    "Functional Description": "Plays a role in virus cell tropism, and may be required for efficient virus replication in macrophages. Belongs to the asfivirus MGF 100 family."
+  },
+  {
+    "UniProt ID": "Q65209",
+    "Protein Sequence": "MGNKESKYLEMCSEEAWLNIPNIFKCIFIRKLFYNKWLKYQEKKLKKSLKLLSFYHPKKDFVGIRDMLHMAPGGSYFITDNITEEFLMLVVKHPEDGSAEFTKLCLKGSCIVIDGYYYDTLHIFLSETPDIYKYPLIRYDR",
+    "Functional Description": "Plays a role in virus cell tropism, and may be required for efficient virus replication in macrophages. Expressed in the early phase of the viral replicative cycle. Belongs to the asfivirus MGF 100 family."
+  }
+]

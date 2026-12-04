@@ -1,0 +1,10 @@
+{
+  "job_id": "2357586",
+  "status": "completed",
+  "slurm_state": "COMPLETED",
+  "exit_code": "0:0",
+  "script": "scripts/stage_b_latent_chronos.sbatch",
+  "description": "Stage B2-Chronos Cross-Modal Latent Verbalizer (D2 + Algebraic Interventions)",
+  "submitted_at_utc": "2026-12-04T03:03:36Z",
+  "recorded_at_utc": "2026-12-04T03:12:04Z"
+}
